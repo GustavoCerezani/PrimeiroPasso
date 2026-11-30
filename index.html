@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portal para jovens que buscam o primeiro emprego: vagas, jovem aprendiz, estágio, cursos e dicas de carreira.">
     <title>Primeiro Passo</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="style.css">
   </head>
 
@@ -27,10 +28,12 @@
 
       <!-- Ações: busca, login e cadastro -->
       <div class="acoes">
+
         <button type="button" class="btn-lupa" aria-label="Buscar">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
-        <input type="search" class="barra-busca" placeholder="Buscar vagas e cursos">
+
+        <input type="search" id="busca" class="barra-busca" placeholder="Buscar vagas e cursos">
         <a href="login-usuario.html" class="btn-entrar">Entrar</a>
         <a href="cadastro-usuario.html" class="btn cadastro">Cadastre-se</a>
       </div>
@@ -39,40 +42,56 @@
     <main>
       <!-- ========== HERO: título principal + imagem ========== -->
       <section class="hero">
+
         <div class="hero-texto">
-          <h1>Seu primeiro <br> emprego está <br><span>aqui!</span></h1>
+          <h1>Seu primeiro <br>emprego está<br> <span>aqui!</span></h1>
+
           <p>O <span>Primeiro Passo</span> é um portal feito para você, jovem, que quer começar a sua vida profissional. Aqui você encontra vagas, cursos e dicas para construir o seu futuro. </p>
+
           <a href="vagas.html" class="btn-vagas-index">Ver vagas <img src="img/icones/icone-seta.png" alt="icone de seta"></a>
         </div>
+
         <!-- Lado direito: foto do jovem, frase e linha decorativa -->
         <div class="hero-imagem">
-          <img src="img/index/home-jovem.png" alt="jovem estudante sorrindo">
-          <h2>Grandes conquistas começam com um primeiro passo!</h2>
-          <img src="img/icones/index/icone-linha.png" alt="icone de linha">
+          <img src="img/index/home-jovem.png" alt="jovem estudante sorrindo" class="hero-fundo">
+          <img src="img/index/fundo-jovem.png" alt="icone de linhas" class="hero-foto">
+          <img src="img/index/acessibilidade.png" alt="Ícone de Libras" id="acessibilidade" >
+
+          <p class="hero-frase">
+            Grandes<br>
+            conquistas<br>
+            começam com<br>
+            um primeiro<br>
+            passo!
+          </p>
+
+          <img src="img/icones/index/icone-linha.png" alt="icone de linha" class="hero-traco">
         </div>
       </section> <!-- fim .hero -->
 
       <!-- ========== DESTAQUES: 4 cards clicáveis ========== -->
       <section class="destaques">
-        <h2>Destaques:</h2>
+        <h2 id="titulo-destaques">Destaques:</h2>
+
         <div class="cards-destaques">
           <a href="vagas.html" class="card-destaque">
             <img src="img/icones/index/icone-mala.png" alt="icone de mala">
             <h3>Vagas de primeiro emprego</h3>
             <p>Oportunidades para quem deseja começar a trabalhar.</p>
           </a>
+
           <a href="vagas.html" class="card-destaque">
             <img src="img/icones/index/icone-monitor.png" alt="icone de monitor">
             <h3>Estágio</h3>
             <p>Coloque seus conhecimentos em prática.</p>
           </a>
+
           <a href="vagas.html" class="card-destaque">
-            <div class="card-destaque">
               <img src="img/icones/index/icone-capelo-index.png" alt="icone de capelo">
               <h3>Jovem Aprendiz</h3>
               <p>Vagas para jovens que querem aprender e se desenvolver.</p>
-            </div>
           </a>
+
           <a href="curso.html" class="card-destaque">
             <img src="img/icones/index/icone-lampada-clara.png" alt="icone de lampada">
             <h3>Dicas de carreira</h3>
@@ -83,39 +102,46 @@
 
       <!-- ========== BENEFÍCIOS: 6 cards (não clicáveis) ========== -->
       <section class="beneficios">
-        <h2>Benefícios</h2>
+        <h2 id="titulo-beneficios">Benefícios</h2>
         <p>Por que escolher o <span>Primeiro Passo?</span></p>
+
         <div class="cards-beneficios">
           <div class="card-beneficio">
             <img src="img/icones/index/icone-lupa.png" alt="icone de lupa">
             <h3>Busca de vagas em um só lugar.</h3>
             <p>Encontre oportunidades de forma rápida e prática.</p>
           </div>
+
           <div class="card-beneficio">
             <img src="img/icones/index/icone-usuario.png" alt="icone de usuario">
             <h3>Oportunidades para quem não tem experiência.</h3>
             <p>Comece sua carreira mesmo sem experiência.</p>
           </div>
+
           <div class="card-beneficio">
             <img src="img/icones/index/icone-localizacao.png" alt="icone de localização">
             <h3>Filtros por localização e área de atuação.</h3>
             <p>Encontre vagas próximas a você e na sua área.</p>
           </div>
+
           <div class="card-beneficio">
             <img src="img/icones/index/icone-formulario.png" alt="icone de formulario">
             <h3>Informações sobre requisitos e benefícios.</h3>
             <p>Encontre oportunidades de forma rápida e prática.</p>
           </div>
+
           <div class="card-beneficio">
             <img src="img/icones/index/icone-lampada.png" alt="icone de lampada">
             <h3>Dicas para melhorar o seu currículo.</h3>
             <p>Encontre oportunidades de forma rápida e prática.</p>
           </div>
+
           <div class="card-beneficio">
             <img src="img/icones/index/icone-aperto-de-maos.png" alt="icone com aperto de maos">
             <h3>Facilidade para encontrar oportunidades.</h3>
             <p>Encontre oportunidades de forma rápida e prática.</p>
           </div>
+
         </div>
       </section> <!-- fim .beneficios -->
     </main>
@@ -123,8 +149,9 @@
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
     <footer>
       <a href="index.html" class="logo"><img src="img/icones/Logo.png" alt="logo primeiro passo"></a>
+      
       <nav>
-        <a href="index.html">Sobre</a>
+        <a href="index.html" aria-current="page">Sobre</a>
         <a href="curso.html">Curso</a>
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
@@ -132,6 +159,7 @@
         <a href="politica-termos.html">Termos de Uso</a>
         <a href="politica-termos.html">Políticas de Privacidade</a>
       </nav>
+
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
           <i class="fa-brands fa-instagram"></i>
