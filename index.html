@@ -44,7 +44,7 @@
       <section class="hero">
 
         <div class="hero-texto">
-          <h1>Seu primeiro <br>emprego está<br> <span>aqui!</span></h1>
+          <h1 id="titulo-home">Seu primeiro <br>emprego está<br> <span>aqui!</span></h1>
 
           <p>O <span>Primeiro Passo</span> é um portal feito para você, jovem, que quer começar a sua vida profissional. Aqui você encontra vagas, cursos e dicas para construir o seu futuro. </p>
 
@@ -53,9 +53,9 @@
 
         <!-- Lado direito: foto do jovem, frase e linha decorativa -->
         <div class="hero-imagem">
-          <img src="img/index/home-jovem.png" alt="jovem estudante sorrindo" class="hero-fundo">
-          <img src="img/index/fundo-jovem.png" alt="icone de linhas" class="hero-foto">
-          <img src="img/index/acessibilidade.png" alt="Ícone de Libras" id="acessibilidade" >
+          <img src="img/index/home-jovem.png" class="hero-foto" alt="jovem estudante sorrindo" class="hero-fundo">
+          <img src="img/index/fundo-jovem.png" class="hero-fundo" alt="icone de linhas" class="hero-foto">
+          <img src="img/index/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras" id="acessibilidade" >
 
           <p class="hero-frase">
             Grandes<br>
@@ -148,7 +148,9 @@
 
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
     <footer>
-      <a href="index.html" class="logo"><img src="img/icones/Logo.png" alt="logo primeiro passo"></a>
+      <a href="index.html" class="logo">
+        <img src="img/icones/Logo.png" alt="logo primeiro passo">
+      </a>
       
       <nav>
         <a href="index.html" aria-current="page">Sobre</a>
@@ -156,8 +158,8 @@
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html">Termos de Uso</a>
-        <a href="politica-termos.html">Políticas de Privacidade</a>
+        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html" class="link-legal">Políticas de Privacidade</a>
       </nav>
 
       <div class="redes-sociais">
