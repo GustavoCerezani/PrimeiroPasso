@@ -168,89 +168,97 @@ header nav a[aria-current="page"] {
 
 /* =====================================================
    HERO - APRESENTAÇÃO PRINCIPAL
+   Medidas tiradas do Figma (frame "home", 1280px).
+   --inicio = onde começa a área de 1280px do Figma,
+   para o conteúdo ficar centralizado em telas maiores.
    ===================================================== */
 
 .hero {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
     width: 100%;
-    min-height: 370px;
-    padding: 30px 7% 0;
+    height: 641px;
 
-    background-color: #062746;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-
+    background-color: #032342;
     overflow: hidden;
 }
 
 /* Texto da apresentação */
 
 .hero-texto {
-    width: 100%;
-    max-width: 460px;
-    padding-bottom: 35px;
+    position: absolute;
+    top: 120px;
+    left: calc(var(--inicio) + 62px);
+    z-index: 3;
+
+    width: 481px;
 
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
 }
 
 .hero-texto h1 {
+    width: 368px;
+    margin: 0;
+
     color: #FFFFFF;
-    font-size: clamp(30px, 3.2vw, 43px);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 52px;
 }
 
 .hero-texto h1 span {
-    color: #FFD21F;
+    color: #FFC629;
 }
 
 .hero-texto p {
-    color: #E5EDF5;
-    font-size: 13px;
-    line-height: 1.7;
-    max-width: 420px;
+    margin: 74px 0 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px;
 }
 
 .hero-texto p span {
-    color: #FFD21F;
-    font-weight: bold;
+    color: #FFC629;
 }
 
 /* Botão ver vagas */
 
-.vagas-index {
-    min-width: 120px;
-    padding: 9px 15px;
-
-    background-color: #FFD21F;
-    color: #062746;
+.btn-vagas-index {
+    width: 163px;
+    height: 45px;
+    margin-top: 35px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
 
-    border-radius: 20px;
+    background-color: #FFC629;
+    color: #032342;
+    border-radius: 14px;
 
-    font-size: 12px;
-    font-weight: 800;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
 
     transition: 0.3s ease;
 }
 
-.vagas-index img {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
+.btn-vagas-index img {
+    width: 25px;
+    height: auto;
 }
 
-.vagas-index:hover {
-    background-color: #E5B900;
+.btn-vagas-index:hover {
+    background-color: #E5B200;
     transform: translateY(-3px);
 }
 
@@ -260,267 +268,399 @@ header nav a[aria-current="page"] {
    ===================================================== */
 
 .hero-imagem {
-    width: 100%;
-    height: 335px;
-
-    position: relative;
-
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    position: absolute;
+    inset: 0;
 }
 
-/* Imagem do jovem */
-
-.hero-imagem > img:first-child {
-    width: 100%;
-    height: 100%;
-    max-height: 335px;
-
-    object-fit: contain;
-    object-position: center bottom;
-
-    position: relative;
+/* Pincelada amarela atrás do jovem */
+.hero-fundo {
+    position: absolute;
+    top: 163px;
+    left: calc(var(--inicio) + 512px);
     z-index: 1;
+
+    width: 465px;
+    height: 465px;
 }
 
-/* Frase sobre a imagem */
-
-.hero-imagem h2 {
+/* Foto do jovem */
+.hero-foto {
     position: absolute;
-    top: 17%;
-    right: -2%;
-
-    width: 145px;
-
-    color: #FFFFFF;
-    font-size: 15px;
-    line-height: 1.35;
-    font-weight: 800;
-
-    transform: rotate(-8deg);
+    top: 105px;
+    left: calc(var(--inicio) + 356px);
     z-index: 2;
+
+    width: 804px;
+    height: 536px;
+    object-fit: cover;
 }
 
-/* Linha decorativa */
-
-.hero-imagem > img:last-child {
+/* Frase inclinada
+   No Figma cada linha é uma caixa separada, girada -15°, com posição
+   própria. Aqui cada <span> reproduz uma dessas caixas: assim a frase
+   fica igual ao Figma independente da altura de linha da fonte.
+   Posições = centro de cada caixa no Figma (y já sem os 79px do cabeçalho). */
+.hero-frase {
     position: absolute;
-    width: 95px;
+    top: 0;
+    left: var(--inicio);
+    z-index: 3;
+
+    width: 1280px;
+    height: 641px;
+    margin: 0;
+
+    color: #E5E5EA;
+    font-family: "Protest Riot", "Poppins", sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+
+    pointer-events: none;
+}
+
+.hero-frase span {
+    position: absolute;
+
+    height: 34px;
+    display: flex;
+    align-items: center;
+
+    line-height: normal;
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%) rotate(-15deg);
+}
+
+/*                 centro X       centro Y      largura no Figma */
+.hero-frase .linha-1 { left: 1045.2px; top: 227.7px; width: 125.9px; }  /* Grandes */
+.hero-frase .linha-2 { left: 1064.5px; top: 268.4px; width: 165.9px; }  /* conquistas */
+.hero-frase .linha-3 { left: 1088.6px; top: 304.9px; width: 215.8px; }  /* começam com */
+.hero-frase .linha-4 { left: 1105.6px; top: 343.9px; width: 215.8px; }  /* um primeiro */
+.hero-frase .linha-5 { left: 1080.4px; top: 397.9px; width: 101.5px; }  /* passo! */
+
+/* Traço amarelo embaixo de "passo!" */
+.hero-traco {
+    position: absolute;
+    top: 402px;
+    left: calc(var(--inicio) + 1032px);
+    z-index: 3;
+
+    width: 152px;
     height: auto;
+}
 
-    top: 43%;
-    right: 0;
+/* Ícone de Libras: preso na borda direita da TELA.
+   position: fixed = fica no mesmo lugar da janela ao rolar a página.
+   top 325px e 1px da borda, como no Figma. */
+#acessibilidade {
+    position: fixed;
+    top: 325px;
+    right: 1px;
+    z-index: 50;
 
-    object-fit: contain;
-    z-index: 2;
+    width: 40px;
+    height: 40px;
 }
 
 
 /* =====================================================
    DESTAQUES
+   Medidas tiradas do Figma (frame "home", 1280px).
    ===================================================== */
 
 .destaques {
-    width: 100%;
-    min-height: 250px;
-    padding: 25px 7% 35px;
+    --inicio: max(0px, calc(50% - 640px));
 
-    background: linear-gradient(
-        110deg,
-        #F4B52D,
-        #FFD21F,
-        #EFA72C
-    );
+    position: relative;
+    width: 100%;
+    height: 627px;
+    padding: 0;
+
+    /* Fundo do Figma (imagem "Fundo P1"). Se a imagem não existir,
+       o gradiente de baixo aparece no lugar. */
+    background:
+        url("../img/fotos/home/fundo-destaques.png") center / cover no-repeat,
+        radial-gradient(ellipse at center, #FCC82A 0%, #F4B42C 55%, #E99B2E 100%);
 }
 
 .destaques > h2 {
-    color: #062746;
-    font-size: 25px;
+    position: absolute;
+    top: 61px;
+    left: calc(var(--inicio) + 62px);
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
     font-weight: 800;
-    margin-bottom: 22px;
+    line-height: 72px;
 }
 
-/* Organização dos cartões */
+/* Organização dos cartões: 2 colunas de 449px */
 
 .cards-destaques {
-    width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
+    position: absolute;
+    top: 185px;
+    left: calc(var(--inicio) + 100px);
+
+    width: 1080px;
+    max-width: none;
+    margin: 0;
 
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 55px;
-}
-
-/* Links dos cartões */
-
-.cards-destaques > a {
-    display: block;
-    border-radius: 13px;
+    grid-template-columns: 449px 449px;
+    column-gap: 182px;
+    row-gap: 67px;
 }
 
 /* Cartões */
 
 .card-destaque {
-    width: 100%;
-    min-height: 83px;
-    padding: 12px 15px;
+    width: 449px;
+    height: 142px;
+    min-height: 0;
+    padding: 20px 20px 0 15px;
 
-    background-color: #062746;
-    border-radius: 13px;
+    background-color: #032342;
+    border-radius: 25px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    /* ícone à esquerda, título e descrição empilhados à direita */
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 39px;
+    align-items: start;
 
+    text-decoration: none;
     transition: 0.3s ease;
 }
 
 .card-destaque:hover {
     transform: translateY(-4px);
-    box-shadow: 0 7px 15px rgba(6, 39, 70, 0.20);
+    box-shadow: 0 7px 15px rgba(3, 35, 66, 0.25);
 }
 
-/* Ícones */
+/* Barrinha branca que cresce no hover.
+   Começa com largura 0 e, ao passar o mouse, cresce da esquerda
+   para a direita em cima do texto (alinhada com o título). */
+.card-destaque {
+    position: relative;
+}
+
+.card-destaque::after {
+    content: "";
+
+    position: absolute;
+    top: 9px;
+    left: 164px;
+
+    width: 0;
+    height: 3px;
+
+    background-color: #FFFFFF;
+    border-radius: 2px;
+
+    transition: width 0.45s ease;
+}
+
+.card-destaque:hover::after,
+.card-destaque:focus-visible::after {
+    width: 120px;
+}
+
+/* Quem pede menos animação no sistema vê a barra sem o crescimento */
+@media (prefers-reduced-motion: reduce) {
+    .card-destaque::after {
+        transition: none;
+    }
+}
+
+/* Ícone (quadrado amarelo de 110px) */
 
 .card-destaque img {
-    width: 52px;
-    height: 52px;
+    grid-row: 1 / 3;
+    align-self: center;
 
-    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    margin-top: -20px;
 
     object-fit: contain;
 }
 
-/* Títulos */
+/* Título */
 
 .card-destaque h3 {
-    color: #FFD21F;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.25;
-    margin-bottom: 5px;
+    margin: 0 0 12px;
+
+    color: #FFC629;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 24px;
 }
 
-/* Descrições */
+/* Descrição */
 
 .card-destaque p {
+    margin: 0;
+
     color: #FFFFFF;
-    font-size: 10px;
-    line-height: 1.4;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
 }
+
 
 
 /* =====================================================
    BENEFÍCIOS
+   Medidas tiradas do Figma (frame "home", 1280px).
    ===================================================== */
 
 .beneficios {
-    width: 100%;
-    min-height: 390px;
-    padding: 35px 5% 45px;
+    --inicio: max(0px, calc(50% - 640px));
 
-    background: linear-gradient(
-        120deg,
-        #B5D2ED,
-        #D9E9F7
-    );
+    position: relative;
+    width: 100%;
+    height: 720px;
+    min-height: 0;
+    padding: 0;
+
+    /* Figma: branco com gradiente azul de 28% nas bordas */
+    background:
+        radial-gradient(ellipse at center, rgba(8, 89, 168, 0) 0%, rgba(8, 89, 168, 0.28) 100%),
+        #FFFFFF;
 
     text-align: center;
 }
 
-/* Título benefícios */
+/* Título */
 
 .beneficios > h2 {
-    color: #062746;
-    font-size: 27px;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
     font-weight: 800;
-    margin-bottom: 5px;
+    line-height: 72px;
 }
 
 /* Subtítulo */
 
 .beneficios > p {
-    color: #173B70;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 27px;
+    position: absolute;
+    top: 150px;
+    left: 0;
+    right: 0;
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 26px;
 }
 
 .beneficios > p span {
-    color: #062746;
-    font-weight: 800;
+    color: #032342;
+    font-weight: 700;
 }
 
-/* Grade de cartões */
+/* Grade: 3 colunas de 377px */
 
 .cards-beneficios {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
+    position: absolute;
+    top: 241px;
+    left: calc(var(--inicio) + 47px);
+
+    width: auto;
+    max-width: none;
+    margin: 0;
 
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 17px 15px;
+    grid-template-columns: repeat(3, 377px);
+    column-gap: 29px;
+    row-gap: 54px;
 }
 
-/* Cartões individuais */
+/* Cartões */
 
 .card-beneficio {
-    min-height: 88px;
-    padding: 12px;
+    width: 377px;
+    height: 142px;
+    min-height: 0;
+    padding: 0 20px 0 25px;
 
-    background-color: #B4D5F5;
-    border-radius: 13px;
+    background-color: rgba(158, 207, 255, 0.61);
+    border-radius: 25px;
 
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    /* ícone à esquerda, título e descrição empilhados à direita */
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 10px;
 
     text-align: left;
-
     transition: 0.3s ease;
 }
 
 .card-beneficio:hover {
     transform: translateY(-3px);
-    background-color: #A2C9EF;
+    background-color: rgba(158, 207, 255, 0.85);
 }
 
-/* Ícones dos benefícios */
+/* Ícone (círculo azul de 90px) */
 
 .card-beneficio img {
-    width: 43px;
-    height: 43px;
+    grid-row: 1 / 3;
+    align-self: center;
 
-    padding: 7px;
+    width: 90px;
+    height: 90px;
+    padding: 0;
 
-    flex-shrink: 0;
-
-    background-color: #062746;
-    border-radius: 50%;
-
+    background: none;
+    border-radius: 0;
     object-fit: contain;
 }
 
-/* Títulos dos benefícios */
+/* Título */
 
 .card-beneficio h3 {
-    color: #062746;
-    font-size: 10px;
-    line-height: 1.3;
-    font-weight: 800;
-    margin-bottom: 5px;
+    margin: 0 0 12px;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 17px;
 }
 
-/* Textos dos benefícios */
+/* Descrição */
 
 .card-beneficio p {
-    color: #173B70;
-    font-size: 9px;
-    line-height: 1.4;
+    max-width: 187px;
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 13px;
 }
+
 
 
 /* =====================================================
@@ -6874,3 +7014,565 @@ footer nav a:hover {
     }
 }
 
+
+
+/* =====================================================
+   CABEÇALHO (versão final, conforme Figma)
+   Fica no FIM do arquivo de propósito: o cabeçalho
+   aparece repetido em vários blocos acima, e no CSS a
+   última regra vence. Quando os blocos repetidos forem
+   removidos, esta seção pode subir para o topo.
+   Medidas: Figma, frame "home" (1280px).
+   ===================================================== */
+
+header {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    z-index: 10;
+
+    display: block;
+    width: 100%;
+    height: 79px;
+    padding: 0;
+
+    /* Figma: duas camadas pretas de 18% sobre o azul #032342 */
+    background: linear-gradient(rgba(0, 0, 0, 0.33), rgba(0, 0, 0, 0.33)), #032342;
+    border: none;
+    box-shadow: none;
+}
+
+/* Logo (base: usada pelo cabeçalho logado) */
+header .logo {
+    position: absolute;
+    top: 7px;
+    left: calc(var(--inicio) + 62px);
+
+    width: 121px;
+    height: 61px;
+}
+
+header .logo img {
+    width: 121px;
+    height: 61px;
+    object-fit: contain;
+}
+
+/* Menu (base: usada pelo cabeçalho logado) */
+header nav {
+    position: absolute;
+    top: 26px;
+    left: calc(var(--inicio) + 232px);
+
+    display: flex;
+    align-items: center;
+    gap: 39px;
+
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    position: relative;
+
+    padding: 0;
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 25px;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header nav a:hover {
+    color: #FFC629;
+}
+
+/* Página atual: traço amarelo embaixo do texto */
+header nav a[aria-current="page"] {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+header nav a[aria-current="page"]::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+
+    width: calc(100% - 12px);
+    height: 3px;
+
+    background-color: #FFC629;
+    border-radius: 2px;
+
+    transform: translateX(-50%);
+}
+
+
+/* ---------- Cabeçalho público (com lupa, Entrar e Cadastre-se) ----------
+   Aqui usamos flexbox: cada item fica ao lado do outro, com as
+   distâncias do Figma. Assim, quando a busca abre, o campo "empurra"
+   os outros itens, e o CSS anima essa mudança. */
+
+header:has(.acoes) {
+    display: flex;
+    align-items: center;
+    gap: 0;                     /* zera o gap que os blocos antigos colocavam */
+
+    /* No Figma os itens ficam centrados em 37px (não em 39,5px, o meio
+       exato dos 79px). O padding-bottom sobe o centro da linha. */
+    padding-bottom: 5px;
+    padding-left: calc(var(--inicio) + 62px);
+    padding-right: calc(var(--inicio) + 52px);
+
+    transition: padding 0.35s ease;
+}
+
+header:has(.acoes) .logo,
+header:has(.acoes) nav {
+    position: static;
+    flex-shrink: 0;
+}
+
+
+
+header:has(.acoes) nav {
+    margin-top: 5px;            /* Figma: texto do menu um pouco mais baixo */
+    margin-left: 49px;          /* Figma: menu começa em 232px */
+    gap: 39px;
+    transition: gap 0.35s ease, margin 0.35s ease;
+}
+
+/* Larguras de cada item no Figma (texto centralizado) */
+header:has(.acoes) nav a:nth-child(1) { width: 65px; }   /* Sobre */
+header:has(.acoes) nav a:nth-child(2) { width: 63px; }   /* Curso */
+header:has(.acoes) nav a:nth-child(3) { width: 70px; }   /* Vagas */
+header:has(.acoes) nav a:nth-child(4) { width: 161px; }  /* Para empresas */
+header:has(.acoes) nav a:nth-child(5) { width: 140px; }  /* Fale conosco */
+
+header .acoes {
+    margin-left: auto;          /* empurra as ações para a direita */
+
+    display: flex;
+    align-items: center;
+    gap: 0;                     /* os espaços são as margens de cada item */
+}
+
+.btn-lupa {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: color 0.35s ease, margin 0.35s ease;
+}
+
+.btn-lupa:hover {
+    color: #FFC629;
+    background: none;
+}
+
+/* Campo de busca: fechado tem largura 0 (invisível) */
+header .barra-busca {
+    position: static;
+    display: block;
+    flex-shrink: 0;
+
+    width: 0;
+    height: 38px;
+    margin-left: 0;
+    padding: 0;
+
+    background-color: #FFFFFF;
+    color: #032342;
+    border: 0 solid #FFC629;
+    border-radius: 11px;
+    outline: none;
+    opacity: 0;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+
+    transition: width 0.35s ease, padding 0.35s ease, margin 0.35s ease, opacity 0.2s ease;
+}
+
+.btn-entrar {
+    position: static;
+    flex-shrink: 0;
+
+    width: 81px;
+    height: 38px;
+    margin-left: 30px;          /* Figma: 30px depois da lupa */
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    border-radius: 11px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+
+    transition: background-color 0.3s ease, color 0.3s ease, margin 0.35s ease;
+}
+
+.btn-entrar:hover {
+    background-color: #FFFFFF;
+    color: #032342;
+}
+
+.btn.cadastro {
+    position: static;
+    flex-shrink: 0;
+
+    width: 145px;
+    height: 38px;
+    margin-left: 34px;          /* Figma: 34px depois do Entrar */
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFC629;
+    color: #032342;
+    border: none;
+    border-radius: 11px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: background-color 0.3s ease, margin 0.35s ease;
+}
+
+.btn.cadastro:hover {
+    background-color: #E5B200;
+    transform: none;
+}
+
+/* ---------- Busca ABERTA ----------
+   O JS coloca a classe "busca-aberta" em .acoes.
+   O campo cresce para 180px, a lupa vira o ícone dentro do campo
+   e os espaços entre os itens diminuem para caber tudo na linha. */
+
+header:has(.busca-aberta) {
+    padding-right: calc(var(--inicio) + 30px);
+}
+
+header:has(.busca-aberta) nav {
+    margin-left: 28px;
+    gap: 20px;
+}
+
+.acoes.busca-aberta .barra-busca {
+    width: 180px;
+    margin-left: -34px;         /* puxa o campo para baixo da lupa */
+    padding: 0 12px 0 40px;     /* espaço para a lupa à esquerda */
+    border-width: 2px;
+    opacity: 1;
+}
+
+.acoes.busca-aberta .btn-lupa {
+    margin-left: 10px;
+    color: #032342;             /* lupa azul sobre o campo branco */
+}
+
+.acoes.busca-aberta .btn-entrar {
+    margin-left: 14px;
+}
+
+.acoes.busca-aberta .btn.cadastro {
+    margin-left: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header nav,
+    .btn-lupa,
+    header .barra-busca,
+    .btn-entrar,
+    .btn.cadastro {
+        transition: none;
+    }
+}
+
+/* ---------- Cabeçalho das páginas logadas ----------
+   (perfil, currículo, portal de vagas, termos)
+   São as páginas sem os botões Entrar/Cadastre-se. */
+
+header:not(:has(.acoes)) {
+    background: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), #032342;
+}
+
+header:not(:has(.acoes)) nav {
+    top: 16px;
+    left: calc(var(--inicio) + 278px);
+    height: 46px;
+    gap: 80px;
+}
+
+header:not(:has(.acoes)) nav a:nth-child(1) { width: 64px; }   /* Curso */
+header:not(:has(.acoes)) nav a:nth-child(2) { width: 70px; }   /* Vagas */
+header:not(:has(.acoes)) nav a:nth-child(3) { width: 140px; }  /* Fale conosco */
+header:not(:has(.acoes)) nav a:nth-child(4) { width: 101px; }  /* Currículo */
+
+/* Perfil + círculo amarelo com o ícone */
+header:not(:has(.acoes)) nav a:nth-child(5) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+header:not(:has(.acoes)) nav a:nth-child(5) img {
+    width: 46px;
+    height: 46px;
+    padding: 3.5px;
+
+    background-color: #FFC629;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   RODAPÉ (versão final, conforme Figma)
+   Também fica no FIM do arquivo pelo mesmo motivo do
+   cabeçalho: o rodapé está repetido nos blocos acima.
+   Medidas: Figma, frame "home" (1280px), versão atualizada.
+   ===================================================== */
+
+footer {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+
+    display: block;
+    width: 100%;
+    height: 89px;
+    min-height: 0;
+    padding: 0;
+
+    /* Figma: duas camadas pretas de 18% sobre o azul #032342 */
+    background: linear-gradient(rgba(0, 0, 0, 0.33), rgba(0, 0, 0, 0.33)), #032342;
+}
+
+/* Logo */
+footer .logo {
+    position: absolute;
+    top: 14px;
+    left: calc(var(--inicio) + 62px);
+
+    width: 121px;
+    height: 61px;
+}
+
+footer .logo img {
+    width: 121px;
+    height: 61px;
+    max-height: none;
+    object-fit: contain;
+}
+
+/* Menu: no Figma os espaços entre os itens não são iguais,
+   então cada link tem a sua posição (centro do texto no Figma). */
+footer nav {
+    position: absolute;
+    top: 0;
+    left: var(--inicio);
+
+    display: block;
+    width: 1280px;
+    height: 89px;
+    max-width: none;
+    margin: 0;
+
+    pointer-events: none;       /* a área vazia do nav não bloqueia cliques */
+}
+
+footer nav a {
+    position: absolute;
+    top: 44px;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+}
+
+footer nav a:hover {
+    color: #FFC629;
+}
+
+/* No rodapé o item da página atual não tem destaque */
+footer nav a[aria-current="page"] {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+footer nav a:nth-child(1) { left: 225.8px; }   /* Sobre */
+footer nav a:nth-child(2) { left: 322.1px; }   /* Curso */
+footer nav a:nth-child(3) { left: 436.9px; }   /* Vagas */
+footer nav a:nth-child(4) { left: 566.4px; }   /* Para empresas */
+footer nav a:nth-child(5) { left: 718.7px; }   /* Fale conosco */
+
+/* Política de Privacidade: mesmo estilo do menu */
+footer nav .link-legal:last-child {
+    left: 905px;
+}
+
+/* Termos de Uso: pequeno, embaixo de Política de Privacidade */
+footer nav .link-legal:nth-last-child(2) {
+    top: 62px;
+    left: 900.3px;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 17px;
+}
+
+/* Redes sociais */
+.redes-sociais {
+    position: absolute;
+    top: 30px;
+    left: calc(var(--inicio) + 1043px);
+
+    display: flex;
+    align-items: center;
+    gap: 30px;                  /* Figma: ícones em 1043, 1106 e 1163px */
+}
+
+.redes-sociais a {
+    width: 33px;
+    height: 33px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 33px;
+    line-height: 1;
+}
+
+.redes-sociais a:hover {
+    color: #FFC629;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   BOTÃO VOLTAR AO TOPO
+   Fixo no canto inferior esquerdo. Começa escondido e o
+   JS adiciona a classe "visivel" a partir dos Destaques.
+   ===================================================== */
+
+.btn-topo {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 50;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFC629;
+    color: #032342;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    font-size: 22px;
+    cursor: pointer;
+
+    /* escondido: transparente, um pouco abaixo e sem receber clique */
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-topo.visivel {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.btn-topo:hover {
+    background-color: #E5B200;
+}
+
+.btn-topo:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-topo {
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   BARRA DE ROLAGEM (amarela)
+   ===================================================== */
+
+/* Padrão atual (Chrome 121+, Edge, Firefox): cor da barra e do trilho */
+html {
+    scrollbar-color: #FFC629 transparent;
+    scrollbar-width: thin;           /* barra fina */
+}
+
+/* Navegadores mais antigos e Safari */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #FFC629;
+    background-clip: padding-box;    /* a cor não pinta a borda... */
+    border: 2px solid transparent;   /* ...então a borda vira uma folga transparente */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #E5B200;
+}
