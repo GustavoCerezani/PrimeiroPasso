@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Empresas | Primeiro Passo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-empresas">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -29,63 +30,71 @@
         <a href="login-empresa.html" class="btn-entrar">Entrar</a>
         <a href="cadastro-empresas.html" class="btn cadastro">Cadastre-se</a>
       </div>
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </header> <!--FIM CABEÇALHO-->
 
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <!-- ========== HERO: título + botão de anunciar + foto ========== -->
-      <section class="hero-para-empresas">
-        <img src="../img/fotos/para-empresas/img-hero-para-empresas.png" alt="aperto de maos">
+      <!-- ========== HERO: título + texto + botão sobre a foto ========== -->
+      <section class="hero-empresas">
+        <img src="../img/fotos/para-empresas/hero-empresas.webp" class="hero-empresas-foto" alt="" aria-hidden="true">
         <h1>Para <span>Empresas</span></h1>
-        <p>Conecte a sua empresa a jovens talentosos e encontre profissionais motivados.</p>
-        <a href="login-empresa.html" class="btn anunciar-vagas">Anunciar Vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></a>
+        <p>Conecte sua empresa a jovens talentosos e encontre profissionais motivados.</p>
+        <a href="login-empresa.html" class="btn-anunciar">
+          Anunciar Vagas <img src="../img/icones/para-empresas/icone-seta-longa.svg" alt="">
+        </a>
       </section> <!-- fim hero -->
 
       <!-- ========== POR QUE ANUNCIAR: 4 cards de vantagens ========== -->
-      <section class="anunciar">
-        <img src="../img/icones/para-empresas/icone-predio.png" alt="icone de predio">
-        <h2>Por que anunciar conosco?</h2>
-        <div class="cards-para-empresas">
-          <!-- CARD 1 -->
-          <div class="card-empresa">
-            <img src="../img/icones/para-empresas/icone-usuarios.png" alt="icone com tres usuarios">
-            <h3>Atraia jovens talentos motivadores e preparados</h3>
-          </div> <!-- fim card 1 -->
+      <section class="vantagens">
+        <h2><img src="../img/icones/para-empresas/icone-predio.svg" alt=""> Por que anunciar conosco?</h2>
 
-          <!-- CARD 2 -->
-          <div class="card-empresa">
-            <img src="../img/icones/para-empresas/icone-raio.png" alt="icone de raio">
+        <div class="cards-vantagens">
+          <div class="card-vantagem">
+            <img src="../img/icones/para-empresas/icone-usuarios.svg" class="icone-usuarios" alt="">
+            <h3>Atraia jovens talentos motivados e preparados</h3>
+          </div>
+
+          <div class="card-vantagem">
+            <img src="../img/icones/para-empresas/icone-raio.svg" class="icone-raio" alt="">
             <h3>Processos simples e rápidos</h3>
-          </div> <!-- fim card 2 -->
+          </div>
 
-          <!-- CARD 3 -->
-          <div class="card-empresa">
-            <img src="../img/icones/para-empresas/icone-escudo.png" alt="icone de escudo">
+          <div class="card-vantagem">
+            <img src="../img/icones/para-empresas/icone-escudo.svg" class="icone-escudo" alt="">
             <h3>Divulgue suas vagas gratuitamente</h3>
-          </div> <!-- fim card 3-->
+          </div>
 
-          <!-- CARD 4 -->
-          <div class="card-empresa">
-            <img src="../img/icones/para-empresas/icone-estrela.png" alt="icone de estrela">
+          <div class="card-vantagem">
+            <img src="../img/icones/para-empresas/icone-estrela.svg" class="icone-estrela" alt="">
             <h3>Fortaleça sua marca como uma empresa que apoia o futuro</h3>
-          </div> <!-- fim card 4-->
-        </div> <!-- fim cards para empresas -->
+          </div>
+        </div> <!-- fim cards -->
       </section>
 
       <!-- ========== BANNER: levar para o cadastro de empresa ========== -->
-      <section class="banners banner-para-empresas">
-        <img src="../img/icones/para-empresas/icone-mala-amarela.png" alt="icone de mala">
-        <h2>Cadastre a sua empresa em poucos minutos</h2>
-        <p>Preencha o formulário e comece a receber candidatos agora mesmo.</p>
-        <a href="cadastro-empresas.html" class="btn cadastrar-empresa">Cadastrar Empresa <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></a>
+      <section class="banner-cadastro">
+        <img src="../img/icones/para-empresas/icone-maleta.svg" class="icone-maleta" alt="">
+        <h2>Cadastre sua empresa em poucos minutos</h2>
+        <p>Preencha o formulário e comece a receber candidatos agora mesmo</p>
+        <a href="cadastro-empresas.html" class="btn-cadastrar-empresa">
+          Cadastrar Empresa <img src="../img/icones/comuns/icone-seta.png" alt="">
+        </a>
       </section> <!-- fim banner -->
 
       <!-- ========== DÚVIDAS: link para Fale conosco ========== -->
-      <section class="duvidas">
+      <section class="duvidas-empresas">
         <h2>Dúvidas?</h2>
-        <img src="../img/icones/comuns/icone-linha-unica.png" alt="icone de linha">
         <p>Nossa equipe está pronta para ajudar.</p>
-        <a href="fale-conosco.html" class="btn-duvidas">
-          <img src="../img/icones/comuns/icone-carta.png" alt="icone de carta">Fale Conosco <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta">
+        <a href="fale-conosco.html" class="btn-fale-conosco">
+          <img src="../img/icones/para-empresas/icone-carta.svg" class="icone-carta" alt="">
+          Fale conosco
+          <img src="../img/icones/comuns/icone-seta.png" class="icone-seta" alt="">
         </a>
       </section> <!-- fim dúvidas -->
     </main>

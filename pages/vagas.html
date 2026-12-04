@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vagas | Primeiro Passo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-vagas">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -29,34 +30,42 @@
         <a href="login-usuario.html" class="btn-entrar">Entrar</a>
         <a href="cadastro-usuario.html" class="btn cadastro">Cadastre-se</a>
       </div>
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </header> <!--FIM CABEÇALHO-->
+
+    <!-- Ícone de Libras: fixo na lateral (fora das seções para não herdar regras delas) -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
 
     <main>
       <!-- ========== HERO: Título + botão + foto ========== -->
       <section class="hero-vagas">
         <h1>Vagas de <span>Emprego</span></h1>
-        <p>Encontre a oportunidade ideal para dar o primeiro passo na sua carreira.</p>
+        <p>Encontre a oportunidade ideal para dar o primeiro passo na sua carreira</p>
 
         <a href="#pesquisar-vagas" class="btn buscar-vagas">
           <img src="../img/icones/vagas/icone-lupa-vagas.png" alt="icone de lupa">Buscar Vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta">
         </a>
-        <img src="../img/fotos/vagas/img-jovem.png" alt="jovem sorrindo">
+        <img src="../img/fotos/home/fundo-jovem.webp" class="vagas-fundo" alt="" aria-hidden="true">
+        <img src="../img/fotos/vagas/vagas-jovem.webp" class="vagas-foto" alt="Jovem sorrindo segurando a alça da mochila">
       </section> <!-- fim hero-->
 
       <!-- ========== PESQUISA: cargo, cidade, área e botão ========== -->
-      <form action="vagas.html" method="get" id="pesquisar-vagas">
+      <form action="login-usuario.html" method="get" id="pesquisar-vagas">
         <h2><img src="../img/icones/vagas/icone-lupa-vagas.png" alt="icone de lupa"> Pesquisar Vagas</h2>
         <div class="campo">
           <img src="../img/icones/vagas/icone-lupa-branca.png" alt="icone de lupa">
-          <input type="search" name="cargo" id="cargo" placeholder="Digite o cargo ou área..." required>
+          <input type="search" name="cargo" id="cargo" placeholder="Digite o cargo ou área...">
         </div>
         <div class="campo">
           <img src="../img/icones/vagas/icone-localizacao-vagas.png" alt="icone de localização">
-          <input type="text" name="cidade" id="cidade" placeholder="Sua cidade ou região" required>
+          <input type="text" name="cidade" id="cidade" placeholder="Sua cidade ou região">
         </div>
         <div class="select">
           <select name="area" id="area" required>
-            <option value="todos">Todas as Áreas</option>
+            <option value="todos">Todas as áreas</option>
             <option value="tecnologia">Tecnologia</option>
             <option value="administracao">Administração</option>
             <option value="design">Design</option>
@@ -69,9 +78,9 @@
 
       <!-- ========== VAGAS EM DESTAQUE: 3 vagas ========== -->
       <section class="destaques-vagas">
-        <h2>Vagas em Destaque</h2>
+        <h2>Vagas em destaque</h2>
         <img src="../img/icones/comuns/icone-linha-unica.png" alt="icone de linha">
-        <button type="button" class="btn-vagas">Ver todas as vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+        <a href="login-usuario.html" class="btn-vagas">Ver todas as vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></a>
         <div class="cards-vagas">
           <!-- CARD 1: Auxiliar de Loja -->
           <div class="card-vaga">
@@ -79,7 +88,7 @@
             <h3>Auxiliar de Loja</h3>
             <p>São Paulo - SP</p>
             <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 20h/Semanal
+              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 20h/semanal
             </p> 
             <a href="login-usuario.html" class="btn-detalhes" data-card="vaga-auxiliar">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></a>
           </div> <!-- fim card 1-->
@@ -87,10 +96,10 @@
           <!-- CARD 2: Jovem Aprendiz -->
           <div class="card-vaga">
             <img src="../img/icones/vagas/icone-notebook-vagas.png" alt="icone de notebook">
-            <h3>Jovem Aprendiz (Administrativo) </h3>
+            <h3>Jovem Aprendiz<br>(Administrativo)</h3>
             <p>Cotia - SP</p>
             <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h/Semanal
+              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h/semanal
             </p>
             <a href="login-usuario.html" class="btn-detalhes" data-card="vaga-jovem">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></a>
           </div> <!-- fim card 2 -->
@@ -101,7 +110,7 @@
             <h3>Atendente</h3>
             <p>Osasco - SP</p>
             <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 24h/Semanal
+              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 24h/semanal
             </p> 
             <a href="login-usuario.html" class="btn-detalhes" data-card="vaga-atendente">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></a>
           </div> <!-- fim card 3 -->

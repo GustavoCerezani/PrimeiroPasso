@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  E-MAIL DO CHAMADO (vai para a equipe: primeiropasso.proa@gmail.com)
+  Onde usar: EmailJS > Email Templates > modelo "Chamado" > Content > Edit Content > Code (</>)
+  Variáveis: {{nome}}, {{email}}, {{assunto}}, {{mensagem}} (formulário)
+             {{protocolo}}, {{data_envio}} (geradas pelo script)
+  Use chaves duplas (como em {{nome}}): o EmailJS escapa o texto e ninguém consegue injetar HTML.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova solicitação de contato</title>
+</head>
+<body style="margin:0; padding:0; background-color:#EFF5FB;">
+
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+    Protocolo {{protocolo}} &bull; {{assunto}}
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EFF5FB;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background-color:#FFFFFF; border-radius:20px; overflow:hidden; font-family:Poppins, Arial, sans-serif;">
+
+          <!-- Topo azul com logo -->
+          <tr>
+            <td style="background-color:#032342; padding:22px 32px;">
+              <img src="https://raw.githubusercontent.com/GustavoCerezani/PrimeiroPasso/main/img/logo.png" width="105" height="53" alt="Primeiro Passo" style="display:block; border:0; color:#FFC629; font-family:Poppins, Arial, sans-serif; font-size:18px; font-weight:800;">
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#FFC629; height:6px; line-height:6px; font-size:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Título -->
+          <tr>
+            <td style="padding:32px 32px 0;">
+              <p style="margin:0; color:#536678; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Atendimento &bull; Nova solicitação</p>
+              <h1 style="margin:6px 0 0; color:#032342; font-size:24px; line-height:32px; font-weight:800;">{{assunto}}</h1>
+            </td>
+          </tr>
+
+          <!-- Dados da solicitação -->
+          <tr>
+            <td style="padding:24px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #D2DCE5; border-radius:12px; font-size:14px; line-height:21px;">
+                <tr>
+                  <td width="130" style="padding:14px 18px 8px; color:#536678; font-weight:600;">Protocolo</td>
+                  <td style="padding:14px 18px 8px; color:#032342; font-weight:800; letter-spacing:0.5px;">{{protocolo}}</td>
+                </tr>
+                <tr>
+                  <td width="130" style="padding:0 18px 8px; color:#536678; font-weight:600;">Recebido em</td>
+                  <td style="padding:0 18px 8px; color:#032342;">{{data_envio}}</td>
+                </tr>
+                <tr>
+                  <td width="130" style="padding:0 18px 8px; color:#536678; font-weight:600;">Nome</td>
+                  <td style="padding:0 18px 8px; color:#032342;">{{nome}}</td>
+                </tr>
+                <tr>
+                  <td width="130" style="padding:0 18px 14px; color:#536678; font-weight:600;">E-mail</td>
+                  <td style="padding:0 18px 14px; color:#032342;">{{email}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Mensagem -->
+          <tr>
+            <td style="padding:24px 32px 32px;">
+              <p style="margin:0 0 8px; color:#536678; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Mensagem</p>
+              <div style="padding:18px 20px; background-color:#EFF5FB; border-left:4px solid #FFC629; border-radius:8px; color:#032342; font-size:15px; line-height:24px; white-space:pre-wrap;">{{mensagem}}</div>
+            </td>
+          </tr>
+
+          <!-- Rodapé -->
+          <tr>
+            <td style="background-color:#032342; padding:18px 32px;">
+              <p style="margin:0; color:#C6D6E5; font-size:12px; line-height:18px;">
+                Primeiro Passo <span style="color:#FFC629;">&bull;</span> Notificação automática do formulário de contato.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

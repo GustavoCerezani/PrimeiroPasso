@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cursos | Primeiro Passo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-cursos">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -29,32 +30,39 @@
         <a href="login-usuario.html" class="btn-entrar">Entrar</a>
         <a href="cadastro-usuario.html" class="btn cadastro">Cadastre-se</a>
       </div>
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </header> <!--FIM CABEÇALHO-->
+
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
 
     <main>
       <!-- ========== HERO: título da página + capelo ========== -->
       <section class="hero-cursos">
         <h1>Nossos <span>Cursos!</span></h1>
-        <p>Aprenda, desenvolva suas habilidades e dê um passo à frente na sua carreira.</p>
+        <p>Aprenda, desenvolva suas habilidades e dê um passo <br>à frente na sua carreira</p>
         <img src="../img/icones/cursos/icone-capelo.png" alt="icone de capelo">
       </section> <!-- fim .hero-cursos -->
 
       <!--FILTROS menu cursos-->
       <section class="menu-cursos">
         <div class="filtros">
-          <button type="button" class="btn-filtro">Todos</button>
-          <button type="button" class="btn-filtro"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</button>
-          <button type="button" class="btn-filtro"><img src="../img/icones/cursos/icone-grafico.png" alt="icone de grafico">Administração</button>
-          <button type="button" class="btn-filtro"><img src="../img/icones/cursos/icone-paleta.png" alt="icone de paleta">Design</button>
-          <button type="button" class="btn-filtro"><img src="../img/icones/cursos/icone-megafone.png" alt="icone de megafone">Marketing</button>
-          <button type="button" class="btn-filtro"><img src="../img/icones/cursos/icone-engrenagem.png" alt="icone de engrenagem">Outros</button>
+          <button type="button" class="btn-filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn-filtro" data-filtro="tecnologia" aria-pressed="false"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</button>
+          <button type="button" class="btn-filtro" data-filtro="administracao" aria-pressed="false"><img src="../img/icones/cursos/icone-grafico.png" alt="icone de grafico">Administração</button>
+          <button type="button" class="btn-filtro" data-filtro="design" aria-pressed="false"><img src="../img/icones/cursos/icone-paleta.png" alt="icone de paleta">Design</button>
+          <button type="button" class="btn-filtro" data-filtro="marketing" aria-pressed="false"><img src="../img/icones/cursos/icone-megafone.png" alt="icone de megafone">Marketing</button>
+          <button type="button" class="btn-filtro" data-filtro="outros" aria-pressed="false"><img src="../img/icones/cursos/icone-engrenagem.png" alt="icone de engrenagem">Outros</button>
         </div>
       </section> <!-- fim .menu-cursos-->
 
       <!-- ========== LISTA DE CURSOS: 6 cards ========== -->
       <section class="cards-cursos">
         <!-- Card 1: Front-End (Tecnologia) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="tecnologia">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</span>
             <img src="../img/fotos/cursos/img-tecnologia.png" alt="Código de programação em uma tela de computador">
@@ -72,7 +80,7 @@
         </div> <!--fim card 1-->
 
         <!-- Card 2: Gestão de Carreira (Administração) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="administracao">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Administração</span>
             <img src="../img/fotos/cursos/img-administracao.png" alt="Mesa de trabalho com notebook, papéis e gráficos">
@@ -90,14 +98,14 @@
         </div> <!--fim card 2-->
 
         <!-- Card 3: Design de Interiores (Design) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="design">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Design</span>
             <img src="../img/fotos/cursos/img-design.png" alt="Paleta de cores e esboços de projetos sobre a mesa">
           </div>
 
           <h2>Design de Interiores Básico</h2>
-          <p>Aprenda a criar artes incríveis e se destacar no mercado.</p>
+          <p>Aprenda a criar artes incríveis e se destacar no mercado</p>
 
           <p class="detalhes">
             <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 50h |
@@ -108,7 +116,7 @@
         </div> <!--fim card 3-->
 
         <!-- Card 4: Marketing Digital (Marketing) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="marketing">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Marketing</span>
             <img src="../img/fotos/cursos/img-marketing.png" alt="Pessoa usando um notebook com ícones de anúncios na tela">
@@ -126,7 +134,7 @@
         </div> <!--fim card 4-->
 
         <!-- Card 5: Comunicação e Atendimento (Administração) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="administracao">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Administração</span>
             <img src="../img/fotos/cursos/img-comunicacao.png" alt="Atendente de fone de ouvido sorrindo em frente ao computador">
@@ -144,7 +152,7 @@
         </div> <!--fim card 5-->
 
         <!-- Card 6: Excel e Informática (Tecnologia) -->
-        <div class="card-curso">
+        <div class="card-curso" data-categoria="tecnologia">
           <div class="imagem-curso">
             <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</span>
             <img src="../img/fotos/cursos/img-informatica.png" alt="Notebook com planilha e gráficos ao lado de uma xícara de café">
@@ -160,6 +168,9 @@
 
           <button type="button" class="btn acessar-curso" data-card="previa-excel">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
         </div> <!-- fim card 6 -->
+
+        <!-- Aparece quando o filtro escolhido não tem cursos -->
+        <p class="sem-cursos" hidden>Ainda não temos cursos nesta área. Em breve teremos novidades!</p>
       </section>
 
       <!-- ========== BANNER FINAL: "Invista em VOCÊ!" ========== -->

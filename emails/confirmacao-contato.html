@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  E-MAIL DE CONFIRMAÇÃO (vai para quem preencheu o Fale conosco)
+  Onde usar: EmailJS > Email Templates > modelo "Confirmação" > Content > Edit Content > Code (</>)
+  Variáveis do formulário: {{nome}}, {{protocolo}}, {{data_envio}} (as duas últimas o script gera)
+  E-mail usa tabela e estilo inline de propósito: Gmail e Outlook ignoram boa parte do CSS moderno.
+  ANTES DE USAR: confira se SITE e LOGO (procure por "gustavocerezani") abrem no navegador.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recebemos sua mensagem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; padding:0; background-color:#EFF5FB;">
+
+  <!-- Texto de prévia (aparece ao lado do assunto na caixa de entrada) -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+    Sua solicitação foi registrada com o protocolo {{protocolo}}. Nossa equipe retornará em breve.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EFF5FB;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background-color:#FFFFFF; border-radius:24px; overflow:hidden;">
+
+          <!-- Topo azul com logo -->
+          <tr>
+            <td align="left" style="background-color:#032342; padding:24px 40px;">
+              <img src="https://raw.githubusercontent.com/GustavoCerezani/PrimeiroPasso/main/img/logo.png" width="121" height="61" alt="Primeiro Passo" style="display:block; border:0; color:#FFC629; font-family:Poppins, Arial, sans-serif; font-size:20px; font-weight:800;">
+            </td>
+          </tr>
+
+          <!-- Faixa amarela -->
+          <tr>
+            <td style="background-color:#FFC629; height:6px; line-height:6px; font-size:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Conteúdo -->
+          <tr>
+            <td style="padding:40px 40px 8px; font-family:Poppins, Arial, sans-serif;">
+              <p style="margin:0 0 8px; color:#536678; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">
+                Confirmação de recebimento
+              </p>
+              <h1 style="margin:0; color:#032342; font-size:28px; line-height:36px; font-weight:800;">
+                Olá, {{nome}}.<br>
+                <span style="color:#032342;">Recebemos sua solicitação.</span>
+              </h1>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 22px;">
+                <tr><td style="background-color:#FFC629; width:90px; height:4px; line-height:4px; font-size:0; border-radius:2px;">&nbsp;</td></tr>
+              </table>
+              <p style="margin:0; color:#032342; font-size:16px; line-height:26px;">
+                Agradecemos o seu contato com o <strong>Primeiro Passo</strong>. Sua mensagem foi registrada e encaminhada à nossa equipe de atendimento, que retornará em breve por este e-mail.
+              </p>
+
+              <!-- Protocolo -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px; border:1px solid #D2DCE5; border-radius:12px;">
+                <tr>
+                  <td style="padding:16px 20px; font-family:Poppins, Arial, sans-serif;">
+                    <p style="margin:0; color:#536678; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Número do protocolo</p>
+                    <p style="margin:4px 0 0; color:#032342; font-size:22px; font-weight:800; letter-spacing:1px;">{{protocolo}}</p>
+                    <p style="margin:4px 0 0; color:#536678; font-size:13px;">Registrado em {{data_envio}}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Próximas etapas -->
+          <tr>
+            <td style="padding:24px 40px 8px; font-family:Poppins, Arial, sans-serif;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EFF5FB; border-radius:16px;">
+                <tr>
+                  <td style="padding:24px;">
+                    <p style="margin:0 0 16px; color:#032342; font-size:16px; font-weight:800;">Próximas etapas</p>
+
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td valign="top" style="padding:0 14px 14px 0;">
+                          <div style="width:32px; height:32px; line-height:32px; background-color:#FFC629; border-radius:9px; text-align:center; color:#032342; font-size:14px; font-weight:800;">1</div>
+                        </td>
+                        <td valign="top" style="padding:0 0 14px; color:#536678; font-size:14px; line-height:21px;">
+                          <strong style="color:#032342;">Análise da solicitação</strong><br>Nossa equipe avalia sua mensagem e o assunto informado.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td valign="top" style="padding:0 14px 14px 0;">
+                          <div style="width:32px; height:32px; line-height:32px; background-color:#FFC629; border-radius:9px; text-align:center; color:#032342; font-size:14px; font-weight:800;">2</div>
+                        </td>
+                        <td valign="top" style="padding:0 0 14px; color:#536678; font-size:14px; line-height:21px;">
+                          <strong style="color:#032342;">Retorno por e-mail</strong><br>A resposta será enviada para este endereço. Verifique também a caixa de spam.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td valign="top" style="padding:0 14px 0 0;">
+                          <div style="width:32px; height:32px; line-height:32px; background-color:#FFC629; border-radius:9px; text-align:center; color:#032342; font-size:14px; font-weight:800;">3</div>
+                        </td>
+                        <td valign="top" style="color:#536678; font-size:14px; line-height:21px;">
+                          <strong style="color:#032342;">Acompanhamento</strong><br>Para complementar sua solicitação, responda a este e-mail informando o número do protocolo.
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Botão -->
+          <tr>
+            <td align="left" style="padding:28px 40px 8px; font-family:Poppins, Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="background-color:#FFC629; border-radius:43px;">
+                    <a href="https://gustavocerezani.github.io/PrimeiroPasso/" target="_blank" style="display:inline-block; padding:15px 34px; color:#032342; font-family:Poppins, Arial, sans-serif; font-size:16px; font-weight:600; text-decoration:none;">
+                      Acessar o Primeiro Passo &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Aviso de segurança -->
+          <tr>
+            <td style="padding:24px 40px 36px; font-family:Poppins, Arial, sans-serif;">
+              <p style="margin:0; padding:14px 16px; background-color:#FFF7DD; border-left:4px solid #FFC629; border-radius:8px; color:#536678; font-size:13px; line-height:20px;">
+                <strong style="color:#032342;">Dica de segurança:</strong> o Primeiro Passo nunca pede sua senha por e-mail.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Rodapé azul -->
+          <tr>
+            <td style="background-color:#032342; padding:24px 40px; font-family:Poppins, Arial, sans-serif;">
+              <p style="margin:0 0 6px; color:#FFFFFF; font-size:14px; font-weight:600;">
+                Primeiro Passo <span style="color:#FFC629;">&bull;</span> Atendimento
+              </p>
+              <p style="margin:0; color:#C6D6E5; font-size:12px; line-height:18px;">
+                Esta é uma mensagem automática, enviada porque este endereço foi informado no formulário de contato do Primeiro Passo. Caso você não tenha feito esta solicitação, desconsidere este e-mail.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

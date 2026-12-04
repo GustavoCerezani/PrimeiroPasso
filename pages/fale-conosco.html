@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fale Conosco | Primeiro Passo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-contato">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -29,90 +30,107 @@
         <a href="login-usuario.html" class="btn-entrar">Entrar</a>
         <a href="cadastro-usuario.html" class="btn cadastro">Cadastre-se</a>
       </div>
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </header> <!--FIM CABEÇALHO-->
 
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <!-- ========== HERO: texto à esquerda + formulário à direita ========== -->
-      <section class="hero-fale-conosco">
-        <!-- hero esquerda -->
-        <div class="hero-texto">
-          <h1>Vamos <span>Conversar?</span></h1>
-          <p>Tem alguma dúvida, sugestão ou precisa de ajuda? Conte para a gente.</p>
-          <div class="contato">
-            <img src="../img/icones/fale-conosco/icone-balao-de-mensagem.png" alt="icone balao de mensagem">
+      <!-- ========== CONTATO: texto à esquerda + formulário à direita ========== -->
+      <section class="hero-contato">
+        <h1>Vamos <span>conversar?</span></h1>
+        <p class="hero-contato-texto">Tem uma dúvida, sugestão ou precisa de ajuda? Conte para a gente.</p>
+
+        <!-- Assuntos mais comuns -->
+        <ul class="canais">
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-mensagem.svg" alt=""></span>
             <h2>Dúvidas sobre vagas</h2>
             <p>Conte qual oportunidade você está buscando.</p>
-          </div>
-
-          <div class="contato">
-            <img src="../img/icones/fale-conosco/icone-usuario-fale-conosco.png" alt="icone de usuario">
-            <h2>Ajuda com o seu cadastro</h2>
+          </li>
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-pessoa.svg" alt=""></span>
+            <h2>Ajuda com seu cadastro</h2>
             <p>Descreva a dificuldade para acessar ou criar sua conta.</p>
-          </div>
+          </li>
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-predio.svg" alt=""></span>
+            <h2>Empresas e parcerias</h2>
+            <p>Fale sobre sua empresa e como podemos ajudar.</p>
+          </li>
+        </ul>
 
-          <div class="contato">
-            <img src="../img/icones/fale-conosco/icone-predio-fale-conosco.png" alt="icone de predio">
-            <h2>Empresas e Parcerias</h2>
-            <p>Fale sobre sua empresa e como podemos te ajudar.</p>
-          </div>
+        <p class="hero-contato-rodape">Sua opinião faz parte do nosso próximo passo.</p>
 
-          <p>Sua opinião faz parte do nosso próximo passo. </p>
+        <img src="../img/mascote/robo-fale-conosco.webp" class="robo-contato" alt="" aria-hidden="true">
 
-        </div> <!-- fim hero texto -->
-
-        <div class="icone">
-          <img src="../img/mascote/robo-esquerda.png" alt="icone de robô">
-        </div>
-
-        <!-- HERO FORMULÁRIO -->
-        <div class="hero-formulario">
+        <!-- Formulário -->
+        <div class="formulario-contato">
           <h2>Envie sua mensagem</h2>
-          <p>Preencha abaixo. Vamos entender como te ajudar.</p>
+          <p>Preencha abaixo. Vamos entender como ajudar.</p>
 
-          <form action="" method="post" class="form-contato">
-            <label for="nome">Nome Completo</label>
-            <input type="text" name="nome" id="nome" placeholder="Como podemos chamar você?" required> 
+          <form action="" method="post">
+            <div class="campo-contato">
+              <label for="nome">Nome completo</label>
+              <input type="text" name="nome" id="nome" maxlength="80" placeholder="Como podemos chamar você?" required>
+            </div>
 
-            <label for="email">E-Mail</label>
-            <input type="email" name="email" id="email" placeholder="Digite seu e-mail para contato" required>
+            <div class="campo-contato">
+              <label for="email">E-mail</label>
+              <input type="email" name="email" id="email" maxlength="120" placeholder="Digite seu e-mail para contato" required>
+            </div>
 
-            <label for="assunto">Assunto</label>
-            <input type="text" name="assunto" id="assunto" placeholder="Sobre o que você quer conversar?" required>
+            <div class="campo-contato">
+              <label for="assunto">Assunto</label>
+              <input type="text" name="assunto" id="assunto" maxlength="120" placeholder="Sobre o que você quer conversar?" required>
+            </div>
 
-            <label for="mensagem">Mensagem</label>
-            <textarea name="mensagem" id="mensagem" placeholder="Escreva sua dúvida ou sugestão aqui" required></textarea>
+            <div class="campo-contato campo-mensagem">
+              <label for="mensagem">Mensagem</label>
+              <textarea name="mensagem" id="mensagem" maxlength="2000" placeholder="Escreva sua dúvida ou sugestão aqui..." required></textarea>
+            </div>
 
-            <input type="checkbox" name="concordo" id="concordo" value="sim" required>
-            <label for="concordo">Concordo com o uso dos meus dados para receber uma resposta, conforme a política de privacidade.</label>
+            <div class="consentimento">
+              <input type="checkbox" name="concordo" id="concordo" value="sim" required>
+              <label for="concordo">Concordo com o uso dos meus dados para receber uma resposta, conforme a <a href="politica-termos.html">política de privacidade</a>.</label>
+            </div>
 
-            <button type="submit" class="btn enviar-mensagem">Enviar Mensagem</button>
+            <!-- Preenchidos pelo script na hora do envio (vão para os e-mails) -->
+            <input type="hidden" name="protocolo">
+            <input type="hidden" name="data_envio">
+
+            <button type="submit" class="btn-enviar-mensagem">Enviar mensagem</button>
           </form>
-        </div> <!-- fim hero formulário -->
+        </div> <!-- fim formulário -->
       </section>
 
       <!-- ========== DICAS ANTES DE ENVIAR: 3 cards numerados ========== -->
-      <section class="dicas">
+      <section class="dicas-contato">
         <h2>Antes de enviar, veja estas dicas</h2>
-        <!-- CARD DICA 1 -->
-        <div class="card-dica">
-          <span>01</span>
-          <h3>Sobre uma vaga?</h3>
-          <p>Informe o nome da vaga e a cidade para explicar melhor sua dúvida.</p>
-        </div> <!-- fim card dica 1 -->
 
-        <!-- CARD DICA 2 -->
-        <div class="card-dica">
-          <span>02</span>
-          <h3>Dificuldade no cadastro?</h3>
-          <p>Conte em qual etapa aconteceu. Não envie sua senha na mensagem.</p>
-        </div> <!-- fim card dica 2 -->
+        <div class="cards-dicas">
+          <div class="card-dica-contato">
+            <span>01</span>
+            <h3>Sobre uma vaga?</h3>
+            <p>Informe o nome da vaga e a cidade para explicar melhor sua dúvida.</p>
+          </div>
 
-        <!-- CARD DICA 3 -->
-        <div class="card-dica">
-          <span>03</span>
-          <h3>Representa uma empresa?</h3>
-          <p>Inclua o nome da empresa e o motivo do contato no campo de mensagem.</p>
-        </div> <!-- fim card dica 3 -->
+          <div class="card-dica-contato">
+            <span>02</span>
+            <h3>Dificuldade no cadastro?</h3>
+            <p>Conte em qual etapa aconteceu. Não envie sua senha na mensagem.</p>
+          </div>
+
+          <div class="card-dica-contato">
+            <span>03</span>
+            <h3>Representa uma empresa?</h3>
+            <p>Inclua o nome da empresa e o motivo do contato no campo de mensagem.</p>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -141,17 +159,22 @@
       </div>
     </footer> <!-- fim rodapé -->
 
-    <!-- ========== POP-UP: "Botão de Envio Acionado". Abre ao enviar o formulário ========== -->
-    <div class="cards-demonstracao">
-      <div class="card-demo">
-        <img src="../img/icones/fale-conosco/icone-balao-card.png" alt="icone de balao de mensagem">
-        <span>Demonstração do protótipo</span>
-        <h2>Botão de Envio Acionado</h2>
-        <p>No site, este botão enviará sua mensagem para a equipe. Aqui você está navegando por uma demonstração: Nenhuma mensagem foi enviada.</p>
-        <button type="button" class="btn amarelo-popup">Voltar ao formulário</button>
+    <!-- ========== POP-UP DO ENVIO ==========
+         Começa escondido (hidden). O JS mostra e troca os textos:
+         demonstração (sem EmailJS configurado), sucesso ou erro. -->
+    <div class="modal-contato" hidden>
+      <div class="modal-contato-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-contato-titulo">
+        <img src="../img/icones/fale-conosco/icone-mensagem.svg" class="modal-contato-icone" alt="">
+        <span class="modal-contato-etiqueta">Demonstração do protótipo</span>
+        <h2 id="modal-contato-titulo">Botão de envio acionado</h2>
+        <p class="modal-contato-texto">No site, este botão enviará sua mensagem para a equipe. Aqui você está navegando por uma demonstração: nenhuma mensagem foi enviada.</p>
+        <button type="button" class="btn-fechar-modal">Voltar ao formulário</button>
       </div>
-    </div> <!-- fim Pop Up -->
+    </div> <!-- fim pop-up -->
 
+    <!-- EmailJS: biblioteca que envia o e-mail + nossas chaves públicas -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script src="../js/config-email.js"></script>
     <script src="../js/script.js"></script>
   </body>
 </html>
