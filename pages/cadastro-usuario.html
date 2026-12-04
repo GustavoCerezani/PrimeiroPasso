@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-cadastro">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -36,65 +36,82 @@
       </button>
     </header> <!-- fim cabeçalho -->
 
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <!-- ========== HERO: texto à esquerda + foto + formulário à direita ========== -->
-      <section class="hero-usuario">
-        <div class="texto">
-          <h1>Faça seu <span>Cadastro!</span></h1>
-          <p>Crie sua conta e tenha acesso a vagas, dicas de carreira e muito mais.</p>
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-usuario/icone-mala-cadastro.png" alt="icone de mala">
-            <h2>Encontre vagas de primeiro emprego</h2>
-          </div>
+      <!-- ========== CADASTRO: texto à esquerda + robô + formulário à direita ========== -->
+      <section class="hero-cadastro">
+        <h1>Faça seu <span>cadastro!</span></h1>
+        <p class="hero-cadastro-texto">Crie sua conta e tenha acesso a vagas, dicas de carreira e muito mais</p>
 
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-usuario/icone-lampada-cadastro.png" alt="icone de lampada">
-            <h2>Receba dicas de carreira</h2>
-          </div>
+        <!-- Vantagens de criar a conta -->
+        <ul class="vantagens-cadastro">
+          <li><img src="../img/icones/cadastro-usuario/icone-mala.svg" alt=""> <span>Encontre vagas<br>de primeiro emprego</span></li>
+          <li><img src="../img/icones/cadastro-usuario/icone-lampada.svg" alt=""> <span>Receba dicas de carreira</span></li>
+          <li><img src="../img/icones/cadastro-usuario/icone-grafico.svg" alt=""> <span>Construa um futuro melhor</span></li>
+        </ul>
 
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-usuario/icone-grafico-cadastro.png" alt="icone de grafico">
-            <h2>Construa um futuro melhor</h2>
-          </div>
-        </div> <!-- fim texto -->
+        <img src="../img/mascote/robo-cadastro.webp" class="robo-cadastro" alt="" aria-hidden="true">
 
-        <div class="icone-cadastro">
-          <img src="../img/mascote/robo-cadastro.png" alt="icone de robô">
-        </div>
-
-        <!-- Lado direito: formulário de cadastro -->
-        <div class="formulario">
-          <img src="../img/icones/cadastro-usuario/icone-usuario-cadastro.png" alt="icone usuario">
+        <!-- Formulário -->
+        <div class="formulario-cadastro">
+          <img src="../img/icones/cadastro-usuario/icone-avatar.svg" class="avatar-cadastro" alt="">
           <h2>Cadastro</h2>
-          <p>Preencha seus dados abaixo para criar a sua conta</p>
+          <p class="formulario-cadastro-texto">Preencha seus dados abaixo para criar sua conta</p>
 
-          <form action="" method="post" class="form-cadastro">
+          <form action="" method="post">
+            <!-- label escondido visualmente: o leitor de tela lê, a tela mostra o placeholder -->
+            <div class="campo-cadastro">
+              <img src="../img/icones/cadastro-usuario/icone-pessoa.svg" class="icone-campo icone-pessoa" alt="">
+              <label for="nome" class="somente-leitor">Nome completo</label>
+              <input type="text" name="nome" id="nome" placeholder="Nome completo" autocomplete="name" required>
+            </div>
 
-            <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario">
-            <input type="text" name="nome" id="nome" placeholder="Nome Completo" required>
+            <div class="campo-cadastro">
+              <img src="../img/icones/cadastro-usuario/icone-email.svg" class="icone-campo icone-email" alt="">
+              <label for="email" class="somente-leitor">E-mail</label>
+              <input type="email" name="email" id="email" placeholder="E-mail" autocomplete="email" required>
+            </div>
 
-            <img src="../img/icones/comuns/icone-carta.png" alt="icone de carta">
-            <input type="email" name="email" id="email" placeholder="Email" required>
+            <div class="campo-cadastro">
+              <img src="../img/icones/cadastro-usuario/icone-cadeado.svg" class="icone-campo icone-cadeado" alt="">
+              <label for="senha" class="somente-leitor">Senha</label>
+              <input type="password" name="senha" id="senha" placeholder="Senha" autocomplete="new-password" minlength="8" required>
+            </div>
 
-            <img src="../img/icones/comuns/icone-cadeado.png" alt="icone de cadeado">
-            <input type="password" name="senha" id="senha" placeholder="Senha" required>
+            <div class="campo-cadastro">
+              <img src="../img/icones/cadastro-usuario/icone-cadeado.svg" class="icone-campo icone-cadeado" alt="">
+              <label for="confirmar-senha" class="somente-leitor">Repita sua senha</label>
+              <input type="password" name="confirmar_senha" id="confirmar-senha" placeholder="Repita sua senha" autocomplete="new-password" aria-describedby="erro-confirmar-senha" required>
+              <p class="erro-campo" id="erro-confirmar-senha" hidden>As senhas não são iguais.</p>
+            </div>
 
-            <img src="../img/icones/cadastro-usuario/icone-localizacao-formulario.png" alt="icone de localizacao">
-            <input type="text" name="cidade" id="cidade" placeholder="Cidade" required>
+            <div class="campo-cadastro">
+              <img src="../img/icones/cadastro-usuario/icone-localizacao.svg" class="icone-campo icone-localizacao" alt="">
+              <label for="cidade" class="somente-leitor">Cidade</label>
+              <input type="text" name="cidade" id="cidade" placeholder="Cidade" autocomplete="address-level2" required>
+            </div>
 
-            <input type="checkbox" name="termos" id="termos" required>
-            <label for="termos">Eu aceito os <a href="politica-termos.html">Termos de uso</a> e a <a href="politica-termos.html">Política de privacidade</a>.</label> 
+            <div class="termos-cadastro">
+              <input type="checkbox" name="termos" id="termos" required>
+              <label for="termos">Eu aceito os <a href="politica-termos.html#termos-de-uso">termos de uso</a> e a <a href="politica-termos.html#politica-de-privacidade">política de privacidade</a>.</label>
+            </div>
 
-            <button type="submit" class="btn cadastrar-usuario"><img src="../img/icones/cadastro-usuario/icone-usuario-mais.png" alt="icone adicionar usuario">Cadastrar</button>
+            <button type="submit" class="btn-cadastrar">
+              <img src="../img/icones/cadastro-usuario/icone-pessoa-mais.svg" alt=""> Cadastrar
+            </button>
 
-            <img src="../img/icones/comuns/icone-linha-esquerda.png" alt="icone de linha"> ou <img src="../img/icones/comuns/icone-linha-direita.png" alt="icone de linha">
+            <p class="divisor-ou">ou</p>
 
-            <button type="button" class="btn-google" data-card="cadastro-google"><img src="../img/icones/comuns/icone-google.png" alt="icone do Google">Cadastrar com o Google</button>
+            <button type="button" class="btn-google-cadastro" data-card="cadastro-google">
+              <img src="../img/icones/cadastro-usuario/icone-google.svg" alt=""> Cadastrar com Google
+            </button>
 
-            <p>Já tem uma conta?<a href="login-usuario.html"> Faça Login</a></p>
-          </form> <!-- fim .form-cadastro -->
-        </div>
-      </section> <!-- fim .hero-usuario -->
+            <p class="ja-tem-conta">Já tem uma conta? <a href="login-usuario.html">Faça login</a></p>
+          </form>
+        </div> <!-- fim formulário -->
+      </section>
     </main>
 
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
@@ -106,8 +123,8 @@
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html" class="link-legal">Política de Privacidade</a>
+        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -122,26 +139,21 @@
       </div>
     </footer> <!--fim rodapé-->
 
-    <!-- ========== POP-UPS DE DEMONSTRAÇÃO: 2 cards, escondidos ========== -->
-    <div class="cards-demonstracao">
-      <!-- Pop-up 1: cadastro -->
-      <div class="card-demo" id="popup-cadastro">
-        <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario">
-        <span>Demonstração do protótipo</span>
-        <h2>Botão de Cadastro Acionado</h2>
-        <p>No site, esta ação criará uma conta. Neste protótipo, nenhum dado é salvo e nenhum cadastro é realizado.</p>
-        <button type="button" class="btn amarelo-popup">Voltar ao formulário</button>
-      </div> <!-- fim pop up 1 -->
+    <!-- ========== POP-UP DE AVISO ==========
+         Começa escondido (hidden). O JS troca os textos e mostra. -->
+    <div class="modal-aviso" hidden>
+      <div class="modal-aviso-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+        <img src="../img/icones/cadastro-usuario/icone-pessoa.svg" class="modal-aviso-icone" alt="">
+        <span class="modal-aviso-etiqueta"></span>
+        <h2 id="modal-aviso-titulo"></h2>
+        <p class="modal-aviso-texto"></p>
+        <button type="button" class="btn-fechar-modal">Voltar ao formulário</button>
+      </div>
+    </div> <!-- fim pop-up -->
 
-      <!-- Pop-up 2: Google -->
-      <div class="card-demo" id="cadastro-google">
-        <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario">
-        <span>Demonstração do protótipo</span>
-        <h2>Cadastro com o Google</h2>
-        <p>No site, este botão abrirá a autenticação do Google. Nesta demonstração, não há conexão com a sua conta e nem coleta de dados.</p>
-        <button type="button" class="btn amarelo-popup">Voltar ao formulário</button>
-      </div> <!-- fim pop up 2 -->
-    </div> <!-- fim pop up -->
+    <!-- Login com Google: biblioteca do Google + nosso Client ID -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="../js/config-google.js"></script>
     <script src="../js/script.js"></script>
   </body>
 </html>

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-curriculo">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo"><img src="../img/logo.png" alt="logo primeiro passo"></a>
@@ -26,9 +26,304 @@
       </button>
     </header> <!--FIM CABEÇALHO-->
     
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
+      <!-- ========== CRIAR CURRÍCULO: menu de etapas + formulário ========== -->
+      <div class="criar-curriculo">
+        <aside class="lateral-cv">
+          <nav aria-label="Etapas do currículo">
+            <ol class="menu-etapas">
+            <li><button type="button" class="passo-cv ativo" data-ir-etapa="1" aria-current="step"><img src="../img/icones/curriculo/icone-pessoa.svg" alt=""> Informações Pessoais</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="2"><img src="../img/icones/curriculo/icone-alvo.svg" alt=""> Objetivo Profissional</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="3"><img src="../img/icones/curriculo/icone-formatura.svg" alt=""> Formação Acadêmica</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="4"><img src="../img/icones/curriculo/icone-maleta.svg" alt=""> Experiências Profissionais</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="5"><img src="../img/icones/curriculo/icone-estrela.svg" alt=""> Cursos e Qualificações</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="6"><img src="../img/icones/curriculo/icone-engrenagem.svg" alt=""> Habilidades</button></li>
+            <li><button type="button" class="passo-cv" data-ir-etapa="7"><img src="../img/icones/curriculo/icone-globo.svg" alt=""> Idiomas</button></li>
+            </ol>
+          </nav>
 
+          <div class="dica-cv">
+            <strong class="dica-titulo">Sem experiência?</strong>
+            <p class="dica-texto">Não se preocupe! Preencha mesmo assim, destacando seus cursos e habilidades</p>
+          </div>
+        </aside>
 
+        <div class="conteudo-cv">
+          <h1>Criar meu currículo</h1>
+          <p class="subtitulo-cv">Preencha as informações abaixo e nós montamos um currículo profissional para você.</p>
+
+          <form class="form-curriculo" novalidate>
+          <!-- ===== Etapa 1 ===== -->
+          <section class="etapa-cv" data-etapa="1" >
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">1</span>
+                <h2>Informações Pessoais</h2>
+                <p>Comece com seus dados principais</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="campo-cv">
+                <label for="cv-nome">Nome completo<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-nome" name="nome" placeholder="Gabriel Sena Sales" required autocomplete="name">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-email">E-mail<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="email" id="cv-email" name="email" placeholder="Sena.gabriel@gmail.com" required autocomplete="email">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-telefone">Telefone</label>
+                <input type="tel" id="cv-telefone" name="telefone" placeholder="(11) 98765-4321" autocomplete="tel" inputmode="tel" maxlength="15">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-cidade">Cidade e Estado<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-cidade" name="cidade" placeholder="São Paulo - SP" required autocomplete="address-level2">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-idade">Idade (opcional)</label>
+                <input type="number" id="cv-idade" name="idade" placeholder="18 Anos" min="14" max="99">
+              </div>
+              <div class="campo-cv campo-foto">
+                <span class="rotulo-cv">Foto (opcional)</span>
+                <label for="cv-foto" class="area-foto">
+                  <img src="../img/icones/curriculo/icone-upload.svg" alt="">
+                  <span>Clique aqui para enviar uma foto<br>ou arraste aqui</span>
+                </label>
+                <input type="file" id="cv-foto" accept="image/*" class="somente-leitor">
+              </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Etapa 2 ===== -->
+          <section class="etapa-cv" data-etapa="2" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">2</span>
+                <h2>Objetivo Profissional</h2>
+                <p>Insira suas metas e objetivos na vida profissional</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="campo-cv campo-largo">
+                <label for="cv-objetivo">Seus objetivos<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <textarea id="cv-objetivo" name="objetivo" placeholder="Ex: Busco uma oportunidade para desenvolver minhas habilidades e crescer profissionalmente..." required></textarea>
+              </div>
+              <fieldset class="campo-largo grupo-opcoes">
+                <legend>Áreas de interesse (opcional)</legend>
+                <label class="opcao-cv"><input type="checkbox" name="areas" value="Tecnologia"> Tecnologia</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Marketing"> Marketing</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Administrativo"> Administrativo</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Vendas"> Vendas</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Design"> Design</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Saúde e bem estar"> Saúde e bem estar</label><label class="opcao-cv"><input type="checkbox" name="areas" value="Outro"> Outro</label>
+              </fieldset>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Etapa 3 ===== -->
+          <section class="etapa-cv" data-etapa="3" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">3</span>
+                <h2>Formação Acadêmica</h2>
+                <p>Informe sua escolaridade e formação</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="campo-cv campo-largo">
+                <label for="cv-instituicao">Instituição<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-instituicao" name="instituicao" placeholder="Ex: Etec, Colégio Estadual" required>
+              </div>
+              <div class="campo-cv campo-largo">
+                <label for="cv-curso">Curso<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-curso" name="curso" placeholder="Ensino Médio, Técnico..." required>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-escolaridade">Escolaridade<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <select id="cv-escolaridade" name="escolaridade" required><option value="">Selecione</option><option value="Ensino Fundamental">Ensino Fundamental</option><option value="Ensino Médio">Ensino Médio</option><option value="Ensino Técnico">Ensino Técnico</option><option value="Ensino Superior">Ensino Superior</option></select>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-situacao">Situação<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <select id="cv-situacao" name="situacao" required><option value="">Selecione</option><option value="Em andamento">Em andamento</option><option value="Concluído">Concluído</option><option value="Trancado">Trancado</option></select>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-ano-inicio">Ano de início<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="number" id="cv-ano-inicio" name="ano-inicio" placeholder="Ex: 2024" required min="1990" max="2040">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-ano-conclusao">Ano de conclusão<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="number" id="cv-ano-conclusao" name="ano-conclusao" placeholder="Ex: 2025" required min="1990" max="2045">
+              </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Etapa 4 ===== -->
+          <section class="etapa-cv" data-etapa="4" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">4</span>
+                <h2>Sua experiência</h2>
+                <p>Conte um pouco sobre suas experiências de trabalho</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="campo-cv">
+                <label for="cv-empresa">Empresa<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-empresa" name="empresa" placeholder="Ex: Mercado, Loja..." required>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-cargo">Cargo<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-cargo" name="cargo" placeholder="Ex: Atendente, Auxiliar..." required>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-periodo">Período<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-periodo" name="periodo" placeholder="Ex: 03/2024 a 12/2024" required>
+              </div>
+              <div class="campo-cv"></div>
+              <div class="campo-cv campo-largo">
+                <label for="cv-atividades">Principais atividades<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <textarea id="cv-atividades" name="atividades" class="textarea-baixa" placeholder="Descreva suas atividades..." required></textarea>
+              </div>
+              <label class="sem-experiencia campo-largo"><input type="checkbox" id="cv-sem-experiencia" name="sem_experiencia"> Ainda não tenho experiência</label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Etapa 5 ===== -->
+          <section class="etapa-cv" data-etapa="5" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">5</span>
+                <h2>Seus cursos</h2>
+                <p>Adicione os cursos e certificados que você já realizou</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="grupo-repetivel" data-grupo="curso">
+              <div class="campo-cv">
+                <label for="cv-curso-nome">Nome do curso<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-curso-nome" name="curso-nome" placeholder="Ex: Informática, Marketing..." required>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-curso-instituicao">Instituição<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-curso-instituicao" name="curso-instituicao" placeholder="Ex: Proa, Senac..." required>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-curso-carga">Carga horária (opcional)</label>
+                <input type="text" id="cv-curso-carga" name="curso-carga" placeholder="Ex: 40h semanais">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-curso-ano">Ano de conclusão<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="cv-curso-ano" name="curso-ano" placeholder="Ex: Dezembro/2024" required>
+              </div>
+              </div>
+              </div>
+            </div>
+            <button type="button" class="btn-adicionar-cv" data-adicionar="curso"><img src="../img/icones/curriculo/icone-mais.svg" alt=""> Adicionar outro curso</button>
+          </section>
+
+          <!-- ===== Etapa 6 ===== -->
+          <section class="etapa-cv" data-etapa="6" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">6</span>
+                <h2>Suas habilidades</h2>
+                <p>Selecione suas principais habilidades e competências</p>
+              </div>
+              <div class="campos-etapa">
+              <fieldset class="campo-largo grupo-opcoes grupo-habilidades">
+                <legend class="somente-leitor">Habilidades</legend>
+                <label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Comunicação"> Comunicação</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Trabalho em equipe"> Trabalho em equipe</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Organização"> Organização</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Proatividade"> Proatividade</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Criatividade"> Criatividade</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Informática"> Informática</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Atendimento ao cliente"> Atendimento ao cliente</label><label class="opcao-cv opcao-check"><input type="checkbox" name="habilidades" value="Resolução de problemas"> Resolução de problemas</label>
+              </fieldset>
+              <div class="campo-outra campo-largo">
+                <label class="opcao-outra"><input type="checkbox" id="cv-outra-check"> Outra:</label>
+                <label for="cv-outra-habilidade" class="somente-leitor">Outra habilidade</label>
+                <input type="text" id="cv-outra-habilidade" placeholder="Digite outra habilidade">
+              </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Etapa 7 ===== -->
+          <section class="etapa-cv" data-etapa="7" hidden>
+            <div class="cartao-etapa">
+              <div class="cabecalho-etapa">
+                <span class="numero-etapa">7</span>
+                <h2>Seus idiomas</h2>
+                <p>Adicione os idiomas que você conhece</p>
+              </div>
+              <div class="campos-etapa">
+              <div class="grupo-repetivel" data-grupo="idioma">
+              <div class="campo-cv">
+                <label for="cv-idioma">Idioma<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <select id="cv-idioma" name="idioma" required><option value="">Selecione o idioma</option><option value="Português">Português</option><option value="Inglês">Inglês</option><option value="Espanhol">Espanhol</option><option value="Francês">Francês</option><option value="Libras">Libras</option><option value="Outro">Outro</option></select>
+              </div>
+              <div class="campo-cv">
+                <label for="cv-nivel">Nível<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <select id="cv-nivel" name="nivel" required><option value="">Selecione o nível</option><option value="Básico">Básico</option><option value="Intermediário">Intermediário</option><option value="Avançado">Avançado</option><option value="Fluente">Fluente</option><option value="Nativo">Nativo</option></select>
+              </div>
+              </div>
+              </div>
+            </div>
+            <button type="button" class="btn-adicionar-cv" data-adicionar="idioma"><img src="../img/icones/curriculo/icone-mais.svg" alt=""> Adicionar outro idioma</button>
+          </section>
+
+            <div class="navegacao-cv">
+              <button type="button" class="btn-voltar-cv" hidden><img src="../img/icones/curriculo/icone-seta.svg" alt=""> Voltar</button>
+              <button type="submit" class="btn-proximo-cv">Próximo passo <img src="../img/icones/curriculo/icone-seta.svg" alt=""></button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========== CURRÍCULO PRONTO: montado pelo JS com os dados do formulário ========== -->
+      <section class="curriculo-pronto" hidden>
+        <h1>Currículo Pronto</h1>
+        <p class="subtitulo-pronto">Confira seu currículo e faça o download ou compartilhe.</p>
+
+        <div class="folha-cv">
+          <div class="coluna-azul">
+            <div class="foto-pronto"><img src="../img/icones/curriculo/icone-pessoa.svg" alt="" class="foto-pronto-img"></div>
+
+            <h3 class="titulo-amarelo"><img src="../img/icones/curriculo/icone-contato-amarelo.svg" alt=""> Contato</h3>
+            <ul class="lista-contato">
+              <li><img src="../img/icones/curriculo/icone-telefone.svg" alt=""> <span data-cv="telefone"></span></li>
+              <li><img src="../img/icones/curriculo/icone-email-branco.svg" alt=""> <span data-cv="email"></span></li>
+              <li><img src="../img/icones/curriculo/icone-local-branco.svg" alt=""> <span data-cv="cidade"></span></li>
+            </ul>
+
+            <h3 class="titulo-amarelo"><img src="../img/icones/curriculo/icone-engrenagem-amarelo.svg" alt=""> Habilidades</h3>
+            <ul class="lista-pontos" data-cv-lista="habilidades"></ul>
+
+            <h3 class="titulo-amarelo"><img src="../img/icones/curriculo/icone-globo-amarelo.svg" alt=""> Idiomas</h3>
+            <ul class="lista-pontos" data-cv-lista="idiomas"></ul>
+          </div>
+
+          <div class="cartao-pronto">
+            <h2 data-cv="nome"></h2>
+            <p class="chamada-pronto">Candidato a uma nova oportunidade de emprego</p>
+
+            <section class="secao-pronto">
+              <h3><img src="../img/icones/curriculo/icone-alvo.svg" alt=""> Objetivo Profissional</h3>
+              <div class="conteudo-objetivo"></div>
+            </section>
+            <section class="secao-pronto">
+              <h3><img src="../img/icones/curriculo/icone-formatura.svg" alt=""> Formação Acadêmica</h3>
+              <div class="conteudo-formacao"></div>
+            </section>
+            <section class="secao-pronto">
+              <h3><img src="../img/icones/curriculo/icone-maleta.svg" alt=""> Experiências Profissionais</h3>
+              <div class="conteudo-experiencia"></div>
+            </section>
+            <section class="secao-pronto">
+              <h3><img src="../img/icones/curriculo/icone-estrela.svg" alt=""> Cursos e qualificações</h3>
+              <div class="conteudo-cursos"></div>
+            </section>
+          </div>
+
+          <div class="acoes-pronto">
+            <button type="button" class="btn-pronto btn-baixar"><img src="../img/icones/curriculo/icone-baixar.svg" alt=""> Baixar currículo<br>(PDF)</button>
+            <button type="button" class="btn-pronto btn-compartilhar"><img src="../img/icones/curriculo/icone-compartilhar.svg" alt=""> Compartilhar<br>Currículo</button>
+            <button type="button" class="btn-pronto btn-editar"><img src="../img/icones/curriculo/icone-lapis.svg" alt=""> Editar Currículo</button>
+          </div>
+        </div>
+      </section>
     </main>
  
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
@@ -40,8 +335,8 @@
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html" class="link-legal">Política de Privacidade</a>
+        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -55,6 +350,17 @@
         </a>
       </div>
     </footer> <!-- fim rodapé -->
+    <!-- ========== POP-UP DE AVISO ========== -->
+    <div class="modal-aviso" hidden>
+      <div class="modal-aviso-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+        <img src="../img/icones/curriculo/icone-compartilhar.svg" class="modal-aviso-icone" alt="">
+        <span class="modal-aviso-etiqueta"></span>
+        <h2 id="modal-aviso-titulo"></h2>
+        <p class="modal-aviso-texto"></p>
+        <button type="button" class="btn-fechar-modal">Voltar</button>
+      </div>
+    </div>
+
     <script src="../js/script.js"></script>
   </body>
 </html>

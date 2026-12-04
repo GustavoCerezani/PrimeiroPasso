@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-perfil">
     <!-- ========== CABEÇALHO: logo + menu ========== -->
     <header>
       <a href="../index.html" class="logo"><img src="../img/logo.png" alt="logo primeiro passo"></a>
@@ -26,127 +26,77 @@
       </button>
     </header> <!--FIM CABEÇALHO-->
     
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <!-- ========== HERO PERFIL: foto e dados do usuário ========== -->
-      <section class="hero-perfil">
-        <!-- icone e imagem -->
-        <div class="hero-icone">
-          <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario">
-          <img src="../img/icones/perfil-usuario/icone-lapis.png" alt="icone de lapis">
-        </div> <!-- fim -->
+      <!-- ========== TOPO: foto, nome e e-mail ========== -->
+      <!-- data-sessao: o JS troca pelo nome/e-mail de quem está logado -->
+      <section class="topo-perfil">
+        <img src="../img/icones/perfil-usuario/avatar-perfil.svg" class="avatar-perfil" alt="">
+        <h1 data-sessao="nome">Gabriel Sena Sales</h1>
+        <p data-sessao="email">Sena.gabriel@gmail.com</p>
+      </section>
 
-        <!-- hero texto -->
-        <div class="hero-texto-perfil">
-          <h1>Gabriel Sena</h1>
-          <p>Sena.gabriel@gmail.com</p>
-        </div> <!-- fim -->
-      </section> <!-- fim .hero-perfil -->
-
-      <!-- ========== RESUMO DE CANDIDATURAS: contadores por etapa ========== -->
-      <section class="candidaturas">
+      <!-- ========== RESUMO: quantas candidaturas em cada etapa ========== -->
+      <section class="resumo-candidaturas">
         <h2>Candidaturas</h2>
-        
-        <div class="card-status">
-          <h3>Enviadas</h3>
-          <p>25</p>
+
+        <ul class="cards-resumo">
+          <li><span>Enviadas</span> <strong>25</strong></li>
+          <li><span>Em análise</span> <strong>23</strong></li>
+          <li><span>Selecionado</span> <strong>17</strong></li>
+          <li><span>Finalista</span> <strong>10</strong></li>
+        </ul>
+      </section>
+
+      <!-- ========== CANDIDATURAS ENVIADAS: 2 exemplos ========== -->
+      <section class="candidaturas-perfil">
+        <h2>Candidaturas enviadas</h2>
+
+        <div class="lista-candidaturas-perfil">
+          <article class="card-candidatura-perfil">
+            <h3>Auxiliar De Logística Shopee SP02 - SEM EXPERIÊNCIA</h3>
+            <p class="empresa-vaga">Randstad - Matriz, <span class="local-vaga">São Paulo - SP, a 10,8 Km de você.</span></p>
+
+            <div class="botoes-candidatura">
+              <a href="#" class="btn-detalhe-candidatura">Sua adequação <span>Visualizar</span></a>
+              <a href="#" class="btn-detalhe-candidatura">Requisitos <span>Visualizar</span></a>
+            </div>
+
+            <!-- Etapas do processo: a classe "concluida" pinta de verde, "atual" de amarelo -->
+            <ol class="etapas-candidatura">
+              <li class="concluida">Enviada <span>10/set</span></li>
+              <li class="concluida">Em análise</li>
+              <li class="concluida">Selecionado</li>
+              <li class="atual">Finalista</li>
+            </ol>
+          </article>
+
+          <article class="card-candidatura-perfil">
+            <h3>Auxiliar De Logística Shopee SP02 - SEM EXPERIÊNCIA</h3>
+            <p class="empresa-vaga">Randstad - Matriz, <span class="local-vaga">São Paulo - SP, a 10,8 Km de você.</span></p>
+
+            <div class="botoes-candidatura">
+              <a href="#" class="btn-detalhe-candidatura">Sua adequação <span>Visualizar</span></a>
+              <a href="#" class="btn-detalhe-candidatura">Requisitos <span>Visualizar</span></a>
+            </div>
+
+            <!-- Etapas do processo: a classe "concluida" pinta de verde, "atual" de amarelo -->
+            <ol class="etapas-candidatura">
+              <li class="concluida">Enviada <span>10/set</span></li>
+              <li class="concluida">Em análise</li>
+              <li class="concluida">Selecionado</li>
+              <li class="atual">Finalista</li>
+            </ol>
+          </article>
         </div>
 
-        <div class="card-status">
-          <h3>Em Análise</h3>
-          <p>23</p>
-        </div>
+        <img src="../img/mascote/robo-espiando.webp" class="robo-candidatura robo-candidatura-1" alt="" aria-hidden="true">
+        <img src="../img/mascote/robo-espiando.webp" class="robo-candidatura robo-candidatura-2" alt="" aria-hidden="true">
 
-        <div class="card-status">
-          <h3>Selecionado</h3>
-          <p>17</p>
-        </div>
-
-        <div class="card-status">
-          <h3>Finalista</h3>
-          <p>10</p>
-        </div>
-
-      </section> <!-- fim .candidaturas -->
-
-      <!-- ========== RESUMO DE CANDIDATURAS: contadores por etapa ========== -->
-      <section class="candidaturas-enviadas">
-
-        <div class="lista-candidaturas">
-          <img src="../img/mascote/robo-direita.png" alt="icone de robô">
-
-          <!-- Candidatura 1 -->
-          <div class="card-candidatura">
-            <h2>Auxiliar De Logística Shopee SP02 - SEM EXPERIÊNCIA</h2>
-            <p>Randstad - Matriz, São Paulo - SP, a 10,8 Km de você.</p>
-
-            <a href="#" class="btn-adequacao">
-              <p>Sua Adequação</p>
-              <p>Visualizar</p>
-            </a>
-
-            <a href="#" class="btn-requisitos">
-              <p>Requisitos</p>
-              <p>Visualizar</p>
-            </a>
-
-            <div class="card-etapa">
-              <p>Enviada 10/set</p>
-            </div>
-
-            <div class="card-etapa">
-              <p>Em Análise</p>
-            </div>
-
-            <div class="card-etapa">
-              <p>Selecionado</p>
-            </div>
-
-            <div class="card-etapa-finalista">
-              <p>Finalista</p>
-            </div>
-
-          </div> <!-- fim candidatura 1 -->
-        </div> <!-- fim lista candidatura -->
-
-        <div class="lista-candidaturas">
-          <img src="../img/mascote/robo-esquerda.png" alt="icone de robô">
-
-          <!-- Candidatura 2 -->
-          <div class="card-candidatura">
-            <h2>Auxiliar De Logística Shopee SP02 - SEM EXPERIÊNCIA</h2>
-            <p>Randstad - Matriz, São Paulo - SP, a 10,8 Km de você.</p>
-
-            <a href="#" class="btn-adequacao">
-              <p>Sua Adequação</p>
-              <p>Visualizar</p>
-            </a>
-
-            <a href="#" class="btn-requisitos">
-              <p>Requisitos</p>
-              <p>Visualizar</p>
-            </a>
-
-            <div class="card-etapa">
-              <p>Enviada 10/set</p>
-            </div>
-
-            <div class="card-etapa">
-              <p>Em Análise</p>
-            </div>
-
-            <div class="card-etapa">
-              <p>Selecionado</p>
-            </div>
-
-            <div class="card-etapa-finalista">
-              <p>Finalista</p>
-            </div>
-
-          </div> <!-- fim candidatura 2 -->
-        </div> <!-- fim lista candidatura -->
-
-        <a href="#" class="btn-ver-todas">Ver todas as candidaturas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></a>
-      </section> <!-- fim section candidaturas -->
+        <a href="portal-de-vagas.html" class="btn-ver-candidaturas">Ver todas as candidaturas <img src="../img/icones/perfil-usuario/icone-seta-azul.svg" alt=""></a>
+      </section>
     </main>
  
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
@@ -157,8 +107,8 @@
         <a href="portal-de-vagas.html">Vagas</a>
         <a href="fale-conosco.html">Fale conosco</a>
         <a href="curriculo.html">Currículo</a>
-        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html" class="link-legal">Política de Privacidade</a>
+        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">

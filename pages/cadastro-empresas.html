@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-cadastro-empresa">
     <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
     <header>
       <a href="../index.html" class="logo">
@@ -36,65 +36,82 @@
       </button>
     </header> <!-- fim cabeçalho -->
 
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <!-- ========== HERO: texto à esquerda + foto + formulário à direita ========== -->
-      <section class="hero-cadastro-empresas">
-        <div class="hero-cards">
-          <h1>Cadastre sua <span>Empresa!</span></h1>
-          <p>Encontre novos talentos e ajude jovens a dar o primeiro passo na carreira.</p>
+      <!-- ========== CADASTRO DE EMPRESA: texto + foto à esquerda, formulário à direita ========== -->
+      <section class="hero-cadastro-empresa">
+        <h1>Cadastre sua <span>Empresa!</span></h1>
+        <p class="hero-cadastro-empresa-texto">Encontre novos talentos e ajude jovens a dar o primeiro passo na carreira.</p>
 
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-empresa/icone-predio-claro.png" alt="icone de predio">
-            <h2>Divulge suas vagas</h2>
+        <!-- Vantagens para a empresa -->
+        <ul class="vantagens-empresa">
+          <li><img src="../img/icones/cadastro-empresa/icone-predio-vantagem.svg" alt=""> <span>Divulgue suas<br>vagas</span></li>
+          <li><img src="../img/icones/cadastro-empresa/icone-pessoa-vantagem.svg" alt=""> <span>Encontre novos<br>talentos</span></li>
+          <li><img src="../img/icones/cadastro-empresa/icone-formulario-vantagem.svg" alt=""> <span>Construa futuros<br>com a gente</span></li>
+        </ul>
+
+        <img src="../img/fotos/cadastro-empresa/jovem-empresas.webp" class="foto-cadastro-empresa" alt="" aria-hidden="true">
+
+        <!-- Formulário -->
+        <div class="formulario-cadastro-empresa">
+          <div class="titulo-cadastro-empresa">
+            <span class="icone-titulo-empresa"><img src="../img/icones/cadastro-empresa/icone-predio.svg" alt=""></span>
+            <h2>Cadastro de empresas</h2>
+            <p>Preencha os dados para encontrar novos talentos.</p>
           </div>
 
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-empresa/icone-usuario-cadastro.png" alt="icone de usuario">
-            <h2>Encontre novos talentos</h2>
-          </div>
+          <form action="" method="post">
+            <div class="campos-empresa">
+              <div class="campo-empresa">
+                <label for="nome-empresa">Nome da empresa</label>
+                <input type="text" name="nome_empresa" id="nome-empresa" placeholder="Digite a razão social ou nome fantasia" autocomplete="organization" required>
+              </div>
 
-          <div class="vantagem">
-            <img src="../img/icones/cadastro-empresa/icone-formulario-cadastro.png" alt="icone de formulario">
-            <h2>Construa futuros com a gente</h2>
-          </div>
-        </div> <!-- fim hero-cards -->
+              <div class="campo-empresa">
+                <label for="cnpj">CNPJ</label>
+                <input type="text" name="cnpj" id="cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18" pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}" title="Digite os 14 números do CNPJ" required>
+              </div>
 
-        <img src="../img/fotos/cadastro-empresa/img-hero-cadastro.png" alt="jovem de lado sorrindo">
+              <div class="campo-empresa">
+                <label for="responsavel">Nome do responsável</label>
+                <input type="text" name="responsavel" id="responsavel" placeholder="Digite seu nome completo" autocomplete="name" required>
+              </div>
 
-        <!-- Lado direito: formulário de cadastro da empresa -->
-        <div class="hero-formulario">
-          <img src="../img/icones/comuns/icone-predio-escuro.png" alt="icone de predio"> 
-          <h2>Cadastro de Empresas</h2>
-          <p>Preencha os dados para encontrar novos talentos</p>
+              <div class="campo-empresa">
+                <label for="email">E-mail corporativo</label>
+                <input type="email" name="email" id="email" placeholder="nome@suaempresa.com.br" autocomplete="email" required>
+              </div>
 
-          <form action="" method="post" class="form-cadastro">
-            <label for="nome-empresa">Nome da empresa</label>
-            <input type="text" name="nome-empresa" id="nome-empresa" placeholder="Digite a razão social ou nome fantasia" required>
+              <div class="campo-empresa">
+                <label for="cidade">Cidade</label>
+                <input type="text" name="cidade" id="cidade" placeholder="Cidade e estado" autocomplete="address-level2" required>
+              </div>
 
-            <label for="cnpj">CNPJ</label>
-            <input type="text" name="cnpj" id="cnpj" placeholder="00.000.000/0000-00" required>
+              <div class="campo-empresa">
+                <label for="senha">Senha</label>
+                <input type="password" name="senha" id="senha" placeholder="Crie uma senha com pelo menos 8 caracteres" autocomplete="new-password" minlength="8" required>
+              </div>
 
-            <label for="responsavel">Nome do responsável</label>
-            <input type="text" name="responsavel" id="responsavel" placeholder="Digite seu nome completo" required>
+              <div class="campo-empresa">
+                <label for="confirmar-senha">Repita sua senha</label>
+                <input type="password" name="confirmar_senha" id="confirmar-senha" placeholder="Digite a mesma senha" autocomplete="new-password" aria-describedby="erro-confirmar-senha-empresa" required>
+                <p class="erro-campo-empresa" id="erro-confirmar-senha-empresa" hidden>As senhas não são iguais.</p>
+              </div>
+            </div>
 
-            <label for="email">E-mail corporativo</label>
-            <input type="email" name="email" id="email" placeholder="nome@suaempresa.com.br" required>
+            <div class="termos-empresa">
+              <input type="checkbox" name="termos" id="termos" required>
+              <label for="termos">Eu aceito os <a href="politica-termos.html#termos-de-uso">termos de uso</a> e a <a href="politica-termos.html#politica-de-privacidade">política de privacidade</a>.</label>
+            </div>
 
-            <label for="cidade">Cidade</label> 
-            <input type="text" name="cidade" id="cidade" placeholder="Cidade e estado" required>
+            <button type="submit" class="btn-cadastrar-empresa-form">Cadastrar empresa</button>
 
-            <label for="senha">Senha</label>
-            <input type="password" name="senha" id="senha" placeholder="Crie uma senha com pelo menos 8 caracteres" required>
-
-            <input type="checkbox" name="termos" id="termos" required>
-            <label for="termos">Eu aceito os <a href="politica-termos.html">Termos de uso</a> e a <a href="politica-termos.html">Política de Privacidade</a>.</label>
-
-            <button type="submit" class="btn empresa-cadastro">Cadastrar Empresa</button>
-
-            <p>Já tem uma conta? <a href="login-empresa.html"> Faça Login</a></p>
-          </form> <!-- fim .form-cadastro -->
-        </div>
-      </section> <!-- fim .hero-cadastro-empresas -->
+            <p class="ja-tem-conta-empresa">Já tem uma conta? <a href="login-empresa.html">Faça login</a></p>
+          </form>
+        </div> <!-- fim formulário -->
+      </section>
     </main>
 
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
@@ -106,8 +123,8 @@
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html" class="link-legal">Política de Privacidade</a>
+        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -122,16 +139,18 @@
       </div>
     </footer> <!--fim rodapé-->
 
-    <!-- ========== POP-UP DE DEMONSTRAÇÃO: escondido, abre ao enviar o formulário ========== -->
-    <div class="cards-demonstracao">
-      <div class="card-demo" id="popup-cadastro">
-        <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario">
-        <span>Demonstração do protótipo</span>
-        <h2>Botão de Cadastro Acionado</h2>
-        <p>No site, esta ação criará uma conta. Neste protótipo, nenhum dado é salvo e nenhum cadastro é realizado.</p>
-        <button type="button" class="btn amarelo-popup" >Voltar ao formulário</button>
+    <!-- ========== POP-UP DE AVISO ==========
+         Começa escondido (hidden). O JS troca os textos e mostra. -->
+    <div class="modal-aviso" hidden>
+      <div class="modal-aviso-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+        <img src="../img/icones/cadastro-empresa/icone-predio.svg" class="modal-aviso-icone" alt="">
+        <span class="modal-aviso-etiqueta"></span>
+        <h2 id="modal-aviso-titulo"></h2>
+        <p class="modal-aviso-texto"></p>
+        <button type="button" class="btn-fechar-modal">Voltar ao formulário</button>
       </div>
-    </div> <!-- fim pop up -->
+    </div> <!-- fim pop-up -->
+
     <script src="../js/script.js"></script>
   </body>
 </html>

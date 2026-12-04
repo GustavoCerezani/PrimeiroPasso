@@ -9683,7 +9683,7 @@ html {
 
 /* ----- Pop-up do envio (Figma: "Envio de mensagem — demonstração") ----- */
 
-.modal-contato {
+.modal-aviso {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -9698,11 +9698,11 @@ html {
 }
 
 /* display: flex acima venceria o atributo hidden; aqui ele volta a esconder */
-.modal-contato[hidden] {
+.modal-aviso[hidden] {
     display: none;
 }
 
-.modal-contato-caixa {
+.modal-aviso-caixa {
     width: 560px;
     max-width: 100%;
     padding: 32px 40px;
@@ -9723,12 +9723,12 @@ html {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-.modal-contato-icone {
+.modal-aviso-icone {
     width: 40px;
     height: 40px;
 }
 
-.modal-contato-etiqueta {
+.modal-aviso-etiqueta {
     color: #536678;
     font-family: "Poppins", Arial, sans-serif;
     font-size: 11px;
@@ -9737,7 +9737,7 @@ html {
     text-transform: uppercase;
 }
 
-.modal-contato-caixa h2 {
+.modal-aviso-caixa h2 {
     margin: 0;
 
     color: #032342;
@@ -9747,7 +9747,7 @@ html {
     line-height: 38px;
 }
 
-.modal-contato-texto {
+.modal-aviso-texto {
     margin: 0;
 
     color: #536678;
@@ -9779,6 +9779,46 @@ html {
     background-color: #E5B200;
 }
 
+/* Segundo botão opcional (ex.: "Cadastre-se" no erro de login).
+   O JS cria a linha .modal-aviso-acoes só quando a página pede. */
+.modal-aviso-acoes {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-aviso-acoes .btn-fechar-modal,
+.btn-secundario-modal {
+    flex: 1;
+}
+
+.btn-secundario-modal {
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #032342;
+    background-color: #FFFFFF;
+    border: 2px solid #032342;
+    border-radius: 9px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.3s ease;
+}
+
+.btn-secundario-modal:hover {
+    background-color: #EEF3F8;
+}
+
+.btn-secundario-modal[hidden] {
+    display: none;
+}
+
 /* Botão Enviar desativado enquanto envia */
 .pagina-contato .btn-enviar-mensagem:disabled {
     background-color: #E9D9A6;
@@ -9786,18 +9826,4299 @@ html {
 }
 
 @media (max-width: 767px) {
-    .modal-contato-caixa {
+    .modal-aviso-caixa {
         padding: 28px 24px;
     }
 
-    .modal-contato-caixa h2 {
+    .modal-aviso-caixa h2 {
         font-size: 22px;
         line-height: 32px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .modal-contato-caixa {
+    .modal-aviso-caixa {
         animation: none;
+    }
+}
+
+/* =====================================================
+   UTILITÁRIO: texto só para leitor de tela
+   Some da tela, mas continua sendo lido por leitores
+   de tela (ex.: <label> de campos que só mostram placeholder).
+   ===================================================== */
+
+.somente-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =====================================================
+   PÁGINA CADASTRO DE USUÁRIO (versão final, conforme Figma)
+   Tudo começa com .pagina-cadastro (classe no <body>).
+   Medidas: Figma, frame "cadastro usuário" (1280px).
+   Posições "top" já descontam os 79px do cabeçalho.
+   ===================================================== */
+
+.pagina-cadastro main {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    height: 767px;              /* Figma 713px + 54px do campo "Repita sua senha" */
+
+    background-color: #032342;
+}
+
+.pagina-cadastro .hero-cadastro {
+    position: absolute;
+    inset: 0;
+}
+
+/* ----- Lado esquerdo ----- */
+
+.pagina-cadastro .hero-cadastro h1 {
+    position: absolute;
+    top: 82px;
+    left: calc(var(--inicio) + 68px);
+
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 65px;
+    letter-spacing: -0.48px;
+}
+
+.pagina-cadastro .hero-cadastro h1 span {
+    display: block;
+    color: #FFC629;
+}
+
+.pagina-cadastro .hero-cadastro-texto {
+    position: absolute;
+    top: 235px;
+    left: calc(var(--inicio) + 68px);
+
+    width: 372px;
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.347;
+    letter-spacing: -0.24px;
+}
+
+.pagina-cadastro .vantagens-cadastro {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada item: ícone redondo + texto centralizado na altura do ícone */
+.pagina-cadastro .vantagens-cadastro li {
+    position: absolute;
+    left: calc(var(--inicio) + 44px);
+
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.347;
+    letter-spacing: -0.2px;
+}
+
+.pagina-cadastro .vantagens-cadastro li:nth-child(1) { top: 425px; }
+.pagina-cadastro .vantagens-cadastro li:nth-child(2) { top: 494px; }
+.pagina-cadastro .vantagens-cadastro li:nth-child(3) { top: 563px; }
+
+.pagina-cadastro .vantagens-cadastro li span {
+    width: 217px;
+}
+
+.pagina-cadastro .vantagens-cadastro li:nth-child(2) span {
+    width: 252px;
+}
+
+.pagina-cadastro .vantagens-cadastro img {
+    width: 47px;                /* 45px + 1px de contorno de cada lado */
+    height: 47px;
+    flex-shrink: 0;
+}
+
+.pagina-cadastro .robo-cadastro {
+    position: absolute;
+    top: 372px;
+    left: calc(var(--inicio) + 429px);
+
+    width: 247px;
+    height: 301px;
+    max-width: none;
+
+    pointer-events: none;
+}
+
+/* ----- Formulário (cartão branco) ----- */
+
+.pagina-cadastro .formulario-cadastro {
+    position: absolute;
+    top: 34px;
+    left: calc(var(--inicio) + 713px);
+
+    width: 543px;
+    height: 652px;              /* 598px do Figma + 54px do campo novo */
+
+    background-color: #FFFFFF;
+    border-radius: 35px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.16);
+}
+
+.pagina-cadastro .avatar-cadastro {
+    position: absolute;
+    top: 41px;
+    left: 51px;
+
+    width: 85px;
+    height: 85px;
+}
+
+.pagina-cadastro .formulario-cadastro h2 {
+    position: absolute;
+    top: 53px;
+    left: 154px;
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 43px;
+    letter-spacing: -0.48px;
+}
+
+.pagina-cadastro .formulario-cadastro-texto {
+    position: absolute;
+    top: 108px;
+    left: 154px;
+
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.55);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.347;
+    letter-spacing: -0.14px;
+}
+
+/* O form ocupa a coluna de 350px; os filhos ficam em posições do Figma */
+.pagina-cadastro .formulario-cadastro form {
+    position: absolute;
+    top: 176px;
+    left: 97px;
+
+    width: 350px;
+    height: 459px;
+}
+
+.pagina-cadastro .campo-cadastro {
+    position: absolute;
+    left: 0;
+
+    width: 350px;
+    height: 39px;
+}
+
+.pagina-cadastro .campo-cadastro:nth-of-type(1) { top: 0; }
+.pagina-cadastro .campo-cadastro:nth-of-type(2) { top: 54px; }
+.pagina-cadastro .campo-cadastro:nth-of-type(3) { top: 108px; }
+.pagina-cadastro .campo-cadastro:nth-of-type(4) { top: 162px; }   /* Repita sua senha (fora do Figma) */
+.pagina-cadastro .campo-cadastro:nth-of-type(5) { top: 216px; }
+
+.pagina-cadastro .campo-cadastro input {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 12px 0 52px;     /* texto começa em 53px, como no Figma */
+
+    background-color: transparent;
+    color: #032342;
+    border: 1px solid #000000;
+    border-radius: 9px;
+    outline: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.15px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-cadastro .campo-cadastro input::placeholder {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.pagina-cadastro .campo-cadastro input:focus {
+    border-color: #FFC629;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.35);
+}
+
+/* Senhas diferentes: borda vermelha + mensagem abaixo do campo */
+.pagina-cadastro .campo-cadastro input.campo-invalido {
+    border-color: #D93025;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18);
+}
+
+.pagina-cadastro .erro-campo {
+    position: absolute;
+    top: 100%;
+    left: 4px;
+
+    margin: 1px 0 0;
+
+    color: #D93025;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 13px;
+}
+
+.pagina-cadastro .erro-campo[hidden] {
+    display: none;
+}
+
+/* Ícones dentro dos campos (o clique passa direto para o campo) */
+.pagina-cadastro .icone-campo {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pagina-cadastro .icone-pessoa      { top: 3px;  left: 5px;  width: 33px; height: 33px; }
+.pagina-cadastro .icone-email       { top: 12px; left: 10px; width: 24px; height: 18px; }
+.pagina-cadastro .icone-cadeado     { top: 6px;  left: 9px;  width: 27px; height: 27px; }
+.pagina-cadastro .icone-localizacao { top: 10px; left: 14px; width: 17px; height: 22px; }
+
+/* Aceite dos termos */
+.pagina-cadastro .termos-cadastro {
+    position: absolute;
+    top: 280px;
+    left: 0;
+
+    width: 350px;
+    padding-left: 26px;
+}
+
+.pagina-cadastro .termos-cadastro input {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    /* caixa desenhada por nós (Figma: borda cinza-clara, cantos de 3px) */
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+.pagina-cadastro .termos-cadastro input:checked {
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        center / 100% no-repeat,
+        #032342;
+    border-color: #032342;
+}
+
+.pagina-cadastro .termos-cadastro input:focus-visible {
+    outline: 2px solid #FFC629;
+    outline-offset: 2px;
+}
+
+.pagina-cadastro .termos-cadastro label {
+    display: block;
+
+    color: rgba(0, 0, 0, 0.96);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: -0.1px;
+
+    cursor: pointer;
+}
+
+.pagina-cadastro .termos-cadastro a,
+.pagina-cadastro .ja-tem-conta a {
+    color: #003BFF;
+    text-decoration: none;
+}
+
+.pagina-cadastro .termos-cadastro a:hover,
+.pagina-cadastro .ja-tem-conta a:hover {
+    text-decoration: underline;
+}
+
+/* Botões arredondados (Cadastrar e Google) */
+.pagina-cadastro .btn-cadastrar,
+.pagina-cadastro .btn-google-cadastro {
+    position: absolute;
+    left: 0;
+
+    width: 350px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 50px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: -0.15px;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-cadastro .btn-cadastrar {
+    top: 317px;
+    padding: 0 0 0 133px;
+
+    background-color: #FFC629;
+    font-weight: 700;
+}
+
+.pagina-cadastro .btn-cadastrar:hover {
+    background-color: #E5B200;
+}
+
+.pagina-cadastro .btn-cadastrar img {
+    position: absolute;
+    top: 2px;
+    left: 58px;
+
+    width: 34px;
+    height: 33px;
+}
+
+.pagina-cadastro .btn-google-cadastro {
+    top: 381px;
+    padding: 0 0 0 101px;
+
+    background-color: #FFFFFF;
+    font-weight: 500;
+}
+
+.pagina-cadastro .btn-google-cadastro:hover {
+    background-color: #F2F5F8;
+}
+
+.pagina-cadastro .btn-google-cadastro img {
+    position: absolute;
+    top: 8px;
+    left: 65px;
+
+    width: 22px;
+    height: 22px;
+}
+
+/* "ou" com uma linha que some para cada lado */
+.pagina-cadastro .divisor-ou {
+    position: absolute;
+    top: 364px;
+    left: 0;
+
+    width: 350px;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.56);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+}
+
+.pagina-cadastro .divisor-ou::before,
+.pagina-cadastro .divisor-ou::after {
+    content: "";
+
+    position: absolute;
+    top: 6.5px;
+
+    width: 134.5px;
+    height: 1px;
+}
+
+.pagina-cadastro .divisor-ou::before {
+    left: 28px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.pagina-cadastro .divisor-ou::after {
+    left: 187px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.pagina-cadastro .ja-tem-conta {
+    position: absolute;
+    top: 442px;
+    left: 0;
+
+    width: 350px;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.96);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 13px;
+    letter-spacing: -0.1px;
+    text-align: center;
+}
+
+
+/* ----- Cadastro no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-cadastro main {
+        height: auto;
+    }
+
+    .pagina-cadastro .hero-cadastro {
+        position: static;
+        padding: 40px 20px 48px;
+    }
+
+    .pagina-cadastro .hero-cadastro h1,
+    .pagina-cadastro .hero-cadastro-texto,
+    .pagina-cadastro .vantagens-cadastro li,
+    .pagina-cadastro .formulario-cadastro,
+    .pagina-cadastro .formulario-cadastro h2,
+    .pagina-cadastro .formulario-cadastro-texto,
+    .pagina-cadastro .formulario-cadastro form,
+    .pagina-cadastro .campo-cadastro,
+    .pagina-cadastro .termos-cadastro,
+    .pagina-cadastro .btn-cadastrar,
+    .pagina-cadastro .btn-google-cadastro,
+    .pagina-cadastro .divisor-ou,
+    .pagina-cadastro .ja-tem-conta {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    /* :nth-child(n) / :nth-of-type(n) têm a mesma força das regras
+       que definem o "top" de cada item no desktop, então conseguem anular */
+    .pagina-cadastro .vantagens-cadastro li:nth-child(n),
+    .pagina-cadastro .campo-cadastro:nth-of-type(n) {
+        top: auto;
+    }
+
+    .pagina-cadastro .hero-cadastro h1 {
+        font-size: 42px;
+        line-height: 50px;
+    }
+
+    .pagina-cadastro .hero-cadastro-texto {
+        width: auto;
+        margin-top: 14px;
+        font-size: 18px;
+    }
+
+    .pagina-cadastro .vantagens-cadastro {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pagina-cadastro .vantagens-cadastro li {
+        font-size: 17px;
+    }
+
+    .pagina-cadastro .vantagens-cadastro li span,
+    .pagina-cadastro .vantagens-cadastro li:nth-child(2) span {
+        width: auto;
+    }
+
+    .pagina-cadastro .vantagens-cadastro img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .pagina-cadastro .robo-cadastro {
+        display: none;
+    }
+
+    .pagina-cadastro .formulario-cadastro {
+        width: auto;
+        height: auto;
+        margin-top: 32px;
+        padding: 28px 20px 32px;
+        border-radius: 26px;
+    }
+
+    .pagina-cadastro .avatar-cadastro {
+        top: 26px;
+        left: 20px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .pagina-cadastro .formulario-cadastro h2 {
+        margin-left: 80px;
+        font-size: 34px;
+        line-height: 40px;
+    }
+
+    .pagina-cadastro .formulario-cadastro-texto {
+        margin: 4px 0 0 80px;
+        font-size: 13px;
+    }
+
+    .pagina-cadastro .formulario-cadastro form {
+        width: auto;
+        height: auto;
+        margin-top: 28px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .pagina-cadastro .campo-cadastro,
+    .pagina-cadastro .termos-cadastro,
+    .pagina-cadastro .btn-cadastrar,
+    .pagina-cadastro .btn-google-cadastro,
+    .pagina-cadastro .divisor-ou,
+    .pagina-cadastro .ja-tem-conta {
+        width: 100%;
+    }
+
+    .pagina-cadastro .campo-cadastro {
+        height: 46px;
+    }
+
+    /* 16px evita o zoom automático do iPhone ao tocar no campo */
+    .pagina-cadastro .campo-cadastro input {
+        font-size: 16px;
+    }
+
+    .pagina-cadastro .icone-campo {
+        margin-top: 3px;
+    }
+
+    .pagina-cadastro .btn-cadastrar,
+    .pagina-cadastro .btn-google-cadastro {
+        height: 46px;
+        padding: 0;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .pagina-cadastro .btn-cadastrar img,
+    .pagina-cadastro .btn-google-cadastro img {
+        position: static;
+    }
+
+    .pagina-cadastro .divisor-ou::before {
+        left: 0;
+        width: calc(50% - 18px);
+    }
+
+    .pagina-cadastro .divisor-ou::after {
+        left: auto;
+        right: 0;
+        width: calc(50% - 18px);
+    }
+
+    .pagina-cadastro .termos-cadastro label {
+        font-size: 12px;
+        line-height: 17px;
+    }
+
+    .pagina-cadastro .ja-tem-conta {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
+/* =====================================================
+   PÁGINA CADASTRO DE EMPRESA (versão final, conforme Figma)
+   Tudo começa com .pagina-cadastro-empresa (classe no <body>).
+   Medidas: Figma, frame "Cadrasto empresas" (1280px).
+   Posições "top" já descontam os 79px do cabeçalho.
+   ===================================================== */
+
+.pagina-cadastro-empresa main {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    height: 902px;
+
+    background-color: #032342;
+    overflow: hidden;           /* a foto passa 3px da área no Figma */
+}
+
+.pagina-cadastro-empresa .hero-cadastro-empresa {
+    position: absolute;
+    inset: 0;
+}
+
+/* ----- Lado esquerdo ----- */
+
+.pagina-cadastro-empresa .hero-cadastro-empresa h1 {
+    position: absolute;
+    top: 42px;
+    left: calc(var(--inicio) + 77px);
+
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 67px;          /* distância entre as 2 linhas no Figma */
+}
+
+.pagina-cadastro-empresa .hero-cadastro-empresa h1 span {
+    display: block;
+    margin-left: 1px;
+    color: #FFCA28;
+}
+
+.pagina-cadastro-empresa .hero-cadastro-empresa-texto {
+    position: absolute;
+    top: 187px;
+    left: calc(var(--inicio) + 78px);
+
+    width: 480px;
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 34.5px;
+}
+
+.pagina-cadastro-empresa .vantagens-empresa {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-cadastro-empresa .vantagens-empresa li {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-start;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 25.5px;
+}
+
+/* Cada item no ponto exato do Figma: "top" é o topo do texto,
+   e o ícone desce alguns pixels (margin-top) como no protótipo */
+.pagina-cadastro-empresa .vantagens-empresa li:nth-child(1) { top: 326px; left: calc(var(--inicio) + 85px); gap: 12px; }
+.pagina-cadastro-empresa .vantagens-empresa li:nth-child(2) { top: 394px; left: calc(var(--inicio) + 85px); gap: 11px; }
+.pagina-cadastro-empresa .vantagens-empresa li:nth-child(3) { top: 461px; left: calc(var(--inicio) + 84px); gap: 14px; }
+
+.pagina-cadastro-empresa .vantagens-empresa li:nth-child(1) img { margin-top: 6px; }
+.pagina-cadastro-empresa .vantagens-empresa li:nth-child(n+2) img { margin-top: 2px; }
+
+.pagina-cadastro-empresa .vantagens-empresa img {
+    width: 47px;                /* 45px + 1px de contorno de cada lado */
+    height: 47px;
+    flex-shrink: 0;
+}
+
+.pagina-cadastro-empresa .foto-cadastro-empresa {
+    position: absolute;
+    top: 308px;
+    left: calc(var(--inicio) + 191px);
+    z-index: 1;
+
+    width: 667px;
+    height: 597px;
+    max-width: none;
+
+    pointer-events: none;
+}
+
+/* ----- Formulário (cartão branco, por cima da foto) ----- */
+
+.pagina-cadastro-empresa .formulario-cadastro-empresa {
+    position: absolute;
+    top: 45px;
+    left: calc(var(--inicio) + 704px);
+    z-index: 3;
+
+    width: 516px;
+    min-height: 812px;          /* Figma: 812px; cresce com o campo "Repita sua senha" */
+    padding: 30px 36px 26px;
+
+    background-color: #FFFFFF;
+    border-radius: 30px;
+}
+
+.pagina-cadastro-empresa .titulo-cadastro-empresa {
+    position: relative;
+    height: 78px;
+    padding-left: 64px;
+}
+
+.pagina-cadastro-empresa .icone-titulo-empresa {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFCA28;
+    border-radius: 50%;
+}
+
+.pagina-cadastro-empresa .icone-titulo-empresa img {
+    width: 28px;
+    height: 28px;
+}
+
+.pagina-cadastro-empresa .titulo-cadastro-empresa h2 {
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 39px;
+}
+
+.pagina-cadastro-empresa .titulo-cadastro-empresa p {
+    margin: 5px 0 0;
+
+    color: #667481;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16.5px;
+}
+
+/* Pilha do Figma: título, campos, aceite, botão e link com 16px entre eles */
+.pagina-cadastro-empresa .formulario-cadastro-empresa form {
+    margin-top: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pagina-cadastro-empresa .campos-empresa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pagina-cadastro-empresa .campo-empresa {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagina-cadastro-empresa .campo-empresa label {
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+}
+
+.pagina-cadastro-empresa .campo-empresa input {
+    width: 100%;
+    height: 42px;
+    margin: 0;
+    padding: 0 12px;
+
+    background-color: #FFFFFF;
+    color: #032342;
+    border: 1px solid #85919D;
+    border-radius: 7px;
+    outline: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-cadastro-empresa .campo-empresa input::placeholder {
+    color: #667481;
+}
+
+.pagina-cadastro-empresa .campo-empresa input:focus {
+    border-color: #FFC629;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.35);
+}
+
+/* Senhas diferentes: borda vermelha + mensagem abaixo do campo */
+.pagina-cadastro-empresa .campo-empresa input.campo-invalido {
+    border-color: #D93025;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18);
+}
+
+.pagina-cadastro-empresa .erro-campo-empresa {
+    margin: 0;
+
+    color: #D93025;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
+}
+
+.pagina-cadastro-empresa .erro-campo-empresa[hidden] {
+    display: none;
+}
+
+/* Botão desativado enquanto salva */
+.pagina-cadastro-empresa .btn-cadastrar-empresa-form:disabled,
+.pagina-cadastro .btn-cadastrar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Aceite dos termos (no Figma fica recuado 64px) */
+.pagina-cadastro-empresa .termos-empresa {
+    position: relative;
+    height: 40px;
+    padding: 13px 0 0 87px;
+}
+
+.pagina-cadastro-empresa .termos-empresa input {
+    position: absolute;
+    top: 13px;
+    left: 64px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #85919D;
+    border-radius: 2px;
+
+    cursor: pointer;
+}
+
+.pagina-cadastro-empresa .termos-empresa input:checked {
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        center / 100% no-repeat,
+        #032342;
+    border-color: #032342;
+}
+
+.pagina-cadastro-empresa .termos-empresa input:focus-visible {
+    outline: 2px solid #FFC629;
+    outline-offset: 2px;
+}
+
+.pagina-cadastro-empresa .termos-empresa label {
+    display: block;
+
+    color: rgba(0, 0, 0, 0.96);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 15px;
+    letter-spacing: -0.1px;
+
+    cursor: pointer;
+}
+
+.pagina-cadastro-empresa .termos-empresa a,
+.pagina-cadastro-empresa .ja-tem-conta-empresa a {
+    color: #003BFF;
+    text-decoration: none;
+}
+
+.pagina-cadastro-empresa .termos-empresa a:hover,
+.pagina-cadastro-empresa .ja-tem-conta-empresa a:hover {
+    text-decoration: underline;
+}
+
+.pagina-cadastro-empresa .btn-cadastrar-empresa-form {
+    width: 100%;
+    height: 46px;
+
+    background-color: #FFCA28;
+    color: #032342;
+    border: none;
+    border-radius: 9px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-cadastro-empresa .btn-cadastrar-empresa-form:hover {
+    background-color: #E5B200;
+}
+
+.pagina-cadastro-empresa .ja-tem-conta-empresa {
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.96);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 13.5px;
+    letter-spacing: -0.1px;
+    text-align: center;
+}
+
+
+/* ----- Cadastro de empresa no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-cadastro-empresa main {
+        height: auto;
+    }
+
+    .pagina-cadastro-empresa .hero-cadastro-empresa {
+        position: static;
+        padding: 40px 20px 48px;
+    }
+
+    .pagina-cadastro-empresa .hero-cadastro-empresa h1,
+    .pagina-cadastro-empresa .hero-cadastro-empresa-texto,
+    .pagina-cadastro-empresa .vantagens-empresa li:nth-child(n),
+    .pagina-cadastro-empresa .formulario-cadastro-empresa {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    .pagina-cadastro-empresa .hero-cadastro-empresa h1 {
+        font-size: 40px;
+        line-height: 50px;
+    }
+
+    .pagina-cadastro-empresa .hero-cadastro-empresa-texto {
+        width: auto;
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 27px;
+    }
+
+    .pagina-cadastro-empresa .vantagens-empresa {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .pagina-cadastro-empresa .vantagens-empresa li:nth-child(n) {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pagina-cadastro-empresa .vantagens-empresa li:nth-child(n) img {
+        width: 42px;
+        height: 42px;
+        margin-top: 0;
+    }
+
+    .pagina-cadastro-empresa .foto-cadastro-empresa {
+        display: none;
+    }
+
+    .pagina-cadastro-empresa .formulario-cadastro-empresa {
+        width: auto;
+        min-height: 0;
+        margin-top: 32px;
+        padding: 26px 20px 28px;
+        border-radius: 24px;
+    }
+
+    .pagina-cadastro-empresa .titulo-cadastro-empresa {
+        height: auto;
+    }
+
+    .pagina-cadastro-empresa .titulo-cadastro-empresa h2 {
+        font-size: 22px;
+        line-height: 30px;
+    }
+
+    /* 16px evita o zoom automático do iPhone ao tocar no campo */
+    .pagina-cadastro-empresa .campo-empresa input {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    /* texto de exemplo menor para caber inteiro na tela estreita */
+    .pagina-cadastro-empresa .campo-empresa input::placeholder {
+        font-size: 12px;           /* mesmo tamanho do Figma */
+    }
+
+    .pagina-cadastro-empresa .campo-empresa label {
+        font-size: 13px;
+    }
+
+    .pagina-cadastro-empresa .termos-empresa {
+        height: auto;
+        padding: 0 0 0 26px;
+    }
+
+    .pagina-cadastro-empresa .termos-empresa input {
+        top: 0;
+        left: 0;
+    }
+
+    .pagina-cadastro-empresa .termos-empresa label {
+        font-size: 12px;
+        line-height: 17px;
+    }
+
+    .pagina-cadastro-empresa .ja-tem-conta-empresa {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
+/* =====================================================
+   PÁGINAS DE LOGIN (usuário e empresa, conforme Figma)
+   As duas usam .pagina-login no <body>; a de empresa
+   tem também .login-empresa para as poucas diferenças.
+   Medidas: Figma, frames "Login usuário" e "Login Empresa".
+   Posições "top" já descontam os 79px do cabeçalho.
+   ===================================================== */
+
+.pagina-login main {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    height: 741px;
+
+    background-color: #032342;
+    overflow: hidden;           /* no Figma o robô da empresa passa por baixo do rodapé */
+}
+
+.pagina-login .hero-entrar {
+    position: absolute;
+    inset: 0;
+}
+
+/* ----- Lado esquerdo ----- */
+
+.pagina-login .hero-entrar h1 {
+    position: absolute;
+    top: 82px;
+    left: calc(var(--inicio) + 68px);
+
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 65px;
+    letter-spacing: -0.48px;
+}
+
+.pagina-login .hero-entrar h1 span {
+    display: block;
+    color: #FFC629;
+}
+
+.pagina-login .hero-login-texto {
+    position: absolute;
+    top: 235px;
+    left: calc(var(--inicio) + 68px);
+
+    width: 372px;
+    margin: 0;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.347;
+    letter-spacing: -0.24px;
+}
+
+/* Texto da empresa tem 4 linhas: sobe para ficar centralizado como no Figma */
+.pagina-login.login-empresa .hero-login-texto {
+    top: 219px;
+}
+
+/* Robô: no Figma a imagem é espelhada e esticada para caber na caixa */
+.pagina-login .robo-login {
+    position: absolute;
+    top: 333px;
+    left: calc(var(--inicio) + 232px);
+
+    width: 335px;
+    height: 398px;
+    max-width: none;
+    object-fit: fill;
+
+    pointer-events: none;
+}
+
+.pagina-login.login-empresa .robo-login {
+    top: 372px;
+    left: calc(var(--inicio) + 290px);
+
+    width: 366px;
+    height: 448px;
+    object-fit: contain;
+}
+
+/* ----- Formulário (cartão branco) ----- */
+
+.pagina-login .formulario-login {
+    position: absolute;
+    top: 73px;
+    left: calc(var(--inicio) + 636px);
+    z-index: 2;
+
+    width: 543px;
+    height: 469px;
+
+    background-color: #FFFFFF;
+    border-radius: 35px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.16);
+}
+
+.pagina-login.login-empresa .formulario-login {
+    height: 464px;
+}
+
+.pagina-login .avatar-login {
+    position: absolute;
+    top: 29px;
+    left: 155px;
+
+    width: 71px;
+    height: 71px;
+}
+
+.pagina-login .formulario-login h2 {
+    position: absolute;
+    top: 53px;
+    left: 254px;
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 43px;
+    letter-spacing: -0.48px;
+}
+
+.pagina-login .formulario-login-texto {
+    position: absolute;
+    top: 123px;
+    left: 93px;
+
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.55);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.347;
+    letter-spacing: -0.14px;
+}
+
+.pagina-login .formulario-login form {
+    position: absolute;
+    top: 168px;
+    left: 98px;
+
+    width: 350px;
+    height: 285px;
+}
+
+/* Campos */
+.pagina-login .campo-login {
+    position: absolute;
+    left: 0;
+
+    width: 350px;
+    height: 39px;
+}
+
+.pagina-login .campo-login:nth-of-type(1) { top: 0; }
+.pagina-login .campo-login:nth-of-type(2) { top: 55px; }
+
+.pagina-login .campo-login input {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 12px 0 52px;     /* texto começa em 53px, como no Figma */
+
+    background-color: transparent;
+    color: #032342;
+    border: 1px solid #000000;
+    border-radius: 9px;
+    outline: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.15px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* senha: espaço à direita para o botão do olho */
+.pagina-login .campo-login:nth-of-type(2) input {
+    padding-right: 44px;
+}
+
+.pagina-login .campo-login input::placeholder {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.pagina-login .campo-login input:focus {
+    border-color: #FFC629;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.35);
+}
+
+.pagina-login .icone-campo-login {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pagina-login .icone-email-login   { top: 12px; left: 10px; width: 24px; height: 18px; }
+.pagina-login .icone-cadeado-login { top: 7px;  left: 9px;  width: 27px; height: 27px; }
+
+/* Botão do olho (no Figma ele aparece entre os campos;
+   aqui fica dentro do campo de senha, onde a pessoa espera) */
+.pagina-login .btn-olho {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.pagina-login .btn-olho img {
+    width: 19px;
+    height: 15px;
+}
+
+.pagina-login .btn-olho:focus-visible {
+    outline: 2px solid #FFC629;
+}
+
+/* Aviso abaixo do "Continuar com Google": quem entra pelo Google
+   pela primeira vez cria a conta ali, então precisa saber dos termos.
+   (No login normal não há caixa de aceite: ela fica só no cadastro.) */
+.pagina-login .aviso-google-login {
+    position: absolute;
+    top: 228px;
+    left: 0;
+
+    width: 350px;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.6);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: -0.1px;
+    text-align: center;
+}
+
+.pagina-login .aviso-google-login a,
+.pagina-login .sem-conta a {
+    color: #003BFF;
+    text-decoration: none;
+}
+
+.pagina-login .aviso-google-login a:hover,
+.pagina-login .sem-conta a:hover {
+    text-decoration: underline;
+}
+
+/* Botões Entrar e Google */
+.pagina-login .btn-login,
+.pagina-login .btn-google-login {
+    position: absolute;
+    left: 0;
+
+    width: 350px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #000000;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: -0.15px;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-login .btn-login {
+    top: 115px;
+    padding: 0 0 0 135px;
+
+    background-color: #FFC629;
+    color: rgba(0, 0, 0, 0.86);
+    border-radius: 19px;
+
+    font-weight: 600;
+}
+
+.pagina-login .btn-login:hover {
+    background-color: #E5B200;
+}
+
+.pagina-login .btn-login img {
+    position: absolute;
+    top: 11px;
+    left: 194px;
+
+    width: 19px;
+    height: 17px;
+}
+
+.pagina-login .btn-google-login {
+    top: 181px;
+    padding: 0 0 0 101px;
+
+    background-color: #FFFFFF;
+    color: rgba(0, 0, 0, 0.55);
+    border-radius: 50px;
+
+    font-weight: 500;
+}
+
+.pagina-login .btn-google-login:hover {
+    background-color: #F2F5F8;
+}
+
+.pagina-login .btn-google-login img {
+    position: absolute;
+    top: 8px;
+    left: 65px;
+
+    width: 22px;
+    height: 22px;
+}
+
+/* "ou" com linhas em degradê */
+.pagina-login .divisor-ou {
+    position: absolute;
+    top: 164px;
+    left: 0;
+
+    width: 350px;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.56);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+}
+
+.pagina-login .divisor-ou::before,
+.pagina-login .divisor-ou::after {
+    content: "";
+
+    position: absolute;
+    top: 6.5px;
+
+    width: 134.5px;
+    height: 1px;
+}
+
+.pagina-login .divisor-ou::before {
+    left: 28px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.pagina-login .divisor-ou::after {
+    left: 187px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.pagina-login .sem-conta {
+    position: absolute;
+    top: 269px;
+    left: 0;
+
+    width: 350px;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.96);
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 13px;
+    letter-spacing: -0.1px;
+    text-align: center;
+}
+
+.pagina-login.login-empresa .sem-conta {
+    top: 271px;
+}
+
+
+/* ----- Login no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-login main {
+        height: auto;
+    }
+
+    .pagina-login .hero-entrar {
+        position: static;
+        padding: 40px 20px 48px;
+    }
+
+    .pagina-login .hero-entrar h1,
+    .pagina-login .hero-login-texto,
+    .pagina-login.login-empresa .hero-login-texto,
+    .pagina-login .formulario-login,
+    .pagina-login .formulario-login h2,
+    .pagina-login .formulario-login-texto,
+    .pagina-login .formulario-login form,
+    .pagina-login .campo-login:nth-of-type(n),
+    .pagina-login .aviso-google-login,
+    .pagina-login .btn-login,
+    .pagina-login .btn-google-login,
+    .pagina-login .divisor-ou,
+    .pagina-login .sem-conta,
+    .pagina-login.login-empresa .sem-conta {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    .pagina-login .hero-entrar h1 {
+        font-size: 42px;
+        line-height: 50px;
+    }
+
+    .pagina-login .hero-login-texto {
+        width: auto;
+        margin-top: 14px;
+        font-size: 18px;
+    }
+
+    .pagina-login .robo-login {
+        display: none;
+    }
+
+    .pagina-login .formulario-login,
+    .pagina-login.login-empresa .formulario-login {
+        width: auto;
+        height: auto;
+        margin-top: 32px;
+        padding: 28px 20px 32px;
+        border-radius: 26px;
+    }
+
+    .pagina-login .avatar-login {
+        top: 24px;
+        left: 20px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .pagina-login .formulario-login h2 {
+        margin-left: 80px;
+        font-size: 38px;
+        line-height: 40px;
+    }
+
+    .pagina-login .formulario-login-texto {
+        margin: 6px 0 0 80px;
+        font-size: 13px;
+    }
+
+    .pagina-login .formulario-login form {
+        width: auto;
+        height: auto;
+        margin-top: 28px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .pagina-login .campo-login:nth-of-type(n),
+    .pagina-login .btn-login,
+    .pagina-login .btn-google-login,
+    .pagina-login .divisor-ou,
+    .pagina-login .aviso-google-login,
+    .pagina-login .sem-conta {
+        width: 100%;
+    }
+
+    .pagina-login .campo-login:nth-of-type(n) {
+        height: 46px;
+    }
+
+    /* 16px evita o zoom automático do iPhone ao tocar no campo */
+    .pagina-login .campo-login input {
+        font-size: 16px;
+    }
+
+    .pagina-login .icone-campo-login {
+        margin-top: 3px;
+    }
+
+    .pagina-login .btn-login,
+    .pagina-login .btn-google-login {
+        height: 46px;
+        padding: 0;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .pagina-login .btn-login img,
+    .pagina-login .btn-google-login img {
+        position: static;
+    }
+
+    .pagina-login .divisor-ou::before {
+        left: 0;
+        width: calc(50% - 18px);
+    }
+
+    .pagina-login .divisor-ou::after {
+        left: auto;
+        right: 0;
+        width: calc(50% - 18px);
+    }
+
+    .pagina-login .aviso-google-login {
+        margin-top: -6px;
+        font-size: 12px;
+        line-height: 17px;
+    }
+
+    .pagina-login .sem-conta {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
+/* =====================================================
+   PÁGINA PERFIL DO USUÁRIO (versão final, conforme Figma)
+   Tudo começa com .pagina-perfil (classe no <body>).
+   Medidas: Figma, frame "Perfil usuário" (1280px).
+   Posições "top" já descontam os 79px do cabeçalho.
+   ===================================================== */
+
+.pagina-perfil main {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    height: 2032px;
+}
+
+/* ----- Topo: avatar, nome e e-mail ----- */
+
+.pagina-perfil .topo-perfil {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 605px;
+
+    /* imagem do Figma (azul-claro com brilho); os 79px de cima ficam atrás do cabeçalho */
+    background: url("../img/fotos/perfil/fundo-perfil-topo.webp") no-repeat 0 -79px / 100% 682px;
+    border-bottom: 4px solid #FFCC00;
+}
+
+.pagina-perfil .avatar-perfil {
+    position: absolute;
+    top: 108px;
+    left: calc(var(--inicio) + 506px);
+
+    width: 267px;
+    height: 267px;
+}
+
+.pagina-perfil .topo-perfil h1,
+.pagina-perfil .topo-perfil p {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.pagina-perfil .topo-perfil h1 {
+    top: 415px;
+
+    color: #032342;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.347;
+    letter-spacing: -0.64px;
+}
+
+.pagina-perfil .topo-perfil p {
+    top: 496px;
+
+    color: rgba(3, 35, 66, 0.47);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.347;
+    letter-spacing: -0.4px;
+}
+
+/* ----- Resumo das candidaturas (faixa azul-escura) ----- */
+
+.pagina-perfil .resumo-candidaturas {
+    position: absolute;
+    top: 605px;
+    left: 0;
+
+    width: 100%;
+    height: 377px;
+
+    background-color: #032342;
+    border-bottom: 4px solid #FFCC00;
+}
+
+.pagina-perfil .resumo-candidaturas h2,
+.pagina-perfil .candidaturas-perfil h2 {
+    position: absolute;
+    left: calc(var(--inicio) + 70px);
+
+    margin: 0;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 54px;
+}
+
+.pagina-perfil .resumo-candidaturas h2 {
+    top: 44px;
+    color: #FFFFFF;
+}
+
+.pagina-perfil .cards-resumo {
+    position: absolute;
+    top: 150px;
+    left: calc(var(--inicio) + 75px);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(4, 212px);
+    column-gap: 94px;
+}
+
+.pagina-perfil .cards-resumo li {
+    position: relative;
+    height: 161px;
+
+    border: 4px solid #FFC629;
+    border-radius: 25px;
+
+    color: #FFFFFF;
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pagina-perfil .cards-resumo span,
+.pagina-perfil .cards-resumo strong {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+}
+
+/* "top" medido de dentro da borda de 4px */
+.pagina-perfil .cards-resumo span {
+    top: 20.5px;
+    font-size: 24px;
+    line-height: 36px;
+}
+
+.pagina-perfil .cards-resumo strong {
+    top: 53.5px;
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 96px;
+}
+
+/* ----- Candidaturas enviadas ----- */
+
+.pagina-perfil .candidaturas-perfil {
+    position: absolute;
+    top: 982px;
+    left: 0;
+
+    width: 100%;
+    height: 1050px;
+
+    /* degradê em losango do Figma (azul nas bordas, branco no centro) */
+    background: url("../img/fotos/perfil/fundo-perfil-candidaturas.webp") no-repeat 0 -2px / 100% 1131px, #FFFFFF;
+    overflow: hidden;
+}
+
+.pagina-perfil .candidaturas-perfil h2 {
+    top: 33.5px;
+    color: #032342;
+}
+
+.pagina-perfil .lista-candidaturas-perfil {
+    position: absolute;
+    top: 123px;
+    left: calc(var(--inicio) + 274px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 53px;                  /* 545 - 123 - 369 */
+}
+
+.pagina-perfil .card-candidatura-perfil {
+    position: relative;
+    z-index: 1;
+
+    width: 731px;
+    height: 369px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 25px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+}
+
+.pagina-perfil .card-candidatura-perfil h3 {
+    position: absolute;
+    top: 31px;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+
+    color: #000000;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 36px;
+}
+
+.pagina-perfil .empresa-vaga {
+    position: absolute;
+    top: 80.5px;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+
+    color: rgba(0, 0, 0, 0.57);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+}
+
+.pagina-perfil .local-vaga {
+    text-decoration: underline;
+}
+
+.pagina-perfil .botoes-candidatura {
+    position: absolute;
+    top: 140px;
+    left: 79px;
+
+    display: flex;
+    gap: 81px;                  /* 406 - 80 - 245 */
+}
+
+.pagina-perfil .btn-detalhe-candidatura {
+    width: 245px;
+    height: 81px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid rgba(3, 35, 66, 0.46);
+    border-radius: 25px;
+
+    color: rgba(3, 35, 66, 0.46);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 23px;
+    text-decoration: none;
+
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pagina-perfil .btn-detalhe-candidatura span {
+    color: #2E5EFB;
+}
+
+.pagina-perfil .btn-detalhe-candidatura:hover {
+    border-color: #2E5EFB;
+    background-color: rgba(46, 94, 251, 0.05);
+}
+
+/* Etapas do processo seletivo */
+.pagina-perfil .etapas-candidatura {
+    position: absolute;
+    top: 250px;
+    left: 30px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    display: flex;
+    gap: 55px;                  /* 212 - 31 - 126 */
+}
+
+.pagina-perfil .etapas-candidatura li {
+    width: 126px;
+    height: 81px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid rgba(3, 35, 66, 0.46);
+    border-radius: 76px;
+
+    color: rgba(3, 35, 66, 0.46);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 29px;
+}
+
+.pagina-perfil .etapas-candidatura li.concluida {
+    background-color: rgba(199, 244, 201, 0.56);
+}
+
+.pagina-perfil .etapas-candidatura li.atual {
+    background-color: rgba(243, 246, 153, 0.56);
+}
+
+/* Robôs "segurando" os cards (por cima da borda deles) */
+.pagina-perfil .robo-candidatura {
+    position: absolute;
+    z-index: 2;
+
+    width: 242px;
+    height: 357px;
+    max-width: none;
+
+    pointer-events: none;
+}
+
+/* 1º robô: à direita do card, espelhado */
+.pagina-perfil .robo-candidatura-1 {
+    top: 123px;
+    left: calc(var(--inicio) + 963px);
+    transform: scaleX(-1);
+}
+
+/* 2º robô: à esquerda do segundo card */
+.pagina-perfil .robo-candidatura-2 {
+    top: 538px;
+    left: calc(var(--inicio) + 74px);
+}
+
+.pagina-perfil .btn-ver-candidaturas {
+    position: absolute;
+    top: 969.5px;
+    left: calc(var(--inicio) + 874px);
+
+    display: flex;
+    align-items: center;
+    gap: 34px;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    text-decoration: none;
+}
+
+.pagina-perfil .btn-ver-candidaturas img {
+    width: 28px;
+    height: 20px;
+    transition: transform 0.2s ease;
+}
+
+.pagina-perfil .btn-ver-candidaturas:hover img {
+    transform: translateX(4px);
+}
+
+
+/* ----- Perfil no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-perfil main {
+        height: auto;
+    }
+
+    .pagina-perfil .topo-perfil,
+    .pagina-perfil .resumo-candidaturas,
+    .pagina-perfil .candidaturas-perfil,
+    .pagina-perfil .avatar-perfil,
+    .pagina-perfil .topo-perfil h1,
+    .pagina-perfil .topo-perfil p,
+    .pagina-perfil .resumo-candidaturas h2,
+    .pagina-perfil .candidaturas-perfil h2,
+    .pagina-perfil .cards-resumo,
+    .pagina-perfil .lista-candidaturas-perfil,
+    .pagina-perfil .btn-ver-candidaturas {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    .pagina-perfil .topo-perfil {
+        height: auto;
+        padding: 40px 20px 36px;
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pagina-perfil .avatar-perfil {
+        width: 150px;
+        height: 150px;
+    }
+
+    .pagina-perfil .topo-perfil h1 {
+        margin-top: 18px;
+        font-size: 36px;
+    }
+
+    .pagina-perfil .topo-perfil p {
+        font-size: 20px;
+    }
+
+    .pagina-perfil .resumo-candidaturas {
+        height: auto;
+        padding: 32px 20px 40px;
+    }
+
+    .pagina-perfil .resumo-candidaturas h2,
+    .pagina-perfil .candidaturas-perfil h2 {
+        font-size: 28px;
+        line-height: 40px;
+    }
+
+    .pagina-perfil .cards-resumo {
+        margin-top: 20px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .pagina-perfil .cards-resumo li {
+        height: 130px;
+    }
+
+    .pagina-perfil .cards-resumo span {
+        top: 14px;
+        font-size: 18px;
+    }
+
+    .pagina-perfil .cards-resumo strong {
+        top: 40px;
+        font-size: 48px;
+        line-height: 72px;
+    }
+
+    .pagina-perfil .candidaturas-perfil {
+        height: auto;
+        padding: 32px 20px 40px;
+        background-size: cover;
+    }
+
+    .pagina-perfil .lista-candidaturas-perfil {
+        margin-top: 20px;
+        gap: 24px;
+    }
+
+    .pagina-perfil .card-candidatura-perfil {
+        width: auto;
+        height: auto;
+        padding: 24px 16px;
+    }
+
+    .pagina-perfil .card-candidatura-perfil h3,
+    .pagina-perfil .empresa-vaga,
+    .pagina-perfil .botoes-candidatura,
+    .pagina-perfil .etapas-candidatura {
+        position: static;
+        width: auto;
+    }
+
+    .pagina-perfil .card-candidatura-perfil h3 {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    .pagina-perfil .empresa-vaga {
+        margin-top: 8px;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .pagina-perfil .botoes-candidatura {
+        margin-top: 18px;
+        gap: 12px;
+    }
+
+    .pagina-perfil .btn-detalhe-candidatura {
+        flex: 1;
+        width: auto;
+        height: 70px;
+        font-size: 14px;
+    }
+
+    .pagina-perfil .etapas-candidatura {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .pagina-perfil .etapas-candidatura li {
+        width: auto;
+        height: 60px;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .pagina-perfil .robo-candidatura {
+        display: none;
+    }
+
+    .pagina-perfil .btn-ver-candidaturas {
+        margin-top: 28px;
+        justify-content: flex-end;
+        font-size: 17px;
+    }
+}
+
+/* =====================================================
+   PORTAL DE VAGAS (logado) — frame "vagas totais" do Figma
+   Tudo começa com .pagina-portal (classe no <body>).
+   Posições "top" já descontam os 79px do cabeçalho.
+   ===================================================== */
+
+.pagina-portal main {
+    --inicio: max(0px, calc(50% - 640px));
+
+    position: relative;
+    height: 2393px;
+
+    background: url("../img/fotos/portal/fundo-portal.webp") no-repeat 0 0 / 100% 100%, #FFFFFF;
+}
+
+/* ----- Pesquisa ----- */
+
+.pagina-portal .pesquisa-portal h1 {
+    position: absolute;
+    top: 61.5px;
+    left: calc(var(--inicio) + 86px);
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 34px;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 54px;
+}
+
+.pagina-portal .pesquisa-portal h1 img {
+    width: 35px;
+    height: 35px;
+}
+
+.pagina-portal .campo-portal {
+    position: absolute;
+    height: 82px;
+}
+
+.pagina-portal .campo-cargo  { top: 170px; left: calc(var(--inicio) + 87px);  width: 1079px; }
+.pagina-portal .campo-cidade { top: 296px; left: calc(var(--inicio) + 86px);  width: 398px; }
+.pagina-portal .campo-area   { top: 296px; left: calc(var(--inicio) + 518px); width: 358px; }
+
+.pagina-portal .campo-portal input,
+.pagina-portal .campo-portal select {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    background-color: #FFFFFF;
+    color: #032342;
+    border: 1px solid rgba(0, 0, 0, 0.33);
+    border-radius: 65px;
+    outline: none;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-portal .campo-cargo input {
+    padding: 0 30px 0 107px;
+    border-color: rgba(0, 0, 0, 0.39);
+}
+
+.pagina-portal .campo-cidade input {
+    padding: 0 20px 0 84px;
+}
+
+.pagina-portal .campo-portal input::placeholder {
+    color: rgba(3, 35, 66, 0.25);
+}
+
+.pagina-portal .campo-portal input:focus,
+.pagina-portal .campo-portal select:focus {
+    border-color: #FFC629;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.35);
+}
+
+.pagina-portal .campo-portal > img {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pagina-portal .campo-cargo > img  { top: 23px; left: 39px; width: 35px; height: 35px; }
+.pagina-portal .campo-cidade > img { top: 19px; left: 41px; width: 34px; height: 45px; }
+
+/* Select com a seta do Figma (girada para baixo) */
+.pagina-portal .campo-area select {
+    padding: 0 60px 0 35px;
+
+    appearance: none;
+    -webkit-appearance: none;
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='13' viewBox='0 0 24 13'><path d='M1.5 1.5L7.8 7.8c2 2 2.9 2.9 4.2 2.9s2.2-1 4.2-2.9L22.5 1.5' fill='none' stroke='%23032342' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        no-repeat right 41px center,
+        #FFFFFF;
+
+    color: rgba(3, 35, 66, 0.57);
+    cursor: pointer;
+}
+
+.pagina-portal .btn-buscar-portal {
+    position: absolute;
+    top: 296px;
+    left: calc(var(--inicio) + 910px);
+
+    width: 256px;
+    height: 82px;
+
+    background-color: #FFC629;
+    color: #032342;
+    border: 1px solid rgba(0, 0, 0, 0.33);
+    border-radius: 65px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-portal .btn-buscar-portal:hover {
+    background-color: #E5B200;
+}
+
+/* ----- Lista de vagas ----- */
+
+.pagina-portal .lista-vagas-portal h2 {
+    position: absolute;
+    top: 441.5px;
+    left: calc(var(--inicio) + 87px);
+
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 60px;
+}
+
+/* Traço amarelo embaixo do título */
+.pagina-portal .lista-vagas-portal h2::after {
+    content: "";
+
+    position: absolute;
+    top: 59px;
+    left: -2.5px;
+
+    width: 214px;
+    height: 7px;
+
+    background-color: #FFC629;
+    border-radius: 3.5px;
+}
+
+.pagina-portal .link-todas-vagas {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    gap: 23px;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    text-decoration: none;
+}
+
+.pagina-portal .link-todas-vagas img {
+    width: 28px;
+    height: 20px;
+    transition: transform 0.2s ease;
+}
+
+.pagina-portal .link-todas-vagas:hover img {
+    transform: translateX(4px);
+}
+
+.pagina-portal .link-todas-vagas-topo  { top: 456.5px;  left: calc(var(--inicio) + 961px); }
+.pagina-portal .link-todas-vagas-baixo { top: 2309.5px; left: calc(var(--inicio) + 530px); }
+
+/* Resultado da busca (ex.: "3 vagas encontradas") */
+.pagina-portal .resultado-busca {
+    position: absolute;
+    top: 506px;
+    left: calc(var(--inicio) + 400px);
+
+    margin: 0;
+
+    color: #536678;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.pagina-portal .cards-vagas-portal {
+    position: absolute;
+    top: 542px;
+    left: calc(var(--inicio) + 86px);
+
+    display: grid;
+    grid-template-columns: repeat(3, 322px);
+    column-gap: 71px;
+    row-gap: 51px;
+}
+
+/* Última linha no Figma fica 36px mais abaixo */
+.pagina-portal .cards-vagas-portal .card-vaga-portal:nth-child(n+10) {
+    margin-top: 36px;
+}
+
+/* Com filtro ligado, a grade fica uniforme */
+.pagina-portal .cards-vagas-portal.filtrada .card-vaga-portal {
+    margin-top: 0;
+}
+
+.pagina-portal .card-vaga-portal {
+    position: relative;
+    height: 374px;
+
+    background-color: #BFD9FD;
+    border: 0.5px solid #000000;
+    border-radius: 25px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pagina-portal .card-vaga-portal[hidden] {
+    display: none;
+}
+
+.pagina-portal .card-vaga-portal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(3, 35, 66, 0.15);
+}
+
+/* Ícone centralizado na faixa de cima (centro a 81px do topo) */
+.pagina-portal .icone-vaga {
+    position: absolute;
+    top: 81px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: none;
+}
+
+.pagina-portal .icone-carrinho   { width: 75px; height: 72px; }
+.pagina-portal .icone-laptop     { width: 77px; height: 77px; }
+.pagina-portal .icone-headset    { width: 66px; height: 67px; }
+.pagina-portal .icone-caixa      { width: 75px; height: 81px; top: 77px; }
+.pagina-portal .icone-paleta     { width: 68px; height: 68px; }
+.pagina-portal .icone-escritorio { width: 68px; height: 68px; }
+.pagina-portal .icone-figma      { width: 48px; height: 72px; top: 87px; }
+
+.pagina-portal .card-vaga-portal h3 {
+    margin: 148px 8px 0;        /* as quebras de linha seguem o Figma (<br> no HTML) */
+
+    color: #000000;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 27px;
+}
+
+.pagina-portal .cidade-vaga {
+    margin: 6px 0 0;
+
+    color: #000000;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+}
+
+.pagina-portal .horas-vaga {
+    margin: 10px 0 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    color: #000000;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px;
+}
+
+.pagina-portal .horas-vaga img {
+    width: 21px;
+    height: 21px;
+}
+
+.pagina-portal .btn-ver-detalhes {
+    position: absolute;
+    top: 295px;
+    left: 65px;
+
+    width: 181px;
+    height: 40px;
+    padding: 0 0 0 24px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: #032342;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 43px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-portal .btn-ver-detalhes:hover {
+    background-color: #0B3A66;
+}
+
+.pagina-portal .btn-ver-detalhes img {
+    position: absolute;
+    top: 6px;
+    left: 143px;
+
+    width: 28px;
+    height: 28px;
+}
+
+.pagina-portal .sem-vagas {
+    position: absolute;
+    top: 560px;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pagina-portal .sem-vagas[hidden] {
+    display: none;
+}
+
+/* ----- Pop-up de detalhes da vaga (Figma: "Detalhes da vaga") ----- */
+
+.modal-vaga {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(3, 35, 66, 0.60);
+}
+
+.modal-vaga[hidden] {
+    display: none;
+}
+
+.modal-vaga-caixa {
+    width: 560px;
+    max-width: 100%;
+    padding: 30px 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    animation: modal-aparecendo 0.25s ease;
+}
+
+.modal-vaga-etiqueta {
+    color: #536678;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    text-transform: uppercase;
+}
+
+.modal-vaga-caixa h2 {
+    margin: 0;
+
+    color: #032342;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 40px;
+}
+
+.modal-vaga-cidade,
+.modal-vaga-horas,
+.modal-vaga-aviso {
+    margin: 0;
+}
+
+.modal-vaga-cidade {
+    color: #536678;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.modal-vaga-horas {
+    color: #032342;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+}
+
+.modal-vaga-aviso {
+    color: #536678;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.btn-modal-vaga {
+    width: 100%;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #032342;
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-modal-vaga-cadastro {
+    background-color: #FFCA28;
+}
+
+.btn-modal-vaga-cadastro:hover {
+    background-color: #E5B200;
+}
+
+.btn-modal-vaga-voltar {
+    background-color: #EFF5FB;
+}
+
+.btn-modal-vaga-voltar:hover {
+    background-color: #DCE8F5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-vaga-caixa {
+        animation: none;
+    }
+}
+
+
+/* ----- Portal no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-portal main {
+        height: auto;
+        padding: 32px 20px 48px;
+        background-size: 100% 100%;
+    }
+
+    .pagina-portal .pesquisa-portal {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .pagina-portal .pesquisa-portal h1,
+    .pagina-portal .campo-portal,
+    .pagina-portal .btn-buscar-portal,
+    .pagina-portal .lista-vagas-portal h2,
+    .pagina-portal .link-todas-vagas,
+    .pagina-portal .resultado-busca,
+    .pagina-portal .cards-vagas-portal,
+    .pagina-portal .sem-vagas {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    .pagina-portal .pesquisa-portal h1 {
+        gap: 14px;
+        font-size: 26px;
+        line-height: 40px;
+    }
+
+    .pagina-portal .pesquisa-portal h1 img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .pagina-portal .campo-portal,
+    .pagina-portal .btn-buscar-portal {
+        width: 100%;
+        height: 58px;
+    }
+
+    .pagina-portal .campo-portal input,
+    .pagina-portal .campo-portal select,
+    .pagina-portal .btn-buscar-portal {
+        font-size: 16px;
+    }
+
+    .pagina-portal .campo-cargo input,
+    .pagina-portal .campo-cidade input {
+        padding-left: 58px;
+    }
+
+    .pagina-portal .campo-cargo > img,
+    .pagina-portal .campo-cidade > img {
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 28px;
+    }
+
+    .pagina-portal .campo-area select {
+        padding-left: 24px;
+        background-position: right 24px center;
+    }
+
+    .pagina-portal .lista-vagas-portal {
+        margin-top: 36px;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pagina-portal .lista-vagas-portal h2 {
+        font-size: 28px;
+        line-height: 42px;
+    }
+
+    .pagina-portal .lista-vagas-portal h2::after {
+        top: 42px;
+        width: 150px;
+        height: 5px;
+    }
+
+    .pagina-portal .link-todas-vagas-topo {
+        margin-top: 18px;
+        font-size: 17px;
+    }
+
+    .pagina-portal .resultado-busca {
+        margin-top: 8px;
+    }
+
+    .pagina-portal .cards-vagas-portal {
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        row-gap: 18px;
+    }
+
+    .pagina-portal .cards-vagas-portal .card-vaga-portal:nth-child(n) {
+        height: auto;
+        margin-top: 0;
+        padding-bottom: 80px;
+    }
+
+    /* card mais baixo no celular: ícone menor e mais perto do topo */
+    .pagina-portal .icone-vaga {
+        top: 52px;
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    .pagina-portal .card-vaga-portal h3 {
+        margin-top: 100px;
+        font-size: 21px;
+    }
+
+    .pagina-portal .cidade-vaga,
+    .pagina-portal .horas-vaga {
+        font-size: 17px;
+    }
+
+    .pagina-portal .btn-ver-detalhes {
+        top: auto;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .pagina-portal .sem-vagas {
+        margin-top: 20px;
+    }
+
+    .pagina-portal .link-todas-vagas-baixo {
+        margin-top: 28px;
+        align-self: center;
+        font-size: 17px;
+    }
+}
+
+
+/* =====================================================
+   CURRÍCULO (logado) — frames "Currículo ..." do Figma
+   Tudo começa com .pagina-curriculo (classe no <body>).
+   Aqui o layout é em fluxo (grid/flex), e não absoluto,
+   porque o tamanho do formulário muda a cada etapa e
+   com os botões "Adicionar outro curso/idioma".
+   As medidas seguem o Figma (largura de 1280px).
+   ===================================================== */
+
+.pagina-curriculo main {
+    font-family: "Poppins", sans-serif;
+    min-height: 682px;
+    padding: 39px 0 11px;
+
+    background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1280 840' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><g transform='matrix(62.55 42 -64 129.73 640 420)'><rect height='49.708' width='193.31' fill='url(%23grad)' id='quad' shape-rendering='crispEdges'/><use href='%23quad' transform='scale(1 -1)'/><use href='%23quad' transform='scale(-1 1)'/><use href='%23quad' transform='scale(-1 -1)'/></g><defs><linearGradient id='grad' gradientUnits='userSpaceOnUse' x2='5' y2='5'><stop stop-color='rgba(255,255,255,0)' offset='0'/><stop stop-color='rgba(224,240,245,1)' offset='1'/></linearGradient></defs></svg>") no-repeat 0 0 / 100% 100%, #FFFFFF;
+}
+
+.pagina-curriculo .criar-curriculo {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-left: 51px;
+
+    display: grid;
+    grid-template-columns: 345px 776px;
+    column-gap: 52px;
+    align-items: start;
+}
+
+/* ----- Menu lateral de etapas ----- */
+
+.pagina-curriculo .menu-etapas {
+    margin: 0;
+    padding: 12px 10px;
+    list-style: none;
+
+    background-color: #F8F8F8;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 11px;
+}
+
+.pagina-curriculo .passo-cv {
+    width: 100%;
+    height: 63px;
+    padding: 0 0 0 19px;
+
+    display: flex;
+    align-items: center;
+    gap: 23px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    color: #032342;
+
+    background: none;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-curriculo .passo-cv img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.pagina-curriculo .passo-cv:hover {
+    background-color: rgba(3, 35, 66, 0.08);
+}
+
+.pagina-curriculo .passo-cv.ativo {
+    color: #FFFFFF;
+    background-color: #032342;
+}
+
+/* ícone escuro vira branco na etapa ativa */
+.pagina-curriculo .passo-cv.ativo img {
+    filter: brightness(0) invert(1);
+}
+
+.pagina-curriculo .dica-cv {
+    margin-top: 32px;
+    padding: 13px 20px 14px;
+
+    text-align: center;
+
+    background-color: rgba(203, 230, 251, 0.92);
+    border-radius: 9px;
+}
+
+.pagina-curriculo .dica-titulo {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: #032342;
+}
+
+.pagina-curriculo .dica-texto {
+    margin: 6px 0 0;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+}
+
+/* ----- Título e cartão da etapa ----- */
+
+.pagina-curriculo .conteudo-cv h1 {
+    margin: 13px 0 0;
+
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 45px;
+    color: #032342;
+}
+
+.pagina-curriculo .subtitulo-cv {
+    margin: 0 0 32px 2px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #032342;
+}
+
+.pagina-curriculo .etapa-cv[hidden] {
+    display: none;
+}
+
+.pagina-curriculo .cartao-etapa {
+    padding: 18px 48px 24px 51px;
+
+    background-color: #F8F8F8;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 11px;
+}
+
+.pagina-curriculo .cabecalho-etapa {
+    margin-left: -30px;
+    margin-bottom: 18px;
+
+    display: grid;
+    grid-template-columns: 56px auto;
+    column-gap: 45px;
+    align-items: center;
+}
+
+.pagina-curriculo .numero-etapa {
+    grid-row: span 2;
+
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 36px;
+    font-weight: 600;
+    color: #FFFFFF;
+
+    background-color: #032342;
+    border-radius: 50%;
+}
+
+.pagina-curriculo .cabecalho-etapa h2 {
+    margin: 0;
+
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #032342;
+}
+
+.pagina-curriculo .cabecalho-etapa p {
+    margin: 0;
+
+    font-size: 14px;
+    color: #032342;
+}
+
+/* ----- Campos (2 colunas de 324px, como no Figma) ----- */
+
+.pagina-curriculo .campos-etapa,
+.pagina-curriculo .grupo-repetivel {
+    display: grid;
+    grid-template-columns: 324px 324px;
+    column-gap: 29px;
+    row-gap: 14px;
+    align-items: start;
+}
+
+.pagina-curriculo .grupo-repetivel {
+    grid-column: 1 / -1;
+}
+
+/* grupos adicionados pelo botão "Adicionar outro ..." */
+.pagina-curriculo .grupo-repetivel + .grupo-repetivel {
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(3, 35, 66, 0.25);
+}
+
+.pagina-curriculo .campo-largo {
+    grid-column: 1 / -1;
+}
+
+.pagina-curriculo .campo-cv {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pagina-curriculo .campo-cv label,
+.pagina-curriculo .rotulo-cv,
+.pagina-curriculo .grupo-opcoes legend {
+    font-size: 20px;
+    font-weight: 500;
+    color: #032342;
+}
+
+.pagina-curriculo .obrigatorio {
+    margin-left: 2px;
+    vertical-align: super;
+    font-size: 12px;
+    color: #E0242B;
+}
+
+.pagina-curriculo .campo-cv input,
+.pagina-curriculo .campo-cv select,
+.pagina-curriculo .campo-cv textarea,
+.pagina-curriculo .campo-outra input[type="text"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #032342;
+
+    background-color: #F8F8F8;
+    border: 2px solid rgba(3, 35, 66, 0.25);
+    border-radius: 20px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.pagina-curriculo .campo-cv select {
+    padding-right: 40px;
+
+    appearance: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'><path d='M1.5 1.5L7 7L12.5 1.5' fill='none' stroke='%23032342' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 16px center / 14px auto, #F8F8F8;
+    cursor: pointer;
+}
+
+/* "Selecione..." (sem valor escolhido) fica cinza como o placeholder */
+.pagina-curriculo .campo-cv select:invalid {
+    color: rgba(3, 35, 66, 0.45);
+}
+
+.pagina-curriculo .campo-cv textarea {
+    height: 128px;
+    padding: 10px 16px;
+
+    resize: vertical;
+    border-radius: 14px;
+}
+
+.pagina-curriculo .campo-cv textarea.textarea-baixa {
+    height: 68px;
+}
+
+.pagina-curriculo ::placeholder {
+    color: rgba(3, 35, 66, 0.45);
+    opacity: 1;
+}
+
+.pagina-curriculo .campo-cv input:focus,
+.pagina-curriculo .campo-cv select:focus,
+.pagina-curriculo .campo-cv textarea:focus,
+.pagina-curriculo .campo-outra input[type="text"]:focus {
+    border-color: #032342;
+}
+
+/* erro: só depois que a pessoa tentou avançar (.tentou-avancar vem do JS) */
+.pagina-curriculo .tentou-avancar :is(input, select, textarea):invalid {
+    border-color: #E0242B;
+}
+
+.pagina-curriculo .campo-cv :is(input, textarea):disabled {
+    opacity: 0.45;
+}
+
+.pagina-curriculo .campo-cv input[type="number"] {
+    width: 277px;
+    max-width: 100%;
+    appearance: textfield;
+}
+
+.pagina-curriculo .campo-cv input[type="number"]::-webkit-inner-spin-button,
+.pagina-curriculo .campo-cv input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+/* Formação: anos ficam nas duas colunas com a largura toda */
+.pagina-curriculo [data-etapa="3"] .campo-cv input[type="number"] {
+    width: 100%;
+}
+
+/* ----- Foto (etapa 1) ----- */
+
+/* o input de arquivo fica escondido; quem recebe o clique é o .area-foto
+   (precisa vir aqui porque ".campo-cv input" acima daria largura 100%) */
+.pagina-curriculo .campo-cv #cv-foto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+}
+
+.pagina-curriculo .btn-voltar-cv[hidden] {
+    display: none;
+}
+
+.pagina-curriculo .campo-foto {
+    grid-row: span 2;
+}
+
+.pagina-curriculo .area-foto {
+    height: 143px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    color: rgba(3, 35, 66, 0.47) !important;
+
+    background: rgba(156, 194, 232, 0.07) center / cover no-repeat;
+    border: 1px dashed rgba(3, 35, 66, 0.24);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pagina-curriculo .area-foto:hover,
+.pagina-curriculo .area-foto.arrastando,
+.pagina-curriculo #cv-foto:focus-visible + .area-foto {
+    border-color: #032342;
+    background-color: rgba(156, 194, 232, 0.2);
+}
+
+/* com foto escolhida: a foto aparece no fundo e o texto some */
+.pagina-curriculo .area-foto.com-foto > * {
+    visibility: hidden;
+}
+
+/* ----- Opções em "pílula" (áreas e habilidades) ----- */
+
+.pagina-curriculo .grupo-opcoes {
+    margin: 4px 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 8px;
+
+    border: none;
+}
+
+.pagina-curriculo .grupo-opcoes legend {
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.pagina-curriculo .opcao-cv {
+    height: 34px;
+    padding: 0 12px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 18px;
+    font-weight: 500;
+    color: #032342;
+
+    border: 2px solid rgba(3, 35, 66, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pagina-curriculo .grupo-habilidades {
+    margin-top: 32px;
+    gap: 12px 8px;
+}
+
+.pagina-curriculo .grupo-habilidades .opcao-cv {
+    height: 40px;
+}
+
+.pagina-curriculo .opcao-cv:hover {
+    border-color: rgba(3, 35, 66, 0.55);
+}
+
+.pagina-curriculo .opcao-cv:has(input:checked) {
+    background-color: rgba(255, 198, 41, 0.25);
+    border-color: #032342;
+}
+
+.pagina-curriculo .opcao-cv input,
+.pagina-curriculo .sem-experiencia input,
+.pagina-curriculo .opcao-outra input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    flex-shrink: 0;
+
+    appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(3, 35, 66, 0.45);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.pagina-curriculo :is(.opcao-cv, .sem-experiencia, .opcao-outra) input:checked {
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.5 6.2L5 8.6L9.6 3.6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 100% no-repeat, #032342;
+    border-color: #032342;
+}
+
+.pagina-curriculo :is(.opcao-cv, .sem-experiencia, .opcao-outra) input:focus-visible {
+    outline: 2px solid #032342;
+    outline-offset: 2px;
+}
+
+/* "Outra:" + campo de texto (etapa 6) */
+.pagina-curriculo .campo-outra {
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.pagina-curriculo .opcao-outra {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+
+    font-size: 18px;
+    font-weight: 500;
+    color: #032342;
+    cursor: pointer;
+}
+
+.pagina-curriculo .campo-outra input[type="text"] {
+    width: 400px;
+}
+
+.pagina-curriculo .campo-outra input[type="text"]:disabled {
+    opacity: 0.6;
+}
+
+/* "Ainda não tenho experiência" (etapa 4) */
+.pagina-curriculo .sem-experiencia {
+    margin-left: -51px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #032342;
+    cursor: pointer;
+}
+
+/* ----- Botões ----- */
+
+.pagina-curriculo .btn-adicionar-cv {
+    margin: 14px auto 0;
+    width: 311px;
+    height: 41px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #032342;
+
+    background-color: #E2E8EF;
+    border: 2px solid rgba(3, 35, 66, 0.15);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-curriculo .btn-adicionar-cv:hover {
+    background-color: #CDD7E2;
+}
+
+.pagina-curriculo .btn-remover-grupo {
+    grid-column: 1 / -1;
+    justify-self: end;
+
+    padding: 4px 10px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #B3261E;
+    text-decoration: underline;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.pagina-curriculo .navegacao-cv {
+    margin-top: 12px;
+    padding: 0 59px 0 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* com o "Voltar" visível, cada botão vai para um lado */
+.pagina-curriculo .navegacao-cv:has(.btn-voltar-cv:not([hidden])) {
+    justify-content: space-between;
+}
+
+/* etapas 5, 6 e 7: botões mais afastados do cartão (como no Figma) */
+.pagina-curriculo .form-curriculo[data-etapa-atual="5"] .navegacao-cv,
+.pagina-curriculo .form-curriculo[data-etapa-atual="6"] .navegacao-cv,
+.pagina-curriculo .form-curriculo[data-etapa-atual="7"] .navegacao-cv {
+    margin-top: 34px;
+    padding-left: 60px;
+}
+
+.pagina-curriculo .form-curriculo[data-etapa-atual="7"] .navegacao-cv {
+    margin-top: 90px;
+}
+
+.pagina-curriculo .btn-voltar-cv,
+.pagina-curriculo .btn-proximo-cv {
+    height: 42px;
+    padding: 0 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #032342;
+
+    border: 1px solid rgba(3, 35, 66, 0.71);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-curriculo .btn-voltar-cv {
+    min-width: 138px;
+    background-color: transparent;
+}
+
+.pagina-curriculo .btn-voltar-cv img {
+    transform: scaleX(-1);
+}
+
+.pagina-curriculo .btn-voltar-cv:hover {
+    background-color: rgba(3, 35, 66, 0.08);
+}
+
+.pagina-curriculo .btn-proximo-cv {
+    min-width: 226px;
+    background-color: #FFC629;
+}
+
+.pagina-curriculo .btn-proximo-cv:hover {
+    background-color: #E5B200;
+}
+
+.pagina-curriculo .btn-voltar-cv img,
+.pagina-curriculo .btn-proximo-cv img {
+    width: 25px;
+    height: auto;
+}
+
+.pagina-curriculo .btn-proximo-cv.finalizar img {
+    width: 22px;
+}
+
+/* ----- CURRÍCULO PRONTO ----- */
+
+.pagina-curriculo .curriculo-pronto {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 119px 35px 115px;
+}
+
+.pagina-curriculo .curriculo-pronto[hidden],
+.pagina-curriculo .criar-curriculo[hidden] {
+    display: none;
+}
+
+.pagina-curriculo .curriculo-pronto h1 {
+    margin: -5px 0 0;
+
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #032342;
+}
+
+.pagina-curriculo .subtitulo-pronto {
+    margin: 0 0 46px;
+
+    font-size: 20px;
+    font-weight: 500;
+    color: #032342;
+}
+
+.pagina-curriculo .folha-cv {
+    padding: 51px 46px 47px 57px;
+
+    display: grid;
+    grid-template-columns: 286px 657px;
+    grid-template-rows: auto auto;
+    row-gap: 41px;
+
+    background-color: #032342;
+    border-radius: 10px;
+}
+
+.pagina-curriculo .coluna-azul {
+    grid-row: span 2;
+    padding-right: 28px;
+    color: #FFFFFF;
+}
+
+.pagina-curriculo .foto-pronto {
+    width: 203px;
+    height: 203px;
+    margin: 10px 0 55px 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background: radial-gradient(circle, #FFFFFF 0%, #BCD8FB 75%);
+    border-radius: 50%;
+}
+
+.pagina-curriculo .foto-pronto-img {
+    width: 130px;
+    height: auto;
+}
+
+/* foto enviada pela pessoa ocupa o círculo inteiro */
+.pagina-curriculo .foto-pronto-img.foto-usuario {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pagina-curriculo .titulo-amarelo {
+    margin: 0 0 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFC629;
+}
+
+.pagina-curriculo .titulo-amarelo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.pagina-curriculo .lista-contato,
+.pagina-curriculo .lista-pontos {
+    margin: 0 0 30px;
+    padding: 0 0 28px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    list-style: none;
+    border-bottom: 2px solid #FFFFFF;
+}
+
+.pagina-curriculo .coluna-azul .lista-pontos:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.pagina-curriculo .lista-contato li,
+.pagina-curriculo .lista-pontos li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .lista-contato img {
+    width: 34px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.pagina-curriculo .lista-pontos li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: 0 26px 0 14px;
+    flex-shrink: 0;
+
+    background-color: #FFFFFF;
+    border-radius: 50%;
+}
+
+.pagina-curriculo .cartao-pronto {
+    padding: 34px 40px 28px 43px;
+
+    color: #032342;
+
+    background-color: #F3FAFD;
+    border-radius: 20px;
+}
+
+.pagina-curriculo .cartao-pronto h2 {
+    margin: 0;
+
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .chamada-pronto {
+    margin: 2px 0 20px;
+    padding-bottom: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-bottom: 4px solid #FFC629;
+}
+
+.pagina-curriculo .secao-pronto {
+    width: 481px;
+    max-width: 100%;
+    padding: 30px 0 34px;
+
+    border-bottom: 2px solid #9AA4AE;
+}
+
+.pagina-curriculo .secao-pronto:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.pagina-curriculo .secao-pronto h3 {
+    margin: 0 0 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.pagina-curriculo .secao-pronto h3 img {
+    width: 33px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.pagina-curriculo .secao-pronto p {
+    margin: 0 0 0 43px;
+
+    font-size: 15px;
+    line-height: 24px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .secao-pronto p + p {
+    margin-top: 6px;
+}
+
+.pagina-curriculo .acoes-pronto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pagina-curriculo .btn-pronto {
+    width: 197px;
+    height: 58px;
+    padding: 0 16px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    color: #032342;
+
+    background-color: #FFC629;
+    border: 1px solid rgba(3, 35, 66, 0.3);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-curriculo .btn-pronto img {
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.pagina-curriculo .btn-compartilhar {
+    background-color: #FFFFFF;
+}
+
+.pagina-curriculo .btn-pronto:hover {
+    background-color: #E5B200;
+}
+
+.pagina-curriculo .btn-compartilhar:hover {
+    background-color: #E2E8EF;
+}
+
+.pagina-curriculo .btn-editar {
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* ----- Currículo no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-curriculo main {
+        min-height: 0;
+        padding: 24px 16px 40px;
+    }
+
+    .pagina-curriculo .criar-curriculo {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .pagina-curriculo .lateral-cv,
+    .pagina-curriculo .conteudo-cv {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* etapas viram uma faixa com rolagem lateral */
+    .pagina-curriculo .menu-etapas {
+        position: relative;
+        padding: 6px;
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+    }
+
+    .pagina-curriculo .passo-cv {
+        width: auto;
+        height: 48px;
+        padding: 0 12px;
+        gap: 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .pagina-curriculo .passo-cv img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .pagina-curriculo .dica-cv {
+        display: none;
+    }
+
+    .pagina-curriculo .conteudo-cv h1 {
+        margin-top: 0;
+        font-size: 28px;
+        line-height: 1.25;
+    }
+
+    .pagina-curriculo .subtitulo-cv {
+        margin-bottom: 18px;
+        font-size: 13px;
+    }
+
+    .pagina-curriculo .cartao-etapa {
+        padding: 16px;
+    }
+
+    .pagina-curriculo .cabecalho-etapa {
+        margin-left: 0;
+        grid-template-columns: 44px auto;
+        column-gap: 14px;
+    }
+
+    .pagina-curriculo .numero-etapa {
+        width: 44px;
+        height: 44px;
+        font-size: 26px;
+    }
+
+    .pagina-curriculo .cabecalho-etapa h2 {
+        font-size: 24px;
+    }
+
+    .pagina-curriculo .cabecalho-etapa p {
+        font-size: 13px;
+    }
+
+    .pagina-curriculo .campos-etapa,
+    .pagina-curriculo .grupo-repetivel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-curriculo .campo-cv label,
+    .pagina-curriculo .rotulo-cv,
+    .pagina-curriculo .grupo-opcoes legend {
+        font-size: 17px;
+    }
+
+    .pagina-curriculo .campo-cv input,
+    .pagina-curriculo .campo-cv select,
+    .pagina-curriculo .campo-cv textarea,
+    .pagina-curriculo .campo-outra input[type="text"] {
+        font-size: 16px;
+    }
+
+    .pagina-curriculo .campo-cv input[type="number"] {
+        width: 100%;
+    }
+
+    .pagina-curriculo .campo-foto {
+        grid-row: auto;
+    }
+
+    .pagina-curriculo .opcao-cv {
+        font-size: 15px;
+    }
+
+    .pagina-curriculo .grupo-habilidades {
+        margin-top: 4px;
+    }
+
+    .pagina-curriculo .campo-outra {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .pagina-curriculo .campo-outra input[type="text"] {
+        width: 100%;
+    }
+
+    .pagina-curriculo .sem-experiencia {
+        margin-left: 0;
+    }
+
+    .pagina-curriculo .btn-adicionar-cv {
+        width: 100%;
+        font-size: 17px;
+    }
+
+    .pagina-curriculo .navegacao-cv,
+    .pagina-curriculo .form-curriculo[data-etapa-atual] .navegacao-cv {
+        margin-top: 20px;
+        padding: 0;
+        gap: 12px;
+    }
+
+    .pagina-curriculo .btn-voltar-cv,
+    .pagina-curriculo .btn-proximo-cv {
+        min-width: 0;
+        font-size: 16px;
+        padding: 0 14px;
+    }
+
+    .pagina-curriculo .btn-proximo-cv {
+        flex: 1;
+        max-width: 230px;
+    }
+
+    .pagina-curriculo .curriculo-pronto {
+        padding: 0;
+    }
+
+    .pagina-curriculo .curriculo-pronto h1 {
+        margin: 0;
+        font-size: 36px;
+    }
+
+    .pagina-curriculo .subtitulo-pronto {
+        margin-bottom: 22px;
+        font-size: 15px;
+    }
+
+    .pagina-curriculo .folha-cv {
+        padding: 20px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .pagina-curriculo .coluna-azul {
+        padding: 0 8px;
+    }
+
+    .pagina-curriculo .foto-pronto {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 30px;
+    }
+
+    .pagina-curriculo .foto-pronto-img {
+        width: 96px;
+    }
+
+    .pagina-curriculo .cartao-pronto {
+        padding: 22px 18px;
+    }
+
+    .pagina-curriculo .cartao-pronto h2 {
+        font-size: 28px;
+    }
+
+    .pagina-curriculo .secao-pronto p {
+        margin-left: 0;
+    }
+
+    .pagina-curriculo .acoes-pronto {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pagina-curriculo .btn-pronto {
+        width: 100%;
+    }
+}
+
+/* ----- Impressão / "Baixar currículo (PDF)" -----
+   O botão abre a janela de impressão do navegador; lá a pessoa
+   escolhe "Salvar como PDF". Só a folha do currículo é impressa.
+   Medidas em mm e pt (unidades de papel): a folha ocupa a página
+   A4 inteira, sem depender da largura da tela. */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body.pagina-curriculo > *:not(main),
+    .pagina-curriculo .criar-curriculo,
+    .pagina-curriculo .curriculo-pronto > h1,
+    .pagina-curriculo .subtitulo-pronto,
+    .pagina-curriculo .acoes-pronto {
+        display: none !important;
+    }
+
+    body.pagina-curriculo,
+    .pagina-curriculo main {
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #FFFFFF;
+        zoom: 1 !important;          /* ignora o zoom de tablet (--escala) */
+    }
+
+    .pagina-curriculo .curriculo-pronto {
+        width: 210mm;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* folha = página inteira: coluna azul à esquerda, cartão à direita */
+    .pagina-curriculo .folha-cv {
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 10mm 12mm 0;
+
+        display: grid;
+        grid-template-columns: 72mm 1fr;
+        grid-template-rows: 1fr;
+
+        border-radius: 0;
+        overflow: hidden;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .pagina-curriculo .coluna-azul {
+        grid-row: auto;
+        padding: 0 6mm 0 8mm;
+    }
+
+    .pagina-curriculo .foto-pronto {
+        width: 42mm;
+        height: 42mm;
+        margin: 0 auto 9mm;
+    }
+
+    .pagina-curriculo .foto-pronto-img {
+        width: 26mm;
+    }
+
+    .pagina-curriculo .titulo-amarelo {
+        margin-bottom: 4mm;
+        gap: 2.5mm;
+        font-size: 13pt;
+    }
+
+    .pagina-curriculo .titulo-amarelo img {
+        width: 7mm;
+        height: 7mm;
+    }
+
+    .pagina-curriculo .lista-contato,
+    .pagina-curriculo .lista-pontos {
+        margin-bottom: 6mm;
+        padding-bottom: 5mm;
+        gap: 3mm;
+        border-bottom-width: 0.5mm;
+    }
+
+    .pagina-curriculo .lista-contato li,
+    .pagina-curriculo .lista-pontos li {
+        gap: 2.5mm;
+        font-size: 9pt;
+    }
+
+    .pagina-curriculo .lista-contato img {
+        width: 6mm;
+    }
+
+    .pagina-curriculo .lista-pontos li::before {
+        width: 1.4mm;
+        height: 1.4mm;
+        margin: 0 3mm 0 2mm;
+    }
+
+    .pagina-curriculo .cartao-pronto {
+        height: 100%;
+        padding: 9mm 9mm 8mm;
+        border-radius: 5mm;
+        overflow: hidden;
+    }
+
+    .pagina-curriculo .cartao-pronto h2 {
+        font-size: 22pt;
+    }
+
+    .pagina-curriculo .chamada-pronto {
+        margin-bottom: 3mm;
+        padding-bottom: 3mm;
+        font-size: 10pt;
+        border-bottom-width: 1mm;
+    }
+
+    .pagina-curriculo .secao-pronto {
+        width: 100%;
+        padding: 7mm 0;
+        border-bottom-width: 0.4mm;
+        break-inside: avoid;
+    }
+
+    .pagina-curriculo .secao-pronto h3 {
+        margin-bottom: 2mm;
+        gap: 2.5mm;
+        font-size: 14pt;
+    }
+
+    .pagina-curriculo .secao-pronto h3 img {
+        width: 7mm;
+        height: 6.5mm;
+    }
+
+    .pagina-curriculo .secao-pronto p {
+        margin-left: 9.5mm;
+        font-size: 10.5pt;
+        line-height: 1.55;
+    }
+}
+
+/* =====================================================
+   TERMOS DE USO E POLÍTICA DE PRIVACIDADE
+   frame "Politica de Privacidade" do Figma (1280 x 6410)
+   Tudo começa com .pagina-politica (classe no <body>).
+   Página de texto longo: layout em fluxo, com as medidas
+   do Figma (margens de 80px, cartões de 1120px).
+   ===================================================== */
+
+.pagina-politica main {
+    padding-bottom: 104px;
+    font-family: "Poppins", sans-serif;
+    background-color: #F4F7FA;
+}
+
+/* ----- Apresentação (faixa azul) ----- */
+
+.pagina-politica .topo-legal {
+    height: 350px;
+    padding: 38px max(80px, calc(50% - 560px)) 0;
+
+    color: #FFFFFF;
+    background-color: #032342;
+}
+
+.pagina-politica .etiqueta-legal {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: pre;      /* mantém os espaços em volta da barra, como no Figma */
+    color: #FFC629;
+}
+
+.pagina-politica .topo-legal h1 {
+    margin: 16px 0 0;
+
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 52px;
+}
+
+.pagina-politica .apresentacao-legal {
+    margin: 24px 0 0;
+
+    font-size: 17px;
+    line-height: 28px;
+}
+
+.pagina-politica .atualizacao-legal {
+    margin: 29px 0 0;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #FFC629;
+}
+
+/* tracinho amarelo embaixo da data */
+.pagina-politica .atualizacao-legal::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    margin-top: 31px;
+    background-color: #FFC629;
+}
+
+/* ----- Cartões dos documentos ----- */
+
+.pagina-politica .documentos-legais {
+    width: 1120px;
+    max-width: calc(100% - 160px);
+    margin: 48px auto 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.pagina-politica .cartao-legal {
+    padding: 31px 40px 190px 39px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DFE6ED;
+    border-radius: 16px;
+
+    /* o link do rodapé (#termos-de-uso) não fica colado no topo */
+    scroll-margin-top: 24px;
+}
+
+.pagina-politica .categoria-legal {
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: pre;
+    color: #53677B;
+}
+
+.pagina-politica .cartao-legal h2 {
+    margin: 16px 0 0;
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 38px;
+    color: #032342;
+}
+
+.pagina-politica .introducao-legal {
+    margin: 16px 0 0;
+    padding-bottom: 27px;
+
+    font-size: 18px;
+    line-height: 32px;
+    color: #53677B;
+
+    border-bottom: 1px solid #DFE6ED;
+}
+
+.pagina-politica .itens-legais {
+    margin: 32px 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+
+    list-style: none;
+}
+
+/* número na caixinha amarela à esquerda; título e textos à direita */
+.pagina-politica .item-legal {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 24px;
+}
+
+.pagina-politica .numero-legal {
+    grid-row: 1 / span 9;
+
+    width: 48px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: #032342;
+
+    background-color: #FFF5D3;
+    border-radius: 10px;
+}
+
+.pagina-politica .item-legal h3 {
+    margin: 0 0 8px;
+
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 32px;
+    color: #032342;
+}
+
+.pagina-politica .item-legal p {
+    margin: 0;
+
+    font-size: 18px;
+    line-height: 32px;
+    color: #17334D;
+}
+
+.pagina-politica .item-legal p + p {
+    margin-top: 8px;
+}
+
+/* ----- Política no celular ----- */
+
+@media (max-width: 767px) {
+
+    .pagina-politica main {
+        padding-bottom: 48px;
+    }
+
+    .pagina-politica .topo-legal {
+        height: auto;
+        padding: 32px 20px 36px;
+    }
+
+    .pagina-politica .etiqueta-legal,
+    .pagina-politica .categoria-legal {
+        white-space: normal;
+    }
+
+    .pagina-politica .topo-legal h1 {
+        font-size: 30px;
+        line-height: 38px;
+    }
+
+    .pagina-politica .apresentacao-legal {
+        margin-top: 16px;
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .pagina-politica .atualizacao-legal {
+        margin-top: 16px;
+    }
+
+    .pagina-politica .atualizacao-legal::after {
+        margin-top: 20px;
+    }
+
+    .pagina-politica .documentos-legais {
+        max-width: calc(100% - 32px);
+        margin-top: 24px;
+        gap: 20px;
+    }
+
+    .pagina-politica .cartao-legal {
+        padding: 22px 18px 32px;
+    }
+
+    .pagina-politica .cartao-legal h2 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .pagina-politica .introducao-legal {
+        font-size: 16px;
+        line-height: 27px;
+        padding-bottom: 20px;
+    }
+
+    .pagina-politica .itens-legais {
+        margin-top: 24px;
+        gap: 32px;
+    }
+
+    .pagina-politica .item-legal {
+        grid-template-columns: 40px 1fr;
+        column-gap: 12px;
+    }
+
+    .pagina-politica .numero-legal {
+        width: 40px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .pagina-politica .item-legal h3 {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    .pagina-politica .item-legal p {
+        font-size: 15px;
+        line-height: 26px;
     }
 }

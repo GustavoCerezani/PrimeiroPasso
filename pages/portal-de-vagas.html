@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body>
+  <body class="pagina-portal">
     <!-- ========== CABEÇALHO: logo + menu ========== -->
     <header>
       <a href="../index.html" class="logo"><img src="../img/logo.png" alt="logo primeiro passo"></a>
@@ -26,181 +26,152 @@
       </button>
     </header> <!--FIM CABEÇALHO-->   
     
+    <!-- Ícone de Libras: fixo na lateral -->
+    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+
     <main>
-      <section class="pesquisar-vagas">
-        <!-- ========== PESQUISA: cargo, cidade, área e botão ========== -->
-        <form action="" method="get" id="pesquisar-vagas">
-          <h2><img src="../img/icones/vagas/icone-lupa-vagas.png" alt="icone de lupa"> Pesquisar Vagas</h2>
-          <div class="campo">
-            <img src="../img/icones/vagas/icone-lupa-branca.png" alt="icone de lupa">
-            <input type="search" name="cargo" id="cargo" placeholder="Digite o cargo ou área..." required>
-          </div>
-          <div class="campo">
-            <img src="../img/icones/vagas/icone-localizacao-vagas.png" alt="icone de localização">
-            <input type="text" name="cidade" id="cidade" placeholder="Sua cidade ou região" required>
-          </div>
-          <div class="select">
-            <select name="area" id="area" required>
-              <option value="todos">Todas as Áreas</option>
-              <option value="tecnologia">Tecnologia</option>
-              <option value="administracao">Administração</option>
-              <option value="design">Design</option>
-              <option value="marketing">Marketing</option>
-              <option value="outros">Outros</option>
-            </select>
-          </div>
-          <button type="submit" class="btn pesquisa-buscar">Buscar</button>
-        </form> <!-- fim pesquisa-->
-      </section>
+      <!-- ========== PESQUISA: cargo, cidade, área e botão ========== -->
+      <form class="pesquisa-portal" action="#" role="search">
+        <h1><img src="../img/icones/portal/icone-lupa-titulo.svg" alt=""> Pesquisar Vagas</h1>
 
-      <!-- ========== VAGAS EM DESTAQUE: 12 vagas ========== -->
-      <section class="destaques-vagas">
-        <h2>Vagas em Destaque</h2>
-        <img src="../img/icones/comuns/icone-linha-unica.png" alt="icone de linha">
-        <button type="button" class="btn-vagas">Ver todas as vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
-        <div class="cards-vagas">
-          <!-- CARD 1: Auxiliar de Loja -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-carrinho-de-mao.png" alt="icone de carrinho de mao">
-            <h3>Auxiliar de Loja</h3>
-            <p>São Paulo - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 20h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-auxiliar">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 1-->
-
-          <!-- CARD 2: Jovem Aprendiz -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-notebook-vagas.png" alt="icone de notebook">
-            <h3>Jovem Aprendiz (Administrativo) </h3>
-            <p>Cotia - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h/Semanal
-            </p>
-            <button type="button" class="btn-detalhes" data-card="vaga-jovem">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 2 -->
-
-          <!-- CARD 3: Atendente -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-fone.png" alt="icone de fone">
-            <h3>Atendente</h3>
-            <p>Osasco - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">24h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-atendente">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 3 -->
-
-          <!-- CARD 4: Auxiliar Logístico -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-caixa.png" alt="icone de caixa">
-            <h3>Auxiliar Logístico</h3>
-            <p>Osasco - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 40h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-logistica">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 4-->
-
-          <!-- CARD 5: Operador de Caixa -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-carrinho-de-mao.png" alt="icone de carrinho de mão">
-            <h3>Operador de Caixa </h3>
-            <p>São Paulo - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h/Semanal
-            </p>
-            <button type="button" class="btn-detalhes" data-card="vaga-operador">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 5 -->
-
-          <!-- CARD 6: Auxiliar Administrativo -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-notebook-vagas.png" alt="icone de notebook">
-            <h3>Auxiliar Administrativo</h3>
-            <p>Cotia - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">30h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-administrativo">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 6 -->
-
-          <!-- CARD 7: Assistente de Marketing -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-paleta.png" alt="icone de paleta">
-            <h3>Assistente de Marketing</h3>
-            <p>Barueri - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 40h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-marketing">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 7-->
-
-          <!-- CARD 8: Operador de Telemarketing -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-notebook-vagas.png" alt="icone de notebook">
-            <h3>Operador de Telemarketing </h3>
-            <p>Taboão da Serra - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h/Semanal
-            </p>
-            <button type="button" class="btn-detalhes" data-card="vaga-telemarketing">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 8 -->
-
-          <!-- CARD 9: Suporte Técnico Junior -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-fone.png" alt="icone de fone">
-            <h3>Suporte Técnico Junior</h3>
-            <p>Barueri - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">40h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-suporte">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 9 -->
-
-          <!-- CARD 10: Auxiliar de Escritório -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-trabalho.png" alt="icone de usuario com maleta de trabalho">
-            <h3>Auxiliar de Escritório</h3>
-            <p>São Paulo - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">40h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-escritorio">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 10 -->
-
-          <!-- CARD 11: Editor de Video Junior -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-notebook-vagas.png" alt="icone de notebook">
-            <h3>Editor de Video Junior</h3>
-            <p>São Paulo - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">30h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-editor">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 11 -->
-
-          <!-- CARD 12: Desenvolvedor UI/UX -->
-          <div class="card-vaga">
-            <img src="../img/icones/vagas/icone-figma.png" alt="icone do Figma">
-            <h3>Desenvolvedor UI/UX</h3>
-            <p>Osasco - SP</p>
-            <p class="detalhes-vagas">
-              <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio">40h/Semanal
-            </p> 
-            <button type="button" class="btn-detalhes" data-card="vaga-desenvolvedor">Ver detalhes <img src="../img/icones/vagas/icone-seta-branca.png" alt="icone de seta"></button>
-          </div> <!-- fim card 12 -->
+        <div class="campo-portal campo-cargo">
+          <img src="../img/icones/portal/icone-lupa.svg" alt="">
+          <label for="busca-cargo" class="somente-leitor">Cargo ou área</label>
+          <input type="search" id="busca-cargo" name="cargo" placeholder="Digite o cargo ou área...">
         </div>
-        <button type="button" class="btn-vagas">Ver todas as vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
-      </section> <!-- fim vagas em destaques -->
 
-      <!-- ========== BANNER: "Não Perca Tempo!" ========== -->
-      <section class="banners banner-vagas">
-        <img src="../img/icones/vagas/icone-trofeu-vagas.png" alt="icone de trofeu">
-        <h2>Não perca tempo!</h2>
-        <p>Encontre sua vaga e construa um futuro melhor.</p>
-        <a href="#pesquisar-vagas" class="btn banner-buscar">Buscar vagas <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></a>
-      </section> <!-- fim banner -->
+        <div class="campo-portal campo-cidade">
+          <img src="../img/icones/portal/icone-localizacao.svg" alt="">
+          <label for="busca-cidade" class="somente-leitor">Cidade ou região</label>
+          <input type="text" id="busca-cidade" name="cidade" placeholder="Sua cidade ou região">
+        </div>
+
+        <div class="campo-portal campo-area">
+          <label for="busca-area" class="somente-leitor">Área</label>
+          <select id="busca-area" name="area">
+            <option value="todas">Todas as áreas</option>
+            <option value="administracao">Administração</option>
+            <option value="atendimento">Atendimento</option>
+            <option value="design">Design</option>
+            <option value="logistica">Logística</option>
+            <option value="marketing">Marketing</option>
+            <option value="tecnologia">Tecnologia</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-buscar-portal">Buscar</button>
+      </form>
+
+      <!-- ========== LISTA DE VAGAS ========== -->
+      <section class="lista-vagas-portal">
+        <h2>Vagas em destaques</h2>
+        <a href="#lista-vagas" class="link-todas-vagas link-todas-vagas-topo">Ver todas as vagas <img src="../img/icones/portal/icone-seta-ver.svg" alt=""></a>
+
+        <!-- aria-live: o leitor de tela avisa quando a busca muda a lista -->
+        <p class="resultado-busca" aria-live="polite"></p>
+
+        <div class="cards-vagas-portal" id="lista-vagas">
+          <article class="card-vaga-portal" data-area="administracao">
+            <img src="../img/icones/portal/icone-carrinho.svg" class="icone-vaga icone-carrinho" alt="">
+            <h3>Auxiliar de Loja</h3>
+            <p class="cidade-vaga">São Paulo - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 20h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="administracao">
+            <img src="../img/icones/portal/icone-laptop.svg" class="icone-vaga icone-laptop" alt="">
+            <h3>Jovem Aprendiz<br>(Administrativo)</h3>
+            <p class="cidade-vaga">Cotia - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 30h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="atendimento">
+            <img src="../img/icones/portal/icone-headset.svg" class="icone-vaga icone-headset" alt="">
+            <h3>Atendente</h3>
+            <p class="cidade-vaga">Osasco - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 24h/semanais</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="logistica">
+            <img src="../img/icones/portal/icone-caixa.svg" class="icone-vaga icone-caixa" alt="">
+            <h3>Auxiliar Logístico</h3>
+            <p class="cidade-vaga">Osasco - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 40h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="atendimento">
+            <img src="../img/icones/portal/icone-carrinho.svg" class="icone-vaga icone-carrinho" alt="">
+            <h3>Operador de caixa</h3>
+            <p class="cidade-vaga">São Paulo - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 30h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="administracao">
+            <img src="../img/icones/portal/icone-laptop.svg" class="icone-vaga icone-laptop" alt="">
+            <h3>Auxiliar Administrativo</h3>
+            <p class="cidade-vaga">Cotia - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 30h/semanais</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="marketing">
+            <img src="../img/icones/portal/icone-paleta.svg" class="icone-vaga icone-paleta" alt="">
+            <h3>Assistente de Marketing</h3>
+            <p class="cidade-vaga">Barueri - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 40h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="atendimento">
+            <img src="../img/icones/portal/icone-laptop.svg" class="icone-vaga icone-laptop" alt="">
+            <h3>Operador de<br>Telemarketing</h3>
+            <p class="cidade-vaga">Taboão da Serra - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 30h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="tecnologia">
+            <img src="../img/icones/portal/icone-headset.svg" class="icone-vaga icone-headset" alt="">
+            <h3>Suporte Técnico<br>Júnior</h3>
+            <p class="cidade-vaga">Barueri - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 40h/semanais</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="administracao">
+            <img src="../img/icones/portal/icone-escritorio.svg" class="icone-vaga icone-escritorio" alt="">
+            <h3>Auxiliar de<br>Escritório</h3>
+            <p class="cidade-vaga">São Paulo - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 40h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="design">
+            <img src="../img/icones/portal/icone-laptop.svg" class="icone-vaga icone-laptop" alt="">
+            <h3>Editor de Vídeo<br>Júnior</h3>
+            <p class="cidade-vaga">São Paulo - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 30h/semanal</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+
+          <article class="card-vaga-portal" data-area="design">
+            <img src="../img/icones/portal/icone-figma.svg" class="icone-vaga icone-figma" alt="">
+            <h3>Desenvolvedor<br>UI/UX</h3>
+            <p class="cidade-vaga">Osasco - SP</p>
+            <p class="horas-vaga"><img src="../img/icones/portal/icone-relogio.svg" alt=""> 40h/semanais</p>
+            <button type="button" class="btn-ver-detalhes">Ver detalhes <img src="../img/icones/portal/icone-seta-branca.svg" alt=""></button>
+          </article>
+        </div>
+
+        <p class="sem-vagas" hidden>Nenhuma vaga encontrada. Tente outro cargo, cidade ou área.</p>
+
+        <a href="#lista-vagas" class="link-todas-vagas link-todas-vagas-baixo">Ver todas as vagas <img src="../img/icones/portal/icone-seta-ver.svg" alt=""></a>
+      </section>
     </main>
     
     <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
@@ -212,8 +183,8 @@
         <a href="vagas.html">Vagas</a>
         <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html" class="link-legal">Política de Privacidade</a>
+        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -228,140 +199,20 @@
       </div>
     </footer> <!-- fim rodapé -->
 
-    <!-- ========== POP-UPS DETALHES DAS VAGAS : 12 prévias ========== -->
-    <div class="cards-demonstracao">
-      <!-- CARD 1: Auxiliar de Loja -->
-      <div class="card-demo" id="vaga-auxiliar">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Auxiliar de Loja</h2>
-        <p>São Paulo - SP</p>
-        <p class="previa-detalhes">Carga horária: 20h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 1-->
+    <!-- ========== DETALHES DA VAGA (pop-up) ==========
+         Começa escondido; o JS preenche com os dados do card clicado. -->
+    <div class="modal-vaga" hidden>
+      <div class="modal-vaga-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-vaga-titulo">
+        <span class="modal-vaga-etiqueta">Detalhes da vaga</span>
+        <h2 id="modal-vaga-titulo"></h2>
+        <p class="modal-vaga-cidade"></p>
+        <p class="modal-vaga-horas"></p>
+        <p class="modal-vaga-aviso">Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
+        <a href="cadastro-usuario.html" class="btn-modal-vaga btn-modal-vaga-cadastro">Ir ao cadastro</a>
+        <button type="button" class="btn-modal-vaga btn-modal-vaga-voltar">Voltar às vagas</button>
+      </div>
+    </div> <!-- fim pop-up -->
 
-      <!-- CARD 2: Jovem Aprendiz -->
-      <div class="card-demo" id="vaga-jovem">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Jovem Aprendiz (Administrativo)</h2>
-        <p>Cotia - SP</p>
-        <p class="previa-detalhes">Carga horária: 30h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 2-->
-
-      <!--CARD 3: Atendente -->
-      <div class="card-demo" id="vaga-atendente">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Atendente</h2>
-        <p>Osasco - SP</p>
-        <p class="previa-detalhes">Carga horária: 24h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 3-->
-
-      <!--CARD 4: Auxiliar Logistico -->
-      <div class="card-demo" id="vaga-logistica">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Auxiliar Logístico</h2>
-        <p>Osasco - SP</p>
-        <p class="previa-detalhes">Carga horária: 40h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 4-->
-
-      <!--CARD 5: Operador de Caixa -->
-      <div class="card-demo" id="vaga-operador">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Operador de Caixa</h2>
-        <p>São Paulo - SP</p>
-        <p class="previa-detalhes">Carga horária: 30h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 5 -->
-
-      <!--CARD 6: Auxiliar Administrativo  -->
-      <div class="card-demo" id="vaga-administrativo">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Auxiliar Administrativo</h2>
-        <p>Cotia - SP</p>
-        <p class="previa-detalhes">Carga horária: 30h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 6 -->
-
-      <!--CARD 7: Assitente de Marketing -->
-      <div class="card-demo" id="vaga-marketing">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Assistente de Marketing</h2>
-        <p>Barueri - SP</p>
-        <p class="previa-detalhes">Carga horária: 40h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 7 -->
-
-      <!--CARD 8: Operador de Telemarketing -->
-      <div class="card-demo" id="vaga-telemarketing">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Operador de Telemarketing</h2>
-        <p>Taboão da Serra - SP</p>
-        <p class="previa-detalhes">Carga horária: 30h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 8 -->
-
-      <!--CARD 9: Suporte Tecnico Junior -->
-      <div class="card-demo" id="vaga-suporte">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Suporte Técnico Junior</h2>
-        <p>Barueri - SP</p>
-        <p class="previa-detalhes">Carga horária: 40h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 9 -->
-
-      <!--CARD 10: Auxiliar de Escritório -->
-      <div class="card-demo" id="vaga-escritorio">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Auxiliar de Escritório</h2>
-        <p>São Paulo - SP</p>
-        <p class="previa-detalhes">Carga horária: 40h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 10 -->
-
-      <!--CARD 11: Editor de Video Junior  -->
-      <div class="card-demo" id="vaga-editor">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Editor de Video Junior</h2>
-        <p>São Paulo - SP</p>
-        <p class="previa-detalhes">Carga horária: 30h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 11-->
-
-      <!--CARD 12: Desenvolvedor UI/UX -->
-      <div class="card-demo" id="vaga-desenvolvedor">
-        <span class="etiqueta">DETALHES DA VAGA</span>
-        <h2>Desenvolvedor UI/UX</h2>
-        <p>Osasco - SP</p>
-        <p class="previa-detalhes">Carga horária: 40h/semanal</p>
-        <p>Estas são as informações disponíveis no anúncio. A navegação até o cadastro não envia uma candidatura.</p>
-        <a href="cadastro-usuario.html" class="btn amarelo-popup">Ir ao cadastro</a>
-        <button type="button" class="btn-claro">Voltar às vagas</button>
-      </div> <!-- fim card 12 -->
-    </div> <!-- fim pop up de demonstração -->
     <script src="../js/script.js"></script>
   </body>
 </html>
