@@ -18,7 +18,7 @@ O **Primeiro Passo** nasceu de uma pergunta simples: como ajudar quem ainda não
 
 O portal reúne em um só lugar tudo que um jovem precisa para começar: encontrar vagas sem exigência de experiência, se capacitar com cursos gratuitos e montar um currículo profissional em poucos passos. Para as empresas, é um canal para encontrar novos talentos.
 
-Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo criado pela equipe no Figma.
+Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo criado pelo nosso time.
 
 > **Projeto acadêmico.** Não há servidor nem banco de dados: contas, candidaturas e currículos ficam salvos apenas no navegador de quem usa (localStorage). As vagas e os cursos são fictícios.
 
