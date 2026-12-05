@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Acesso aos Termos de Uso e Políticas de Privacidade do Primeiro Passo">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso e Políticas de Privacidade | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Área logada: sem sessão, volta para o login (roda antes de desenhar a página) -->
+    <script src="../js/protecao.js"></script>
+  </head>
+  <body class="pagina-politica">
+    <!-- CÓPIA INTERNA de politica-termos.html: mesmo conteúdo, mas com cabeçalho e rodapé
+         da área logada. Mudou o conteúdo de politica-termos.html? Mude aqui também. -->
+
+    <!-- ========== CABEÇALHO INTERNO (quem está logado) ==========
+         Todos os links ficam dentro da área logada. -->
+    <header class="cabecalho-interno">
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
+      <nav aria-label="Menu principal">
+        <a href="curso-interno.html">Curso</a>
+        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="fale-conosco-interno.html">Fale conosco</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="perfil-usuario.html">Perfil</a>
+      </nav>
+
+      <!-- Menu da conta: abre ao clicar no avatar (o JS liga e desliga) -->
+      <div class="menu-conta">
+        <button type="button" class="btn-avatar" aria-haspopup="true" aria-expanded="false" aria-controls="menu-conta-lista">
+          <img src="../img/icones/comuns/icone-usuario.svg" class="avatar-cabecalho" alt="">
+          <span class="somente-leitor">Abrir menu da conta</span>
+        </button>
+        <div class="menu-conta-lista" id="menu-conta-lista" hidden>
+          <p class="menu-conta-nome" data-sessao="nome">Minha conta</p>
+          <p class="menu-conta-email" data-sessao="email"></p>
+          <a href="perfil-usuario.html">Meu perfil</a>
+          <a href="curriculo.html">Meu currículo</a>
+          <button type="button" class="btn-sair">Sair</button>
+        </div>
+      </div>
+
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header> <!--FIM CABEÇALHO-->
+
+    <!-- Ícone de Libras: fixo na lateral -->
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
+
+    <main>
+      <!-- ========== APRESENTAÇÃO ========== -->
+      <section class="topo-legal">
+        <p class="etiqueta-legal">PRIMEIRO PASSO  /  INFORMAÇÕES LEGAIS</p>
+        <h1>Termos de uso e<br>Política de privacidade</h1>
+        <p class="apresentacao-legal">Respeito, segurança e transparência em cada passo da sua jornada.</p>
+        <p class="atualizacao-legal">Última atualização: <time datetime="2026-11-25">25 de novembro de 2026</time></p>
+      </section>
+
+      <!-- ========== DOCUMENTOS: um cartão para cada ========== -->
+      <div class="documentos-legais">
+        <section class="cartao-legal" id="termos-de-uso" aria-labelledby="titulo-termos-de-uso">
+          <p class="categoria-legal">01  /  TERMOS DE USO</p>
+          <h2 id="titulo-termos-de-uso">TERMOS DE USO — PRIMEIRO PASSO</h2>
+          <p class="introducao-legal">Um ambiente de oportunidades começa com respeito. Esta política apresenta como dados pessoais podem ser tratados nas funcionalidades da plataforma Primeiro Passo.</p>
+          <ol class="itens-legais">
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">01.</span>
+              <h3>Sobre o Primeiro Passo</h3>
+              <p>O Primeiro Passo é um projeto educacional do PROA que apresenta um portal voltado a vagas de entrada e conteúdos de capacitação para jovens.</p>
+              <p>Algumas telas, formulários e ações podem ser apenas demonstrativos. Funcionalidades efetivamente disponíveis serão indicadas no próprio site.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">02.</span>
+              <h3>Aceitação e acesso</h3>
+              <p>Estes Termos de Uso explicam as condições para navegar e utilizar as funcionalidades disponíveis na plataforma.</p>
+              <p>Ao utilizar os serviços, você deve respeitar estas regras e a legislação aplicável. Caso não concorde, evite utilizar as funcionalidades correspondentes.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">03.</span>
+              <h3>Público e uso por adolescentes</h3>
+              <p>A plataforma é direcionada a jovens em busca de primeiro emprego, aprendizagem e qualificação, inclusive adolescentes, quando adequado.</p>
+              <p>O uso por menores deve respeitar a legislação de proteção infantojuvenil e os requisitos legais de idade para cada modalidade de trabalho.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">04.</span>
+              <h3>Cadastro e informações</h3>
+              <p>Quando houver cadastro funcional, o usuário deverá fornecer informações verdadeiras, atualizadas e necessárias ao serviço solicitado.</p>
+              <p>Credenciais de acesso, caso existam, devem ser mantidas em sigilo. O usuário deve comunicar situações suspeitas pelos canais oficiais.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">05.</span>
+              <h3>Vagas e candidaturas</h3>
+              <p>As vagas poderão ser divulgadas por empresas ou outras fontes. Requisitos, disponibilidade, seleção e contratação dependem dos responsáveis por cada oportunidade.</p>
+              <p>O Primeiro Passo não garante entrevista, aprovação, contratação ou permanência no emprego. Candidaturas só serão enviadas quando a função estiver ativa.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">06.</span>
+              <h3>Cursos e conteúdos</h3>
+              <p>Materiais e cursos apresentados têm finalidade informativa ou educacional. Parte dos conteúdos poderá ser uma prévia do protótipo.</p>
+              <p>A existência de uma página de curso não significa inscrição, certificação ou acesso a aulas reais. Links externos seguem as regras dos respectivos provedores.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">07.</span>
+              <h3>Empresas e divulgação de vagas</h3>
+              <p>Quando a publicação de vagas estiver habilitada, anunciantes deverão apresentar informações verídicas, claras, atualizadas e compatíveis com a legislação trabalhista.</p>
+              <p>Não serão permitidos anúncios fraudulentos, discriminatórios, com cobranças indevidas para candidaturas ou que ofereçam atividades proibidas a adolescentes.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">08.</span>
+              <h3>Condutas não permitidas</h3>
+              <p>É proibido utilizar a plataforma para fraudes, perfis falsos, assédio, discriminação, divulgação de conteúdo ilegal ou tentativa de acesso indevido a contas e sistemas.</p>
+              <p>Também não é permitido publicar vagas enganosas, coletar dados de terceiros sem autorização ou prejudicar o funcionamento do serviço.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">09.</span>
+              <h3>Cuidados contra golpes</h3>
+              <p>Desconfie de ofertas que prometam contratação garantida ou peçam pagamentos antecipados, senhas, códigos de acesso ou documentos por canais suspeitos.</p>
+              <p>Antes de compartilhar dados, confira a identidade da empresa e os detalhes da oportunidade. Situações suspeitas devem ser comunicadas à equipe.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">10.</span>
+              <h3>Privacidade e dados pessoais</h3>
+              <p>O tratamento de dados pessoais, quando existir, deverá observar a legislação aplicável, inclusive a LGPD e as regras de proteção de crianças e adolescentes.</p>
+              <p>A Política de Privacidade informa as finalidades de tratamento, os direitos dos titulares e os canais de contato relacionados aos dados pessoais.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">11.</span>
+              <h3>Conteúdo e propriedade intelectual</h3>
+              <p>A marca, o layout, os textos e os materiais próprios do Primeiro Passo não podem ser reproduzidos para fins indevidos sem autorização dos responsáveis.</p>
+              <p>Marcas, vagas, links e materiais de terceiros pertencem aos seus respectivos titulares e podem estar sujeitos a condições próprias.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">12.</span>
+              <h3>Alterações e contato</h3>
+              <p>Os Termos de Uso podem ser atualizados para refletir mudanças no projeto, em suas funcionalidades e na legislação. A data da versão vigente será indicada nesta página.</p>
+              <p>Responsável: [INSERIR NOME / ORGANIZAÇÃO]</p>
+              <p>Contato: [INSERIR E-MAIL DE SUPORTE]</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="cartao-legal" id="politica-de-privacidade" aria-labelledby="titulo-politica-de-privacidade">
+          <p class="categoria-legal">02  /  POLÍTICA DE PRIVACIDADE</p>
+          <h2 id="titulo-politica-de-privacidade">POLÍTICA DE PRIVACIDADE — PRIMEIRO PASSO</h2>
+          <p class="introducao-legal">Sua privacidade importa. Esta política apresenta como dados pessoais podem ser tratados nas funcionalidades da plataforma Primeiro Passo.</p>
+          <ol class="itens-legais">
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">01.</span>
+              <h3>Dados que podemos coletar</h3>
+              <p>Dependendo das funcionalidades disponíveis, poderemos solicitar nome, e-mail, idade ou data de nascimento, cidade, escolaridade, preferências profissionais e informações de currículo.</p>
+              <p>Dados preenchidos em formulários de cadastro ou contato serão utilizados apenas para finalidades informadas ao usuário.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">02.</span>
+              <h3>Como utilizamos as informações</h3>
+              <p>Os dados podem apoiar o cadastro, a busca por oportunidades, o contato com a equipe e, quando disponível, o envio de candidaturas.</p>
+              <p>Cada atividade de tratamento deverá ter finalidade definida e base legal adequada, conforme a LGPD.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">03.</span>
+              <h3>Compartilhamento de dados</h3>
+              <p>Quando a candidatura estiver disponível, as informações necessárias poderão ser encaminhadas à empresa responsável pela vaga, conforme o funcionamento informado ao usuário.</p>
+              <p>Prestadores de serviços tecnológicos poderão ter acesso limitado aos dados para operar a plataforma. Não temos como finalidade vender dados pessoais.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">04.</span>
+              <h3>Proteção e armazenamento</h3>
+              <p>Buscaremos aplicar medidas técnicas e organizacionais apropriadas para proteger os dados contra acessos não autorizados, alterações, perdas e divulgações indevidas.</p>
+              <p>As informações deverão ser mantidas pelo período necessário às finalidades descritas ou conforme exigências legais. Nenhum ambiente digital é totalmente livre de riscos.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">05.</span>
+              <h3>Cuidado com menores de idade</h3>
+              <p>O Primeiro Passo também se destina a adolescentes. O tratamento de seus dados deve observar o melhor interesse desse público e as regras legais aplicáveis.</p>
+              <p>Informações de privacidade e mecanismos de proteção precisam ser claros, acessíveis e adequados à faixa etária.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">06.</span>
+              <h3>Seus direitos</h3>
+              <p>Conforme a LGPD e quando aplicável, você pode solicitar confirmação do tratamento, acesso, correção, informações sobre compartilhamento e eliminação de dados.</p>
+              <p>Também pode revogar o consentimento quando ele for a base legal utilizada. As solicitações serão avaliadas de acordo com a legislação.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">07.</span>
+              <h3>Cookies e navegação</h3>
+              <p>Caso a plataforma utilize cookies ou tecnologias semelhantes, informaremos suas finalidades e quais são necessários para o funcionamento do site.</p>
+              <p>Cookies opcionais e suas formas de gerenciamento serão apresentados quando estiverem implementados.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">08.</span>
+              <h3>Atualizações da política</h3>
+              <p>Esta Política de Privacidade poderá ser revista quando houver mudanças nas funcionalidades, no tratamento de dados ou na legislação aplicável.</p>
+              <p>A data de atualização será exibida nesta página para facilitar o acompanhamento das mudanças.</p>
+            </li>
+            <li class="item-legal">
+              <span class="numero-legal" aria-hidden="true">09.</span>
+              <h3>Contato e solicitações</h3>
+              <p>Dúvidas sobre privacidade ou pedidos relativos aos seus dados poderão ser enviados ao responsável pela operação da plataforma.</p>
+              <p>Responsável: [INSERIR NOME / ORGANIZAÇÃO]</p>
+              <p>E-mail: [INSERIR E-MAIL DE PRIVACIDADE]</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+  
+
+
+    <!-- ========== RODAPÉ INTERNO: links da área logada + redes sociais ========== -->
+    <footer>
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
+      <nav>
+        <a href="curso-interno.html">Curso</a>
+        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="fale-conosco-interno.html">Fale conosco</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="politica-termos-interno.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos-interno.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
+      </nav>
+      <div class="redes-sociais">
+        <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank" rel="noopener" aria-label="Whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+      </div>
+    </footer> <!-- fim rodapé -->
+    <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
+  </body>
+</html>

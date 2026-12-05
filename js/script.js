@@ -231,8 +231,10 @@ if (campoCargo) {
          etiqueta: "...", titulo: "...", texto: "...",
          textoBotao: "...",         // opcional
          aoFechar: function () {},   // opcional: o que fazer depois
-         linkSecundario: { texto: "...", href: "..." }  // opcional: 2º botão ao lado
-     });
+         linkSecundario: { texto: "...", href: "..." },  // opcional: 2º botão ao lado
+         itens: [{ texto: "...", ok: true }],            // opcional: lista abaixo do texto
+         detalhe: "...", nota: "..."                     // opcional: linha em negrito e observação pequena
+     });                                                 // (ok: true = ✓, false = ✗, ausente = ponto)
 
    Fecha pelo botão, pela tecla Esc ou clicando no fundo.
    ===================================================== */
@@ -253,6 +255,44 @@ function abrirModalAviso(opcoes) {
 
     const botao = modalAviso.querySelector(".btn-fechar-modal");
     botao.textContent = opcoes.textoBotao || "Voltar ao formulário";
+
+    // Linhas opcionais (ex.: "Duração: 40h • Iniciante" e a observação da prévia do curso)
+    [["detalhe", "modal-aviso-detalhe"], ["nota", "modal-aviso-nota"]].forEach(function (par) {
+        let linha = modalAviso.querySelector("." + par[1]);
+        if (opcoes[par[0]] && !linha) {
+            linha = document.createElement("p");
+            linha.className = par[1];
+            modalAviso.querySelector(".btn-fechar-modal, .modal-aviso-acoes").before(linha);
+        }
+        if (linha) {
+            linha.hidden = !opcoes[par[0]];
+            linha.textContent = opcoes[par[0]] || "";
+        }
+    });
+
+    // Lista opcional (ex.: requisitos da vaga). Criada uma vez, reaproveitada depois.
+    let lista = modalAviso.querySelector(".modal-aviso-lista");
+    if (opcoes.itens && !lista) {
+        lista = document.createElement("ul");
+        lista.className = "modal-aviso-lista";
+        modalAviso.querySelector(".modal-aviso-texto").after(lista);
+    }
+    if (lista) {
+        lista.replaceChildren();
+        lista.hidden = !opcoes.itens;
+        (opcoes.itens || []).forEach(function (item) {
+            const li = document.createElement("li");
+            li.textContent = item.texto;
+            if (item.ok === true || item.ok === false) {
+                li.className = item.ok ? "item-ok" : "item-falta";
+                const marca = document.createElement("span");
+                marca.className = "somente-leitor";
+                marca.textContent = item.ok ? " (você tem)" : " (ainda não tem)";
+                li.appendChild(marca);
+            }
+            lista.appendChild(li);
+        });
+    }
 
     // 2º botão (link): criado só na primeira vez que alguma página pedir
     let secundario = modalAviso.querySelector(".btn-secundario-modal");
@@ -312,6 +352,261 @@ if (modalAviso) {
         }
     });
 }
+
+
+/* ========== LISTAS DE SELEÇÃO PERSONALIZADAS ==========
+   A lista nativa do <select> é desenhada pelo navegador/sistema:
+   ela pode abrir para cima e não aceita estilo. Aqui cada <select>
+   ganha um botão + uma lista (role="listbox") que sempre abrem
+   para baixo, com o visual do site.
+
+   O <select> original continua na página (escondido): é ele que o
+   formulário envia, valida (required) e salva. O componente só
+   espelha o valor dele.
+
+   Teclado: ↓ ↑ Home End para andar, Enter/Espaço para escolher,
+   Esc para fechar, letras para pular ("I" vai para "Inglês").
+   ====================================================== */
+
+let contadorListas = 0;
+
+function melhorarSelect(select) {
+    if (select.dataset.personalizado === "sim") {
+        return;
+    }
+    select.dataset.personalizado = "sim";
+    contadorListas++;
+
+    // reaproveita o invólucro quando o select veio de um grupo clonado
+    let caixa = select.parentElement;
+    if (!caixa.classList.contains("lista-personalizada")) {
+        caixa = document.createElement("div");
+        caixa.className = "lista-personalizada";
+        select.before(caixa);
+        caixa.appendChild(select);
+    }
+    caixa.querySelectorAll(".lp-botao, .lp-opcoes").forEach(function (velho) {
+        velho.remove();
+    });
+
+    const base = select.id || "lista-" + contadorListas;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "lp-botao";
+    botao.id = base + "-botao";
+    botao.setAttribute("role", "combobox");
+    botao.setAttribute("aria-haspopup", "listbox");
+    botao.setAttribute("aria-expanded", "false");
+    botao.setAttribute("aria-controls", base + "-opcoes");
+
+    const lista = document.createElement("ul");
+    lista.className = "lp-opcoes";
+    lista.id = base + "-opcoes";
+    lista.setAttribute("role", "listbox");
+    lista.hidden = true;
+
+    // nome acessível: o <label> do select + o valor escolhido
+    const rotulo = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
+    if (rotulo) {
+        rotulo.id = rotulo.id || base + "-rotulo";
+        botao.setAttribute("aria-labelledby", rotulo.id + " " + botao.id);
+        lista.setAttribute("aria-labelledby", rotulo.id);
+        rotulo.addEventListener("click", function (evento) {
+            evento.preventDefault();       // o clique no texto vai para o botão, não para o select escondido
+            botao.focus();
+        });
+    }
+
+    select.tabIndex = -1;                  // Tab passa pelo botão, não pelo select escondido
+    select.setAttribute("aria-hidden", "true");
+    caixa.appendChild(botao);
+    caixa.appendChild(lista);
+
+    let ativa = -1;                         // opção realçada (teclado/mouse)
+
+    function opcoes() {
+        return Array.from(lista.children);
+    }
+
+    function montarOpcoes() {
+        lista.replaceChildren();
+        Array.from(select.options).forEach(function (opcao, indice) {
+            const item = document.createElement("li");
+            item.className = "lp-opcao";
+            item.id = base + "-opcao-" + indice;
+            item.setAttribute("role", "option");
+            item.textContent = opcao.textContent;
+            item.dataset.indice = indice;
+            lista.appendChild(item);
+        });
+    }
+
+    function atualizarBotao() {
+        const escolhida = select.options[select.selectedIndex];
+        botao.textContent = escolhida ? escolhida.textContent : "";
+        botao.classList.toggle("vazio", !select.value);
+        botao.disabled = select.disabled;
+        opcoes().forEach(function (item, indice) {
+            item.setAttribute("aria-selected", indice === select.selectedIndex ? "true" : "false");
+        });
+    }
+
+    function realcar(indice) {
+        const itens = opcoes();
+        if (!itens.length) {
+            return;
+        }
+        ativa = Math.max(0, Math.min(indice, itens.length - 1));
+        itens.forEach(function (item, i) {
+            item.classList.toggle("ativa", i === ativa);
+        });
+        botao.setAttribute("aria-activedescendant", itens[ativa].id);
+        itens[ativa].scrollIntoView({ block: "nearest" });
+    }
+
+    function abrir() {
+        if (botao.disabled) {
+            return;
+        }
+        lista.hidden = false;
+        botao.setAttribute("aria-expanded", "true");
+        realcar(Math.max(select.selectedIndex, 0));
+        // se a lista passar do fim da tela, rola a página só o necessário
+        lista.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function fechar() {
+        lista.hidden = true;
+        botao.setAttribute("aria-expanded", "false");
+        botao.removeAttribute("aria-activedescendant");
+    }
+
+    function escolher(indice) {
+        if (indice !== select.selectedIndex) {
+            select.selectedIndex = indice;
+            // avisa o resto do código (filtros, salvamento) como se fosse o select nativo
+            select.dispatchEvent(new Event("input", { bubbles: true }));
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        atualizarBotao();
+        fechar();
+    }
+
+    botao.addEventListener("click", function () {
+        if (lista.hidden) {
+            abrir();
+        } else {
+            fechar();
+        }
+    });
+
+    botao.addEventListener("keydown", function (evento) {
+        const aberta = !lista.hidden;
+        const total = opcoes().length;
+
+        switch (evento.key) {
+            case "ArrowDown":
+            case "ArrowUp":
+                evento.preventDefault();
+                if (!aberta) {
+                    abrir();
+                } else {
+                    realcar(ativa + (evento.key === "ArrowDown" ? 1 : -1));
+                }
+                return;
+            case "Home":
+            case "End":
+                if (aberta) {
+                    evento.preventDefault();
+                    realcar(evento.key === "Home" ? 0 : total - 1);
+                }
+                return;
+            case "Enter":
+            case " ":
+                evento.preventDefault();
+                if (aberta) {
+                    escolher(ativa);
+                } else {
+                    abrir();
+                }
+                return;
+            case "Escape":
+                if (aberta) {
+                    evento.preventDefault();
+                    evento.stopPropagation();   // não fecha o pop-up onde a lista estiver
+                    fechar();
+                }
+                return;
+            case "Tab":
+                fechar();
+                return;
+        }
+
+        // letra: vai para a próxima opção que começa com ela
+        if (evento.key.length === 1 && /\S/.test(evento.key)) {
+            const letra = normalizarTexto(evento.key);
+            const itens = opcoes();
+            for (let passo = 1; passo <= total; passo++) {
+                const i = (Math.max(ativa, select.selectedIndex) + passo) % total;
+                if (normalizarTexto(itens[i].textContent).startsWith(letra)) {
+                    if (aberta) {
+                        realcar(i);
+                    } else {
+                        escolher(i);
+                    }
+                    break;
+                }
+            }
+        }
+    });
+
+    // mousedown + preventDefault: o foco fica no botão enquanto escolhe
+    lista.addEventListener("mousedown", function (evento) {
+        evento.preventDefault();
+    });
+
+    lista.addEventListener("click", function (evento) {
+        const item = evento.target.closest(".lp-opcao");
+        if (item) {
+            escolher(Number(item.dataset.indice));
+        }
+    });
+
+    lista.addEventListener("mousemove", function (evento) {
+        const item = evento.target.closest(".lp-opcao");
+        if (item && Number(item.dataset.indice) !== ativa) {
+            realcar(Number(item.dataset.indice));
+        }
+    });
+
+    botao.addEventListener("blur", fechar);
+
+    // o código da página mudou o select (ex.: restaurar dados, limpar busca)
+    select.addEventListener("change", atualizarBotao);
+    select.atualizarLista = atualizarBotao;
+    if (select.form) {
+        select.form.addEventListener("reset", function () {
+            setTimeout(atualizarBotao);      // depois que o navegador limpar os campos
+        });
+    }
+
+    // select desativado/ativado pelo JS (ex.: "Ainda não tenho experiência")
+    new MutationObserver(atualizarBotao).observe(select, { attributes: true, attributeFilter: ["disabled"] });
+
+    montarOpcoes();
+    atualizarBotao();
+}
+
+// Atualiza o botão de todos os selects (depois de mudar .value pelo código)
+function atualizarListasPersonalizadas(raiz) {
+    (raiz || document).querySelectorAll("select").forEach(function (select) {
+        if (select.atualizarLista) {
+            select.atualizarLista();
+        }
+    });
+}
+
+document.querySelectorAll("select").forEach(melhorarSelect);
 
 
 /* ========== FORMULÁRIO DO FALE CONOSCO (EmailJS) ==========
@@ -692,7 +987,7 @@ function entrarOuCadastrarComGoogle(perfil) {
             : "Você entrou com sua conta do Google.",
         textoBotao: "Continuar",
         aoFechar: function () {
-            window.location.href = "portal-de-vagas.html";
+            window.location.href = destinoDepoisDoLogin("usuario", "portal-de-vagas.html");
         }
     });
 }
@@ -807,6 +1102,22 @@ if (formCadastro && modalAviso) {
    lista de contas e para onde ir depois de entrar.
    =============================================== */
 
+// Se a pessoa tentou abrir uma página interna sem login, o protecao.js
+// guardou qual era (pp_destino). Depois de entrar, ela volta para lá.
+function destinoDepoisDoLogin(tipo, destinoPadrao) {
+    let pedido = null;
+    try {
+        pedido = sessionStorage.getItem("pp_destino");
+        sessionStorage.removeItem("pp_destino");
+    } catch (erro) {
+        pedido = null;
+    }
+
+    // só aceita nomes de página simples (ex.: "curriculo.html#x"): nada de outro site
+    const paginaValida = /^[a-z0-9-]+\.html(#[a-z0-9-]*)?$/.test(pedido || "");
+    return tipo === "usuario" && paginaValida ? pedido : destinoPadrao;
+}
+
 function configurarLogin(form, chaveContas, tipo, destino) {
 
     const campoEmail = form.querySelector("#usuario");
@@ -868,7 +1179,7 @@ function configurarLogin(form, chaveContas, tipo, destino) {
         }
 
         iniciarSessao(tipo, conta);
-        window.location.href = destino;
+        window.location.href = destinoDepoisDoLogin(tipo, destino);
     });
 
     // Botão do olho: mostra/esconde a senha e troca o ícone
@@ -888,6 +1199,20 @@ function configurarLogin(form, chaveContas, tipo, destino) {
 }
 
 const formLogin = document.querySelector(".form-login-jovem");
+
+// Chegou aqui porque tentou abrir uma página interna sem estar logado
+if (formLogin && modalAviso && sessionStorage.getItem("pp_destino")) {
+    abrirModalAviso({
+        etiqueta: "Área exclusiva",
+        titulo: "Entre para continuar",
+        texto: "Essa página é só para quem tem conta no Primeiro Passo. Entre com seu e-mail e senha ou faça seu cadastro.",
+        textoBotao: "Entrar",
+        linkSecundario: { texto: "Cadastre-se", href: "cadastro-usuario.html" },
+        aoFechar: function () {
+            formLogin.querySelector("#usuario").focus();
+        }
+    });
+}
 
 if (formLogin && modalAviso) {
     configurarLogin(formLogin, CHAVE_USUARIOS, "usuario", "portal-de-vagas.html");
@@ -1051,6 +1376,123 @@ if (sessaoAtual) {
 }
 
 
+// Fale conosco interno: já preenche nome e e-mail de quem está logado
+const ehContatoInterno = document.body.classList.contains("pagina-contato") && document.querySelector(".cabecalho-interno");
+
+if (sessaoAtual && ehContatoInterno) {
+    const campoNomeContato = document.getElementById("nome");
+    const campoEmailContato = document.getElementById("email");
+    if (campoNomeContato && !campoNomeContato.value) {
+        campoNomeContato.value = sessaoAtual.nome || "";
+    }
+    if (campoEmailContato && !campoEmailContato.value) {
+        campoEmailContato.value = sessaoAtual.email || "";
+    }
+}
+
+
+/* ========== CURSOS: "Acessar curso" e "Explorar todos" ==========
+   "Acessar curso" abre a prévia do Figma (655:1707) com os dados
+   do próprio card: título, descrição, horas e nível.
+   ================================================================= */
+
+const gradeCursos = document.querySelector(".pagina-cursos .cards-cursos");
+
+if (gradeCursos && modalAviso) {
+    gradeCursos.addEventListener("click", function (evento) {
+        const botao = evento.target.closest(".acessar-curso");
+        if (!botao) {
+            return;
+        }
+        // Página pública (sem login): o curso é só para quem tem conta.
+        // Guarda o destino para, depois do login, abrir os cursos da área logada.
+        if (!document.querySelector(".cabecalho-interno")) {
+            try {
+                sessionStorage.setItem("pp_destino", "curso-interno.html");
+            } catch (erro) {
+                // sem sessionStorage: depois do login vai para o portal
+            }
+            window.location.href = "login-usuario.html";
+            return;
+        }
+
+        const card = botao.closest(".card-curso");
+        // ".detalhes" tem o texto "40h | Iniciante"
+        const partes = card.querySelector(".detalhes").textContent.split("|").map(function (texto) {
+            return texto.trim();
+        });
+
+        abrirModalAviso({
+            etiqueta: "Prévia do curso",
+            titulo: card.querySelector("h2").textContent,
+            texto: card.querySelector("h2 + p").textContent,
+            detalhe: "Duração: " + partes[0] + "  •  " + partes[1],
+            nota: "Prévia de navegação. O conteúdo das aulas não está disponível neste protótipo.",
+            textoBotao: "Voltar aos cursos"
+        });
+    });
+
+    // Banner "Explorar todos os cursos": volta o filtro para "Todos" e sobe até a lista
+    const botaoExplorar = document.querySelector(".banner-explorar");
+    const filtroTodos = document.querySelector('.btn-filtro[data-filtro="todos"]');
+    if (botaoExplorar && filtroTodos) {
+        botaoExplorar.addEventListener("click", function () {
+            filtroTodos.click();
+            document.querySelector(".menu-cursos").scrollIntoView({ behavior: "smooth", block: "start" });
+            filtroTodos.focus({ preventScroll: true });
+        });
+    }
+}
+
+
+/* ========== MENU DA CONTA (avatar do cabeçalho interno) ==========
+   Clique no avatar: abre/fecha a lista (Meu perfil, Meu currículo, Sair).
+   Fecha com Esc, clicando fora ou ao sair do menu com o Tab.
+   "Sair" apaga a sessão e volta para a página inicial pública.
+   ================================================================= */
+
+const menuConta = document.querySelector(".menu-conta");
+
+if (menuConta) {
+    const botaoAvatar = menuConta.querySelector(".btn-avatar");
+    const listaConta = menuConta.querySelector(".menu-conta-lista");
+
+    function abrirMenuConta(abrir) {
+        listaConta.hidden = !abrir;
+        botaoAvatar.setAttribute("aria-expanded", abrir);
+    }
+
+    botaoAvatar.addEventListener("click", function () {
+        abrirMenuConta(listaConta.hidden);
+    });
+
+    document.addEventListener("click", function (evento) {
+        if (!menuConta.contains(evento.target)) {
+            abrirMenuConta(false);
+        }
+    });
+
+    menuConta.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape" && !listaConta.hidden) {
+            abrirMenuConta(false);
+            botaoAvatar.focus();
+        }
+    });
+
+    menuConta.addEventListener("focusout", function (evento) {
+        // o foco saiu do menu inteiro (ex.: Tab depois do "Sair")
+        if (!menuConta.contains(evento.relatedTarget)) {
+            abrirMenuConta(false);
+        }
+    });
+
+    menuConta.querySelector(".btn-sair").addEventListener("click", function () {
+        localStorage.removeItem(CHAVE_SESSAO);
+        window.location.href = "../index.html";
+    });
+}
+
+
 /* ========== PORTAL DE VAGAS: busca e detalhes ==========
    1. Busca: esconde os cards que não combinam com cargo,
       cidade e área. Ignora maiúsculas e acentos
@@ -1127,47 +1569,669 @@ if (formPortal && gradeVagas) {
         });
     });
 
-    // ----- Pop-up de detalhes -----
-    const modalVaga = document.querySelector(".modal-vaga");
-    const botaoVoltarVagas = modalVaga.querySelector(".btn-modal-vaga-voltar");
-    let botaoQueAbriu = null;
+    // O pop-up da vaga (detalhes -> candidatura -> confirmação)
+    // é ligado mais abaixo, em configurarModalVaga().
+}
 
-    function fecharModalVaga() {
-        modalVaga.hidden = true;
-        if (botaoQueAbriu) {
-            botaoQueAbriu.focus();
+
+/* ========== DADOS POR CONTA: currículo e foto ==========
+   Tudo que é da pessoa fica separado pelo e-mail da conta:
+   - "pp_curriculo" = { "email@x.com": { ...dados do currículo } }
+   - "pp_fotos"     = { "email@x.com": "data:image/jpeg;base64,..." }
+   Assim, duas contas no mesmo navegador não veem os dados uma da outra.
+   ======================================================== */
+
+const CHAVE_CURRICULOS = "pp_curriculo";
+const CHAVE_FOTOS = "pp_fotos";
+
+function lerMapaDaConta(chave) {
+    try {
+        return JSON.parse(localStorage.getItem(chave)) || {};
+    } catch (erro) {
+        return {};
+    }
+}
+
+function gravarNaConta(chave, email, valor) {
+    const mapa = lerMapaDaConta(chave);
+    if (valor) {
+        mapa[email] = valor;
+    } else {
+        delete mapa[email];
+    }
+    localStorage.setItem(chave, JSON.stringify(mapa));
+}
+
+function lerCurriculoDaConta(email) {
+    const mapa = lerMapaDaConta(CHAVE_CURRICULOS);
+
+    // Versão antiga (antes da etapa 4): um currículo só, sem e-mail.
+    // Na primeira leitura ele passa a ser da conta que está logada.
+    if ("etapa" in mapa || "concluido" in mapa) {
+        const antigo = mapa;
+        delete antigo.foto;
+        localStorage.setItem(CHAVE_CURRICULOS, JSON.stringify({ [email]: antigo }));
+        return antigo;
+    }
+    return mapa[email] || null;
+}
+
+function salvarCurriculoDaConta(email, dados) {
+    gravarNaConta(CHAVE_CURRICULOS, email, dados);
+}
+
+function lerFotoDaConta(email) {
+    return lerMapaDaConta(CHAVE_FOTOS)[email] || "";
+}
+
+function salvarFotoDaConta(email, foto) {
+    gravarNaConta(CHAVE_FOTOS, email, foto);   // foto vazia = remove
+}
+
+// Lê uma imagem escolhida pela pessoa, corta no centro (quadrado) e reduz
+// para 300x300 em JPEG: foto de celular tem vários MB e não caberia no localStorage.
+function prepararFoto(arquivo, aoTerminar) {
+    if (!arquivo || !arquivo.type.startsWith("image/")) {
+        return;
+    }
+    const leitor = new FileReader();
+    leitor.onload = function () {
+        const imagem = new Image();
+        imagem.onload = function () {
+            const lado = Math.min(imagem.width, imagem.height);
+            const tela = document.createElement("canvas");
+            tela.width = 300;
+            tela.height = 300;
+            tela.getContext("2d").drawImage(
+                imagem,
+                (imagem.width - lado) / 2, (imagem.height - lado) / 2, lado, lado,   // recorte do centro
+                0, 0, 300, 300                                                       // desenho reduzido
+            );
+            aoTerminar(tela.toDataURL("image/jpeg", 0.85));
+        };
+        imagem.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+}
+
+// Avatar do cabeçalho interno: mostra a foto da conta, se houver
+function aplicarFotoNoCabecalho() {
+    const avatar = document.querySelector(".avatar-cabecalho");
+    if (!avatar || !sessaoAtual) {
+        return;
+    }
+    const foto = lerFotoDaConta(sessaoAtual.email);
+    if (!avatar.dataset.iconePadrao) {
+        avatar.dataset.iconePadrao = avatar.getAttribute("src");
+    }
+    avatar.src = foto || avatar.dataset.iconePadrao;
+    avatar.classList.toggle("com-foto", Boolean(foto));
+}
+
+aplicarFotoNoCabecalho();
+
+
+/* ========== CANDIDATURAS (salvas por conta) ==========
+   localStorage "pp_candidaturas" = { "email@x.com": [ candidatura, ... ] }
+   Cada candidatura: { vaga: "id-da-vaga", data: "2026-12-04T...",
+                       origem: "pdf" | "site", arquivo: { nome, tamanho } | null,
+                       status: "enviada" }
+   Separado por e-mail: duas contas no mesmo navegador não se misturam.
+   ===================================================== */
+
+const CHAVE_CANDIDATURAS = "pp_candidaturas";
+
+function lerTodasCandidaturas() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_CANDIDATURAS)) || {};
+    } catch (erro) {
+        return {};
+    }
+}
+
+function lerCandidaturas(email) {
+    return lerTodasCandidaturas()[email] || [];
+}
+
+function salvarCandidatura(email, candidatura) {
+    const todas = lerTodasCandidaturas();
+    todas[email] = (todas[email] || []).concat(candidatura);
+    localStorage.setItem(CHAVE_CANDIDATURAS, JSON.stringify(todas));
+}
+
+function buscarCandidatura(email, idVaga) {
+    return lerCandidaturas(email).find(function (item) {
+        return item.vaga === idVaga;
+    });
+}
+
+// "2026-12-04T15:00:00Z" -> "04/12/2026"
+function formatarData(dataIso) {
+    return new Date(dataIso).toLocaleDateString("pt-BR");
+}
+
+// 1536000 -> "1,5 MB"
+function formatarTamanho(bytes) {
+    if (bytes < 1024 * 1024) {
+        return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+}
+
+// Marca nos cards as vagas em que a pessoa já se candidatou
+function marcarCardsCandidatados() {
+    if (!sessaoAtual) {
+        return;
+    }
+    document.querySelectorAll(".card-vaga-portal[data-vaga]").forEach(function (card) {
+        const jaFoi = Boolean(buscarCandidatura(sessaoAtual.email, card.dataset.vaga));
+        card.classList.toggle("ja-candidatado", jaFoi);
+
+        let selo = card.querySelector(".selo-candidatado");
+        if (jaFoi && !selo) {
+            selo = document.createElement("span");
+            selo.className = "selo-candidatado";
+            selo.textContent = "Candidatura enviada";
+            card.appendChild(selo);
+        }
+    });
+}
+
+
+/* ========== POP-UP DA VAGA (portal) ==========
+   Tela 1 (detalhes): dados vindos de js/dados-vagas.js.
+   Tela 2 (candidatura): PDF arrastado/escolhido OU currículo do site.
+   Tela 3 (confirmação): salva a candidatura e marca o card.
+   ============================================= */
+
+function configurarModalVaga() {
+    const modal = document.querySelector(".modal-vaga");
+    if (!modal || typeof VAGAS_PORTAL === "undefined") {
+        return;
+    }
+
+    const caixa = modal.querySelector(".modal-vaga-caixa");
+    const telas = {
+        detalhes: modal.querySelector(".tela-detalhes"),
+        candidatura: modal.querySelector(".tela-candidatura"),
+        sucesso: modal.querySelector(".tela-sucesso")
+    };
+    const titulosTelas = {
+        detalhes: "modal-vaga-titulo",
+        candidatura: "titulo-candidatura",
+        sucesso: "titulo-sucesso"
+    };
+
+    const form = modal.querySelector(".form-candidatura");
+    const campoPdf = modal.querySelector("#pdf-candidatura");
+    const areaSoltar = modal.querySelector(".soltar-pdf");
+    const caixaArquivo = modal.querySelector(".arquivo-escolhido");
+    const areaPdf = modal.querySelector(".area-pdf");
+    const previaSite = modal.querySelector(".previa-cv-site");
+    const erro = modal.querySelector(".erro-candidatura");
+    const opcaoSite = form.querySelector('input[value="site"]');
+    const statusSite = modal.querySelector(".status-cv-site");
+    const botaoCandidatar = modal.querySelector(".btn-candidatar");
+    const avisoJaFoi = modal.querySelector(".aviso-ja-candidatou");
+
+    const TAMANHO_MAXIMO = 5 * 1024 * 1024;   // 5 MB
+
+    let vagaAtual = null;
+    let arquivoPdf = null;          // { nome, tamanho } do PDF validado
+    let quemAbriu = null;
+
+    function mostrarTela(nome) {
+        Object.keys(telas).forEach(function (chave) {
+            telas[chave].hidden = chave !== nome;
+        });
+        // o leitor de tela anuncia o título da tela visível
+        caixa.setAttribute("aria-labelledby", titulosTelas[nome]);
+        caixa.scrollTop = 0;
+
+        const titulo = telas[nome].querySelector("h2");
+        titulo.tabIndex = -1;
+        titulo.focus();
+    }
+
+    function preencherLista(nome, itens) {
+        const lista = modal.querySelector('[data-vaga-lista="' + nome + '"]');
+        lista.replaceChildren();
+        itens.forEach(function (texto) {
+            const li = document.createElement("li");
+            li.textContent = texto;
+            lista.appendChild(li);
+        });
+    }
+
+    function preencherDetalhes(vaga, card) {
+        modal.querySelectorAll("[data-vaga-campo]").forEach(function (elemento) {
+            elemento.textContent = vaga[elemento.dataset.vagaCampo] || "";
+        });
+        ["atividades", "requisitos", "beneficios"].forEach(function (nome) {
+            preencherLista(nome, vaga[nome]);
+        });
+
+        // mesmo ícone do card
+        modal.querySelector(".icone-modal-vaga").src = card.querySelector(".icone-vaga").getAttribute("src");
+
+        modal.querySelector(".link-mapa").href =
+            "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(vaga.endereco);
+
+        const jaFoi = sessaoAtual ? buscarCandidatura(sessaoAtual.email, vaga.id) : null;
+        avisoJaFoi.hidden = !jaFoi;
+        botaoCandidatar.disabled = Boolean(jaFoi);
+        botaoCandidatar.textContent = jaFoi ? "Candidatura enviada" : "Me candidatar";
+        if (jaFoi) {
+            avisoJaFoi.textContent = "Você se candidatou a esta vaga em " + formatarData(jaFoi.data) + ". Acompanhe pelo seu perfil.";
         }
     }
 
-    gradeVagas.addEventListener("click", function (evento) {
-        // delegação: um único "ouvinte" na grade serve para os 12 botões
-        const botao = evento.target.closest(".btn-ver-detalhes");
-        if (!botao) {
+    function abrir(card, botao) {
+        vagaAtual = buscarVaga(card.dataset.vaga);
+        if (!vagaAtual) {
+            return;
+        }
+        quemAbriu = botao;
+        preencherDetalhes(vagaAtual, card);
+        modal.hidden = false;
+        document.body.classList.add("sem-rolagem");
+        mostrarTela("detalhes");
+    }
+
+    function fechar() {
+        modal.hidden = true;
+        document.body.classList.remove("sem-rolagem");
+        if (quemAbriu) {
+            quemAbriu.focus();
+        }
+    }
+
+    /* --- Tela 2: escolha do currículo --- */
+
+    function lerCurriculoPronto() {
+        const cv = sessaoAtual ? lerCurriculoDaConta(sessaoAtual.email) : null;
+        return cv && cv.concluido ? cv : null;
+    }
+
+    function limparArquivo() {
+        arquivoPdf = null;
+        campoPdf.value = "";
+        caixaArquivo.hidden = true;
+        areaSoltar.hidden = false;
+    }
+
+    function atualizarOrigem() {
+        const usaSite = form.elements.origem.value === "site";
+        areaPdf.hidden = usaSite;
+        previaSite.hidden = !usaSite;
+        erro.textContent = "";
+    }
+
+    function prepararCandidatura() {
+        form.reset();
+        limparArquivo();
+        erro.textContent = "";
+
+        const cv = lerCurriculoPronto();
+        opcaoSite.disabled = !cv;
+        statusSite.textContent = cv ? "(pronto)" : "(você ainda não finalizou o seu)";
+        atualizarOrigem();
+        mostrarTela("candidatura");
+    }
+
+    // Valida tipo, tamanho e o "começo" do arquivo: todo PDF começa com "%PDF-"
+    async function validarPdf(arquivo) {
+        if (!arquivo) {
+            return "Escolha um arquivo.";
+        }
+        const pareceSerPdf = arquivo.type === "application/pdf" || /\.pdf$/i.test(arquivo.name);
+        if (!pareceSerPdf) {
+            return "O arquivo precisa ser um PDF.";
+        }
+        if (arquivo.size > TAMANHO_MAXIMO) {
+            return "O PDF tem " + formatarTamanho(arquivo.size) + ". O limite é 5 MB.";
+        }
+        const inicio = await arquivo.slice(0, 5).text();
+        if (inicio !== "%PDF-") {
+            return "Esse arquivo não parece ser um PDF válido. Tente exportar de novo.";
+        }
+        return "";
+    }
+
+    async function receberArquivo(arquivo) {
+        const mensagem = await validarPdf(arquivo);
+        if (mensagem) {
+            limparArquivo();
+            erro.textContent = mensagem;
+            return;
+        }
+        arquivoPdf = { nome: arquivo.name, tamanho: arquivo.size };
+        erro.textContent = "";
+        caixaArquivo.querySelector(".nome-arquivo").textContent = arquivo.name;
+        caixaArquivo.querySelector(".tamanho-arquivo").textContent = formatarTamanho(arquivo.size);
+        caixaArquivo.hidden = false;
+        areaSoltar.hidden = true;
+        caixaArquivo.querySelector(".btn-remover-pdf").focus();
+    }
+
+    campoPdf.addEventListener("change", function () {
+        receberArquivo(campoPdf.files[0]);
+    });
+
+    areaSoltar.addEventListener("dragover", function (evento) {
+        evento.preventDefault();        // sem isso o navegador abre o PDF na aba
+        areaSoltar.classList.add("arrastando");
+    });
+
+    areaSoltar.addEventListener("dragleave", function () {
+        areaSoltar.classList.remove("arrastando");
+    });
+
+    areaSoltar.addEventListener("drop", function (evento) {
+        evento.preventDefault();
+        areaSoltar.classList.remove("arrastando");
+        receberArquivo(evento.dataTransfer.files[0]);
+    });
+
+    caixaArquivo.querySelector(".btn-remover-pdf").addEventListener("click", function () {
+        limparArquivo();
+        areaSoltar.focus();
+    });
+
+    form.addEventListener("change", function (evento) {
+        if (evento.target.name === "origem") {
+            atualizarOrigem();
+        }
+    });
+
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        const origem = form.elements.origem.value;
+
+        if (origem === "pdf" && !arquivoPdf) {
+            erro.textContent = "Anexe seu currículo em PDF para continuar.";
+            areaSoltar.focus();
+            return;
+        }
+        if (origem === "site" && !lerCurriculoPronto()) {
+            erro.textContent = "Finalize seu currículo na aba Currículo antes de usar esta opção.";
             return;
         }
 
-        const card = botao.closest(".card-vaga-portal");
-        // innerText respeita o <br>: "Jovem Aprendiz (Administrativo)"
-        modalVaga.querySelector("h2").textContent = card.querySelector("h3").innerText.replace(/\n/g, " ");
-        modalVaga.querySelector(".modal-vaga-cidade").textContent = card.querySelector(".cidade-vaga").textContent;
-        modalVaga.querySelector(".modal-vaga-horas").textContent = "Carga horária: " + card.querySelector(".horas-vaga").textContent.trim();
+        salvarCandidatura(sessaoAtual.email, {
+            vaga: vagaAtual.id,
+            data: new Date().toISOString(),
+            origem: origem,
+            arquivo: origem === "pdf" ? arquivoPdf : null,
+            status: "enviada"
+        });
 
-        botaoQueAbriu = botao;
-        modalVaga.hidden = false;
-        botaoVoltarVagas.focus();
+        modal.querySelector(".texto-sucesso").textContent =
+            "Sua candidatura para " + vagaAtual.titulo + " na empresa " + vagaAtual.empresa +
+            " foi registrada. Acompanhe o andamento no seu perfil.";
+        marcarCardsCandidatados();
+        mostrarTela("sucesso");
     });
 
-    botaoVoltarVagas.addEventListener("click", fecharModalVaga);
+    /* --- Abrir, trocar de tela e fechar --- */
 
-    modalVaga.addEventListener("click", function (evento) {
-        if (evento.target === modalVaga) {
-            fecharModalVaga();
+    document.querySelector(".cards-vagas-portal").addEventListener("click", function (evento) {
+        // delegação: um único "ouvinte" na grade serve para os 12 botões
+        const botao = evento.target.closest(".btn-ver-detalhes");
+        if (botao) {
+            abrir(botao.closest(".card-vaga-portal"), botao);
         }
     });
 
-    document.addEventListener("keydown", function (evento) {
-        if (evento.key === "Escape" && !modalVaga.hidden) {
-            fecharModalVaga();
+    botaoCandidatar.addEventListener("click", prepararCandidatura);
+    modal.querySelector(".btn-voltar-detalhes").addEventListener("click", function () {
+        mostrarTela("detalhes");
+    });
+    modal.querySelectorAll(".btn-voltar-vagas, .btn-fechar-vaga").forEach(function (botao) {
+        botao.addEventListener("click", fechar);
+    });
+
+    modal.addEventListener("click", function (evento) {
+        if (evento.target === modal) {
+            fechar();
+        }
+    });
+
+    // Esc fecha; Tab fica "preso" dentro do pop-up enquanto ele está aberto
+    modal.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape") {
+            fechar();
+            return;
+        }
+        if (evento.key !== "Tab") {
+            return;
+        }
+        const focaveis = Array.from(caixa.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"))
+            .filter(function (el) { return el.offsetParent !== null; });
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+        if (evento.shiftKey && document.activeElement === primeiro) {
+            evento.preventDefault();
+            ultimo.focus();
+        } else if (!evento.shiftKey && document.activeElement === ultimo) {
+            evento.preventDefault();
+            primeiro.focus();
+        }
+    });
+
+    marcarCardsCandidatados();
+}
+
+configurarModalVaga();
+
+
+/* ========== PERFIL: foto, resumo e candidaturas reais ==========
+   - Lápis na foto: troca a foto da conta (mesma do cabeçalho e do currículo).
+   - Resumo: "Enviadas" conta as candidaturas reais; as outras etapas
+     dependeriam das empresas (sem back-end), então ficam em 0.
+   - Lista: um card por candidatura, das mais novas para as mais antigas.
+     Mostra até 4; o botão "Ver todas" mostra o resto.
+   - "Requisitos" e "Sua adequação" abrem o pop-up de aviso com listas.
+   =============================================================== */
+
+const LIMITE_CANDIDATURAS_PERFIL = 4;
+const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+// "2026-12-04T..." -> "04/dez"
+function formatarDiaMes(dataIso) {
+    const data = new Date(dataIso);
+    return String(data.getDate()).padStart(2, "0") + "/" + MESES_CURTOS[data.getMonth()];
+}
+
+// Habilidades do currículo da conta (as marcadas + a "Outra", se houver)
+function habilidadesDoCurriculo(email) {
+    const cv = lerCurriculoDaConta(email);
+    if (!cv) {
+        return null;
+    }
+    const lista = (cv.habilidades || []).slice();
+    if (cv.outraMarcada && cv.outraHabilidade) {
+        lista.push(cv.outraHabilidade);
+    }
+    return lista;
+}
+
+// Compara as habilidades pedidas pela vaga com as do currículo
+function calcularAdequacao(vaga, habilidadesPessoa) {
+    const minhas = (habilidadesPessoa || []).map(normalizarTexto);
+    const itens = vaga.habilidades.map(function (habilidade) {
+        return { texto: habilidade, ok: minhas.includes(normalizarTexto(habilidade)) };
+    });
+    const tem = itens.filter(function (item) { return item.ok; }).length;
+    return { tem: tem, total: itens.length, itens: itens };
+}
+
+function criarElemento(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    if (classe) {
+        elemento.className = classe;
+    }
+    if (texto) {
+        elemento.textContent = texto;
+    }
+    return elemento;
+}
+
+function montarCardCandidatura(candidatura, vaga, habilidadesPessoa) {
+    const card = criarElemento("article", "card-candidatura-perfil");
+
+    card.appendChild(criarElemento("h3", "", vaga.titulo));
+
+    const empresa = criarElemento("p", "empresa-vaga", vaga.empresa + ", ");
+    const mapa = criarElemento("a", "local-vaga", vaga.cidade);
+    mapa.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(vaga.endereco);
+    mapa.target = "_blank";
+    mapa.rel = "noopener";
+    mapa.appendChild(criarElemento("span", "somente-leitor", " (abre o Google Maps em nova aba)"));
+    empresa.appendChild(mapa);
+    card.appendChild(empresa);
+
+    const enviado = candidatura.origem === "pdf" && candidatura.arquivo
+        ? "Currículo: " + candidatura.arquivo.nome
+        : "Currículo do Primeiro Passo";
+    card.appendChild(criarElemento("p", "envio-candidatura", enviado));
+
+    // Botões "Sua adequação" e "Requisitos"
+    const botoes = criarElemento("div", "botoes-candidatura");
+    const adequacao = habilidadesPessoa ? calcularAdequacao(vaga, habilidadesPessoa) : null;
+
+    const botaoAdequacao = criarElemento("button", "btn-detalhe-candidatura", "Sua adequação ");
+    botaoAdequacao.type = "button";
+    botaoAdequacao.appendChild(criarElemento("span", "",
+        adequacao ? adequacao.tem + " de " + adequacao.total + " habilidades" : "Monte seu currículo"));
+    botaoAdequacao.addEventListener("click", function () {
+        if (!adequacao) {
+            abrirModalAviso({
+                etiqueta: "Sua adequação",
+                titulo: "Monte seu currículo primeiro",
+                texto: "Para comparar você com a vaga, precisamos das habilidades do seu currículo.",
+                textoBotao: "Voltar",
+                linkSecundario: { texto: "Criar currículo", href: "curriculo.html" }
+            });
+            return;
+        }
+        abrirModalAviso({
+            etiqueta: "Sua adequação · " + vaga.titulo,
+            titulo: "Você tem " + adequacao.tem + " de " + adequacao.total + " habilidades",
+            texto: "Comparamos as habilidades do seu currículo com as que a vaga pede:",
+            itens: adequacao.itens,
+            textoBotao: "Voltar",
+            linkSecundario: { texto: "Editar currículo", href: "curriculo.html" }
+        });
+    });
+
+    const botaoRequisitos = criarElemento("button", "btn-detalhe-candidatura", "Requisitos ");
+    botaoRequisitos.type = "button";
+    botaoRequisitos.appendChild(criarElemento("span", "", "Visualizar"));
+    botaoRequisitos.addEventListener("click", function () {
+        abrirModalAviso({
+            etiqueta: "Requisitos · " + vaga.empresa,
+            titulo: vaga.titulo,
+            texto: vaga.horas + " · " + vaga.salario + " · " + vaga.modelo,
+            itens: vaga.requisitos.map(function (texto) { return { texto: texto }; }),
+            textoBotao: "Voltar"
+        });
+    });
+
+    botoes.appendChild(botaoAdequacao);
+    botoes.appendChild(botaoRequisitos);
+    card.appendChild(botoes);
+
+    // Etapas: só "Enviada" acontece de verdade no protótipo
+    const etapas = criarElemento("ol", "etapas-candidatura");
+    etapas.setAttribute("aria-label", "Andamento da candidatura");
+    const enviada = criarElemento("li", "concluida", "Enviada ");
+    enviada.appendChild(criarElemento("span", "", formatarDiaMes(candidatura.data)));
+    etapas.appendChild(enviada);
+    ["Em análise", "Selecionado", "Finalista"].forEach(function (nome) {
+        etapas.appendChild(criarElemento("li", "", nome));
+    });
+    card.appendChild(etapas);
+
+    return card;
+}
+
+const paginaPerfil = document.querySelector(".pagina-perfil .candidaturas-perfil");
+
+if (paginaPerfil && sessaoAtual && typeof VAGAS_PORTAL !== "undefined") {
+    const email = sessaoAtual.email;
+
+    // ----- Foto -----
+    const avatarPerfil = document.querySelector(".avatar-perfil");
+    const iconePadrao = avatarPerfil.getAttribute("src");
+    const campoFotoPerfil = document.getElementById("foto-perfil");
+    const botaoRemoverFoto = document.querySelector(".btn-remover-foto");
+
+    function mostrarFotoPerfil() {
+        const foto = lerFotoDaConta(email);
+        avatarPerfil.src = foto || iconePadrao;
+        avatarPerfil.alt = foto ? "Foto de " + sessaoAtual.nome : "";
+        avatarPerfil.classList.toggle("com-foto", Boolean(foto));
+        botaoRemoverFoto.hidden = !foto;
+        aplicarFotoNoCabecalho();
+    }
+
+    campoFotoPerfil.addEventListener("change", function () {
+        prepararFoto(campoFotoPerfil.files[0], function (foto) {
+            try {
+                salvarFotoDaConta(email, foto);
+            } catch (erro) {
+                abrirModalAviso({
+                    etiqueta: "Foto não salva",
+                    titulo: "Não conseguimos salvar a foto",
+                    texto: "O armazenamento do navegador está cheio. Tente uma imagem menor."
+                });
+                return;
+            }
+            campoFotoPerfil.value = "";
+            mostrarFotoPerfil();
+        });
+    });
+
+    botaoRemoverFoto.addEventListener("click", function () {
+        salvarFotoDaConta(email, "");
+        mostrarFotoPerfil();
+        document.querySelector(".btn-editar-foto").focus();
+    });
+
+    mostrarFotoPerfil();
+
+    // ----- Resumo e lista -----
+    const candidaturas = lerCandidaturas(email)
+        .filter(function (item) { return buscarVaga(item.vaga); })   // ignora vaga que não existe mais
+        .sort(function (a, b) { return b.data.localeCompare(a.data); });
+
+    document.querySelector('[data-resumo="enviada"]').textContent = candidaturas.length;
+
+    const lista = paginaPerfil.querySelector(".lista-candidaturas-perfil");
+    const botaoVerTodas = paginaPerfil.querySelector(".btn-ver-candidaturas");
+    const habilidadesPessoa = habilidadesDoCurriculo(email);
+
+    candidaturas.forEach(function (candidatura, indice) {
+        const card = montarCardCandidatura(candidatura, buscarVaga(candidatura.vaga), habilidadesPessoa);
+        card.hidden = indice >= LIMITE_CANDIDATURAS_PERFIL;
+        lista.appendChild(card);
+    });
+
+    paginaPerfil.querySelector(".sem-candidaturas").hidden = candidaturas.length > 0;
+    botaoVerTodas.hidden = candidaturas.length <= LIMITE_CANDIDATURAS_PERFIL;
+
+    botaoVerTodas.addEventListener("click", function () {
+        const escondidos = lista.querySelectorAll(".card-candidatura-perfil[hidden]");
+        escondidos.forEach(function (card) {
+            card.hidden = false;
+        });
+        botaoVerTodas.hidden = true;
+        // leva o foco para o primeiro card que apareceu agora
+        if (escondidos[0]) {
+            const titulo = escondidos[0].querySelector("h3");
+            titulo.tabIndex = -1;
+            titulo.focus();
         }
     });
 }
@@ -1191,7 +2255,6 @@ if (formPortal && gradeVagas) {
 const formCurriculo = document.querySelector(".form-curriculo");
 
 if (formCurriculo) {
-    const CHAVE_CURRICULO = "pp_curriculo";
     const TOTAL_ETAPAS = 7;
 
     const telaCriar = document.querySelector(".criar-curriculo");
@@ -1217,12 +2280,11 @@ if (formCurriculo) {
 
     /* ----- Ler e salvar no localStorage ----- */
 
+    // a página é protegida (protecao.js), então sempre há sessão aqui
+    const emailConta = sessaoAtual ? sessaoAtual.email : "sem-conta";
+
     function lerCurriculo() {
-        try {
-            return JSON.parse(localStorage.getItem(CHAVE_CURRICULO)) || null;
-        } catch (erro) {
-            return null;
-        }
+        return lerCurriculoDaConta(emailConta);
     }
 
     // valores de um grupo repetível (cursos ou idiomas) -> lista de objetos
@@ -1266,7 +2328,12 @@ if (formCurriculo) {
             semExperiencia: checkSemExperiencia.checked,
             empresa: valor("cv-empresa"),
             cargo: valor("cv-cargo"),
-            periodo: valor("cv-periodo"),
+            inicioMes: camposPeriodo[0].value,
+            inicioAno: camposPeriodo[1].value,
+            fimMes: camposPeriodo[2].value,
+            fimAno: camposPeriodo[3].value,
+            trabalhoAtual: checkTrabalhoAtual.checked,
+            periodo: textoPeriodo(),         // pronto para o currículo final: "Mar/2024 a Dez/2024"
             atividades: valor("cv-atividades"),
             cursos: lerGrupos("curso"),
             habilidades: marcados("habilidades"),
@@ -1281,7 +2348,9 @@ if (formCurriculo) {
 
     function salvarCurriculo() {
         try {
-            localStorage.setItem(CHAVE_CURRICULO, JSON.stringify(coletarDados()));
+            const dados = coletarDados();
+            delete dados.foto;          // a foto fica em "pp_fotos" (é a mesma do perfil)
+            salvarCurriculoDaConta(emailConta, dados);
         } catch (erro) {
             // ex.: armazenamento cheio (foto grande). O formulário continua funcionando.
             console.warn("Não foi possível salvar o currículo:", erro);
@@ -1306,6 +2375,13 @@ if (formCurriculo) {
             entrada.id = novoId;
             entrada.value = "";
             rotulo.htmlFor = novoId;
+            rotulo.removeAttribute("id");
+        });
+
+        // o clone copiou o botão/lista da lista personalizada: monta de novo para o select novo
+        novo.querySelectorAll("select").forEach(function (select) {
+            delete select.dataset.personalizado;
+            melhorarSelect(select);
         });
 
         const remover = document.createElement("button");
@@ -1333,12 +2409,58 @@ if (formCurriculo) {
     /* ----- Regras entre campos ----- */
 
     // "Ainda não tenho experiência": desliga (e deixa de exigir) os campos da etapa 4
+    const camposPeriodo = ["cv-inicio-mes", "cv-inicio-ano", "cv-fim-mes", "cv-fim-ano"].map(function (id) {
+        return document.getElementById(id);
+    });
+    const checkTrabalhoAtual = document.getElementById("cv-trabalho-atual");
+
     function aplicarSemExperiencia() {
-        ["cv-empresa", "cv-cargo", "cv-periodo", "cv-atividades"].forEach(function (id) {
-            const campo = document.getElementById(id);
-            campo.disabled = checkSemExperiencia.checked;
+        const sem = checkSemExperiencia.checked;
+        ["cv-empresa", "cv-cargo", "cv-atividades", "cv-inicio-mes", "cv-inicio-ano", "cv-trabalho-atual"].forEach(function (id) {
+            document.getElementById(id).disabled = sem;
         });
+        aplicarTrabalhoAtual();
     }
+
+    // "Ainda trabalho aqui": o fim do período deixa de existir
+    function aplicarTrabalhoAtual() {
+        const semFim = checkSemExperiencia.checked || checkTrabalhoAtual.checked;
+        camposPeriodo[2].disabled = semFim;
+        camposPeriodo[3].disabled = semFim;
+        validarPeriodo();
+    }
+
+    // O fim não pode ser antes do início (compara "2024-03" com "2023-12" como texto)
+    function validarPeriodo() {
+        const inicio = camposPeriodo[1].value + "-" + camposPeriodo[0].value;
+        const fim = camposPeriodo[3].value + "-" + camposPeriodo[2].value;
+        const completos = camposPeriodo.every(function (campo) { return campo.value; });
+        const invertido = !camposPeriodo[3].disabled && completos && fim < inicio;
+        camposPeriodo[3].setCustomValidity(invertido ? "O fim precisa ser depois do início." : "");
+    }
+
+    // "03" + "2024" -> "Mar/2024"
+    function textoMesAno(mes, ano) {
+        const nomes = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        return mes && ano ? nomes[Number(mes) - 1] + "/" + ano : "";
+    }
+
+    function textoPeriodo() {
+        const inicio = textoMesAno(camposPeriodo[0].value, camposPeriodo[1].value);
+        if (!inicio) {
+            return "";
+        }
+        if (checkTrabalhoAtual.checked) {
+            return inicio + " até o momento";
+        }
+        const fim = textoMesAno(camposPeriodo[2].value, camposPeriodo[3].value);
+        return fim ? inicio + " a " + fim : inicio;
+    }
+
+    camposPeriodo.forEach(function (campo) {
+        campo.addEventListener("change", validarPeriodo);
+    });
+    checkTrabalhoAtual.addEventListener("change", aplicarTrabalhoAtual);
 
     // "Outra:" liga o campo de texto e passa a exigir que ele seja preenchido
     function aplicarOutraHabilidade() {
@@ -1376,28 +2498,18 @@ if (formCurriculo) {
         areaFoto.style.backgroundImage = base64 ? 'url("' + base64 + '")' : "";
     }
 
+    // mesma foto do perfil e do cabeçalho (salva por conta)
     function carregarFoto(arquivo) {
-        if (!arquivo || !arquivo.type.startsWith("image/")) {
-            return;
-        }
-
-        const leitor = new FileReader();
-        leitor.onload = function () {
-            const imagem = new Image();
-            imagem.onload = function () {
-                // reduz para no máximo 300px: foto de celular tem vários MB
-                const lado = 300;
-                const escala = Math.min(1, lado / Math.max(imagem.width, imagem.height));
-                const tela = document.createElement("canvas");
-                tela.width = Math.round(imagem.width * escala);
-                tela.height = Math.round(imagem.height * escala);
-                tela.getContext("2d").drawImage(imagem, 0, 0, tela.width, tela.height);
-                mostrarFoto(tela.toDataURL("image/jpeg", 0.85));
-                salvarCurriculo();
-            };
-            imagem.src = leitor.result;
-        };
-        leitor.readAsDataURL(arquivo);
+        prepararFoto(arquivo, function (foto) {
+            try {
+                salvarFotoDaConta(emailConta, foto);
+            } catch (erro) {
+                console.warn("Não foi possível salvar a foto:", erro);
+            }
+            mostrarFoto(foto);
+            aplicarFotoNoCabecalho();
+            atualizarPrevia();
+        });
     }
 
     campoFoto.addEventListener("change", function () {
@@ -1419,12 +2531,66 @@ if (formCurriculo) {
         carregarFoto(evento.dataTransfer.files[0]);
     });
 
+    /* ----- Prévia ao vivo (etapa 1) -----
+       Mostra, enquanto a pessoa digita, como o currículo vai ficar.
+       Seções ainda vazias mostram em qual etapa preencher. */
+
+    const previa = document.querySelector(".previa-cv");
+
+    function atualizarPrevia() {
+        if (!previa) {
+            return;
+        }
+        const d = coletarDados();
+
+        function mostrar(chave, texto, vazio) {
+            const elemento = previa.querySelector('[data-previa="' + chave + '"]');
+            elemento.textContent = texto || vazio;
+            elemento.classList.toggle("vazio-previa", !texto);
+        }
+
+        mostrar("nome", d.nome, "Seu nome");
+        ["telefone", "email", "cidade"].forEach(function (chave) {
+            mostrar(chave, d[chave], "");
+            previa.querySelector('[data-previa-item="' + chave + '"]').hidden = !d[chave];
+        });
+
+        mostrar("objetivo", d.objetivo, "Preencha na etapa 2");
+        mostrar("formacao", [d.escolaridade, d.situacao].filter(Boolean).join(" - "), "Preencha na etapa 3");
+
+        const habilidades = d.habilidades.slice();
+        if (d.outraMarcada && d.outraHabilidade) {
+            habilidades.push(d.outraHabilidade);
+        }
+        mostrar("habilidades", habilidades.join(", "), "Escolha na etapa 6");
+
+        mostrar("idiomas", d.idiomas
+            .filter(function (item) { return item.idioma; })
+            .map(function (item) { return item.idioma + (item.nivel ? " (" + item.nivel + ")" : ""); })
+            .join(", "), "Adicione na etapa 7");
+
+        const foto = previa.querySelector(".foto-previa-img");
+        foto.src = fotoBase64 || ICONES + "icone-pessoa.svg";
+        foto.classList.toggle("foto-usuario", Boolean(fotoBase64));
+    }
+
+    formCurriculo.addEventListener("input", atualizarPrevia);
+    formCurriculo.addEventListener("change", atualizarPrevia);
+
+
     /* ----- Troca de etapa ----- */
 
+    // Uma dica por etapa (as das etapas 1 e 2 são as do Figma)
     const DICAS = {
-        1: ["Sem experiência?", "Não se preocupe! Preencha mesmo assim, destacando seus cursos e habilidades"]
+        1: ["Sem experiência?", "Não se preocupe! Preencha mesmo assim, destacando seus cursos e habilidades"],
+        2: ["Dica!", "Seja claro e direto sobre seus objetivos na carreira"],
+        3: ["Dica!", "Ainda está estudando? Coloque mesmo assim e marque \"Em andamento\"."],
+        4: ["Dica!", "Bicos, trabalho voluntário e projetos da escola também contam como experiência."],
+        5: ["Dica!", "Cursos online gratuitos valem, principalmente os que dão certificado."],
+        6: ["Dica!", "Escolha as habilidades que você consegue mostrar com um exemplo na entrevista."],
+        7: ["Dica!", "Seja sincero no nível: é comum a empresa testar o idioma na entrevista."]
     };
-    const DICA_PADRAO = ["Dica!", "Seja claro e direto sobre seus objetivos na carreira"];
+    const DICA_PADRAO = DICAS[2];
 
     function mostrarEtapa(numero, focar) {
         etapaAtual = numero;
@@ -1489,7 +2655,17 @@ if (formCurriculo) {
         const etapa = formCurriculo.querySelector('[data-etapa="' + numero + '"]');
         const invalido = Array.from(etapa.querySelectorAll("input, select, textarea"))
             .find(function (campo) { return !campo.checkValidity(); });
-        if (invalido) {
+        if (!invalido) {
+            return;
+        }
+        const listaPersonalizada = invalido.closest(".lista-personalizada");
+        if (listaPersonalizada) {
+            // select escondido: a mensagem aparece embaixo da lista (CSS usa data-erro)
+            listaPersonalizada.dataset.erro = invalido.validity.customError
+                ? invalido.validationMessage
+                : "Selecione uma opção.";
+            listaPersonalizada.querySelector(".lp-botao").focus();
+        } else {
             invalido.reportValidity();   // balão nativo do navegador explicando o erro
         }
     }
@@ -1698,7 +2874,9 @@ if (formCurriculo) {
             "cv-instituicao": d.instituicao, "cv-curso": d.curso,
             "cv-escolaridade": d.escolaridade, "cv-situacao": d.situacao,
             "cv-ano-inicio": d.anoInicio, "cv-ano-conclusao": d.anoConclusao,
-            "cv-empresa": d.empresa, "cv-cargo": d.cargo, "cv-periodo": d.periodo,
+            "cv-empresa": d.empresa, "cv-cargo": d.cargo,
+            "cv-inicio-mes": d.inicioMes, "cv-inicio-ano": d.inicioAno,
+            "cv-fim-mes": d.fimMes, "cv-fim-ano": d.fimAno,
             "cv-atividades": d.atividades, "cv-outra-habilidade": d.outraHabilidade
         };
         Object.keys(simples).forEach(function (id) {
@@ -1711,6 +2889,7 @@ if (formCurriculo) {
         });
 
         checkSemExperiencia.checked = Boolean(d.semExperiencia);
+        checkTrabalhoAtual.checked = Boolean(d.trabalhoAtual);
         checkOutra.checked = Boolean(d.outraMarcada);
 
         ["curso", "idioma"].forEach(function (nomeGrupo) {
@@ -1725,7 +2904,6 @@ if (formCurriculo) {
             });
         });
 
-        mostrarFoto(d.foto || "");
         maiorEtapaLiberada = d.maiorEtapa || 1;
         etapaAtual = d.etapa || 1;
     }
@@ -1739,8 +2917,11 @@ if (formCurriculo) {
         document.getElementById("cv-email").value = sessaoAtual.email || "";
     }
 
+    mostrarFoto(lerFotoDaConta(emailConta));
     aplicarSemExperiencia();
     aplicarOutraHabilidade();
+    atualizarListasPersonalizadas(formCurriculo);   // os selects receberam valores pelo código
+    atualizarPrevia();
     mostrarEtapa(etapaAtual, false);
 
     if (salvo && salvo.concluido) {

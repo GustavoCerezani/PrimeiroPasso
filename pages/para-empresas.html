@@ -5,6 +5,8 @@
     <meta name="description" content="Anuncie vagas gratuitamente e conecte sua empresa a jovens talentosos.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Empresas | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
@@ -37,7 +39,7 @@
     </header> <!--FIM CABEÇALHO-->
 
     <!-- Ícone de Libras: fixo na lateral -->
-    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
 
     <main>
       <!-- ========== HERO: título + texto + botão sobre a foto ========== -->
@@ -83,7 +85,7 @@
         <h2>Cadastre sua empresa em poucos minutos</h2>
         <p>Preencha o formulário e comece a receber candidatos agora mesmo</p>
         <a href="cadastro-empresas.html" class="btn-cadastrar-empresa">
-          Cadastrar Empresa <img src="../img/icones/comuns/icone-seta.png" alt="">
+          Cadastrar Empresa <img src="../img/icones/comuns/icone-seta.svg" alt="">
         </a>
       </section> <!-- fim banner -->
 
@@ -94,7 +96,7 @@
         <a href="fale-conosco.html" class="btn-fale-conosco">
           <img src="../img/icones/para-empresas/icone-carta.svg" class="icone-carta" alt="">
           Fale conosco
-          <img src="../img/icones/comuns/icone-seta.png" class="icone-seta" alt="">
+          <img src="../img/icones/comuns/icone-seta.svg" class="icone-seta" alt="">
         </a>
       </section> <!-- fim dúvidas -->
     </main>
@@ -124,5 +126,6 @@
       </div>
     </footer> <!-- fim rodapé -->
     <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
   </body>
 </html>

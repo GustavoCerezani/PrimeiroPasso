@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Fale com a equipe do Primeiro Passo e tire dúvidas sobre vagas, cadastro e parcerias.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Área logada: sem sessão, volta para o login (roda antes de desenhar a página) -->
+    <script src="../js/protecao.js"></script>
+  </head>
+  <body class="pagina-contato">
+    <!-- CÓPIA INTERNA de fale-conosco.html: mesmo conteúdo, mas com cabeçalho e rodapé
+         da área logada. Mudou o conteúdo de fale-conosco.html? Mude aqui também. -->
+
+    <!-- ========== CABEÇALHO INTERNO (quem está logado) ==========
+         Todos os links ficam dentro da área logada. -->
+    <header class="cabecalho-interno">
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
+      <nav aria-label="Menu principal">
+        <a href="curso-interno.html">Curso</a>
+        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="fale-conosco-interno.html" aria-current="page">Fale conosco</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="perfil-usuario.html">Perfil</a>
+      </nav>
+
+      <!-- Menu da conta: abre ao clicar no avatar (o JS liga e desliga) -->
+      <div class="menu-conta">
+        <button type="button" class="btn-avatar" aria-haspopup="true" aria-expanded="false" aria-controls="menu-conta-lista">
+          <img src="../img/icones/comuns/icone-usuario.svg" class="avatar-cabecalho" alt="">
+          <span class="somente-leitor">Abrir menu da conta</span>
+        </button>
+        <div class="menu-conta-lista" id="menu-conta-lista" hidden>
+          <p class="menu-conta-nome" data-sessao="nome">Minha conta</p>
+          <p class="menu-conta-email" data-sessao="email"></p>
+          <a href="perfil-usuario.html">Meu perfil</a>
+          <a href="curriculo.html">Meu currículo</a>
+          <button type="button" class="btn-sair">Sair</button>
+        </div>
+      </div>
+
+      <!-- Botão do menu no celular (escondido no computador) -->
+      <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header> <!--FIM CABEÇALHO-->
+
+    <!-- Ícone de Libras: fixo na lateral -->
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
+
+    <main>
+      <!-- ========== CONTATO: texto à esquerda + formulário à direita ========== -->
+      <section class="hero-contato">
+        <h1>Vamos <span>conversar?</span></h1>
+        <p class="hero-contato-texto">Tem uma dúvida, sugestão ou precisa de ajuda? Conte para a gente.</p>
+
+        <!-- Assuntos mais comuns -->
+        <ul class="canais">
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-mensagem.svg" alt=""></span>
+            <h2>Dúvidas sobre vagas</h2>
+            <p>Conte qual oportunidade você está buscando.</p>
+          </li>
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-pessoa.svg" alt=""></span>
+            <h2>Ajuda com seu cadastro</h2>
+            <p>Descreva a dificuldade para acessar ou criar sua conta.</p>
+          </li>
+          <li class="canal">
+            <span class="canal-icone"><img src="../img/icones/fale-conosco/icone-predio.svg" alt=""></span>
+            <h2>Empresas e parcerias</h2>
+            <p>Fale sobre sua empresa e como podemos ajudar.</p>
+          </li>
+        </ul>
+
+        <p class="hero-contato-rodape">Sua opinião faz parte do nosso próximo passo.</p>
+
+        <img src="../img/mascote/robo-fale-conosco.webp" class="robo-contato" alt="" aria-hidden="true">
+
+        <!-- Formulário -->
+        <div class="formulario-contato">
+          <h2>Envie sua mensagem</h2>
+          <p>Preencha abaixo. Vamos entender como ajudar.</p>
+
+          <form action="" method="post">
+            <div class="campo-contato">
+              <label for="nome">Nome completo</label>
+              <input type="text" name="nome" id="nome" maxlength="80" placeholder="Como podemos chamar você?" required>
+            </div>
+
+            <div class="campo-contato">
+              <label for="email">E-mail</label>
+              <input type="email" name="email" id="email" maxlength="120" placeholder="Digite seu e-mail para contato" required>
+            </div>
+
+            <div class="campo-contato">
+              <label for="assunto">Assunto</label>
+              <input type="text" name="assunto" id="assunto" maxlength="120" placeholder="Sobre o que você quer conversar?" required>
+            </div>
+
+            <div class="campo-contato campo-mensagem">
+              <label for="mensagem">Mensagem</label>
+              <textarea name="mensagem" id="mensagem" maxlength="2000" placeholder="Escreva sua dúvida ou sugestão aqui..." required></textarea>
+            </div>
+
+            <div class="consentimento">
+              <input type="checkbox" name="concordo" id="concordo" value="sim" required>
+              <label for="concordo">Concordo com o uso dos meus dados para receber uma resposta, conforme a <a href="politica-termos-interno.html#politica-de-privacidade">política de privacidade</a>.</label>
+            </div>
+
+            <!-- Preenchidos pelo script na hora do envio (vão para os e-mails) -->
+            <input type="hidden" name="protocolo">
+            <input type="hidden" name="data_envio">
+
+            <button type="submit" class="btn-enviar-mensagem">Enviar mensagem</button>
+          </form>
+        </div> <!-- fim formulário -->
+      </section>
+
+      <!-- ========== DICAS ANTES DE ENVIAR: 3 cards numerados ========== -->
+      <section class="dicas-contato">
+        <h2>Antes de enviar, veja estas dicas</h2>
+
+        <div class="cards-dicas">
+          <div class="card-dica-contato">
+            <span>01</span>
+            <h3>Sobre uma vaga?</h3>
+            <p>Informe o nome da vaga e a cidade para explicar melhor sua dúvida.</p>
+          </div>
+
+          <div class="card-dica-contato">
+            <span>02</span>
+            <h3>Dificuldade no cadastro?</h3>
+            <p>Conte em qual etapa aconteceu. Não envie sua senha na mensagem.</p>
+          </div>
+
+          <div class="card-dica-contato">
+            <span>03</span>
+            <h3>Representa uma empresa?</h3>
+            <p>Inclua o nome da empresa e o motivo do contato no campo de mensagem.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+
+    <!-- ========== RODAPÉ INTERNO: links da área logada + redes sociais ========== -->
+    <footer>
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
+      <nav>
+        <a href="curso-interno.html">Curso</a>
+        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="fale-conosco-interno.html">Fale conosco</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="politica-termos-interno.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos-interno.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
+      </nav>
+      <div class="redes-sociais">
+        <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.whatsapp.com" target="_blank" rel="noopener" aria-label="Whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+      </div>
+    </footer> <!-- fim rodapé -->
+
+    <!-- ========== POP-UP DO ENVIO ==========
+         Começa escondido (hidden). O JS mostra e troca os textos:
+         demonstração (sem EmailJS configurado), sucesso ou erro. -->
+    <div class="modal-aviso" hidden>
+      <div class="modal-aviso-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+        <img src="../img/icones/fale-conosco/icone-mensagem.svg" class="modal-aviso-icone" alt="">
+        <span class="modal-aviso-etiqueta">Demonstração do protótipo</span>
+        <h2 id="modal-aviso-titulo">Botão de envio acionado</h2>
+        <p class="modal-aviso-texto">No site, este botão enviará sua mensagem para a equipe. Aqui você está navegando por uma demonstração: nenhuma mensagem foi enviada.</p>
+        <button type="button" class="btn-fechar-modal">Voltar ao formulário</button>
+      </div>
+    </div> <!-- fim pop-up -->
+
+    <!-- EmailJS: biblioteca que envia o e-mail + nossas chaves públicas -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script src="../js/config-email.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
+  </body>
+</html>

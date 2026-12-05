@@ -4,22 +4,44 @@
     <meta charset="UTF-8">
     <meta name="description" content="Encontre vagas de primeiro emprego, jovem aprendiz e estágio e dê o primeiro passo na sua carreira.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil | Primeiro Passo</title>
+    <title>Currículo | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
+    <!-- Área logada: sem sessão, volta para o login (roda antes de desenhar a página) -->
+    <script src="../js/protecao.js"></script>
   </head>
   <body class="pagina-curriculo">
-    <!-- ========== CABEÇALHO: logo + menu + ações ========== -->
-    <header>
-      <a href="../index.html" class="logo"><img src="../img/logo.png" alt="logo primeiro passo"></a>
-      <nav>
-        <a href="curso.html">Curso</a>
+
+    <!-- ========== CABEÇALHO INTERNO (quem está logado) ==========
+         Todos os links ficam dentro da área logada. -->
+    <header class="cabecalho-interno">
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
+      <nav aria-label="Menu principal">
+        <a href="curso-interno.html">Curso</a>
         <a href="portal-de-vagas.html">Vagas</a>
-        <a href="fale-conosco.html">Fale conosco</a>
+        <a href="fale-conosco-interno.html">Fale conosco</a>
         <a href="curriculo.html" aria-current="page">Currículo</a>
-        <a href="perfil-usuario.html">Perfil <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario"></a>
+        <a href="perfil-usuario.html">Perfil</a>
       </nav>
+
+      <!-- Menu da conta: abre ao clicar no avatar (o JS liga e desliga) -->
+      <div class="menu-conta">
+        <button type="button" class="btn-avatar" aria-haspopup="true" aria-expanded="false" aria-controls="menu-conta-lista">
+          <img src="../img/icones/comuns/icone-usuario.svg" class="avatar-cabecalho" alt="">
+          <span class="somente-leitor">Abrir menu da conta</span>
+        </button>
+        <div class="menu-conta-lista" id="menu-conta-lista" hidden>
+          <p class="menu-conta-nome" data-sessao="nome">Minha conta</p>
+          <p class="menu-conta-email" data-sessao="email"></p>
+          <a href="perfil-usuario.html">Meu perfil</a>
+          <a href="curriculo.html">Meu currículo</a>
+          <button type="button" class="btn-sair">Sair</button>
+        </div>
+      </div>
+
       <!-- Botão do menu no celular (escondido no computador) -->
       <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -27,7 +49,7 @@
     </header> <!--FIM CABEÇALHO-->
     
     <!-- Ícone de Libras: fixo na lateral -->
-    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
 
     <main>
       <!-- ========== CRIAR CURRÍCULO: menu de etapas + formulário ========== -->
@@ -56,8 +78,8 @@
           <p class="subtitulo-cv">Preencha as informações abaixo e nós montamos um currículo profissional para você.</p>
 
           <form class="form-curriculo" novalidate>
-          <!-- ===== Etapa 1 ===== -->
-          <section class="etapa-cv" data-etapa="1" >
+          <!-- ===== Etapa 1 (formulário estreito + prévia ao vivo, Figma 688:5427) ===== -->
+          <section class="etapa-cv etapa-com-previa" data-etapa="1">
             <div class="cartao-etapa">
               <div class="cabecalho-etapa">
                 <span class="numero-etapa">1</span>
@@ -65,36 +87,62 @@
                 <p>Comece com seus dados principais</p>
               </div>
               <div class="campos-etapa">
-              <div class="campo-cv">
+              <div class="campo-cv campo-largo">
                 <label for="cv-nome">Nome completo<span class="obrigatorio" aria-hidden="true">*</span></label>
                 <input type="text" id="cv-nome" name="nome" placeholder="Gabriel Sena Sales" required autocomplete="name">
+              </div>
+              <div class="campo-cv">
+                <label for="cv-telefone">Telefone<span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="tel" id="cv-telefone" name="telefone" placeholder="(11) 98765-4321" autocomplete="tel" inputmode="tel" maxlength="15" minlength="14" required>
               </div>
               <div class="campo-cv">
                 <label for="cv-email">E-mail<span class="obrigatorio" aria-hidden="true">*</span></label>
                 <input type="email" id="cv-email" name="email" placeholder="Sena.gabriel@gmail.com" required autocomplete="email">
               </div>
               <div class="campo-cv">
-                <label for="cv-telefone">Telefone</label>
-                <input type="tel" id="cv-telefone" name="telefone" placeholder="(11) 98765-4321" autocomplete="tel" inputmode="tel" maxlength="15">
+                <label for="cv-idade">Idade (opcional)</label>
+                <input type="number" id="cv-idade" name="idade" placeholder="18 Anos" min="14" max="99">
               </div>
               <div class="campo-cv">
                 <label for="cv-cidade">Cidade e Estado<span class="obrigatorio" aria-hidden="true">*</span></label>
                 <input type="text" id="cv-cidade" name="cidade" placeholder="São Paulo - SP" required autocomplete="address-level2">
               </div>
-              <div class="campo-cv">
-                <label for="cv-idade">Idade (opcional)</label>
-                <input type="number" id="cv-idade" name="idade" placeholder="18 Anos" min="14" max="99">
-              </div>
-              <div class="campo-cv campo-foto">
+              <div class="campo-cv campo-largo campo-foto">
                 <span class="rotulo-cv">Foto (opcional)</span>
+                <input type="file" id="cv-foto" accept="image/*" class="somente-leitor">
                 <label for="cv-foto" class="area-foto">
                   <img src="../img/icones/curriculo/icone-upload.svg" alt="">
                   <span>Clique aqui para enviar uma foto<br>ou arraste aqui</span>
                 </label>
-                <input type="file" id="cv-foto" accept="image/*" class="somente-leitor">
               </div>
               </div>
             </div>
+
+            <!-- Prévia ao vivo: o JS atualiza enquanto a pessoa digita -->
+            <aside class="previa-cv" aria-label="Pré-visualização do currículo">
+              <p class="titulo-previa"><img src="../img/icones/curriculo/icone-olho.svg" alt=""> Pré-visualização do seu currículo</p>
+              <div class="folha-previa">
+                <div class="topo-previa">
+                  <div class="foto-previa"><img src="../img/icones/curriculo/icone-pessoa.svg" alt="" class="foto-previa-img"></div>
+                  <div>
+                    <strong class="nome-previa" data-previa="nome"></strong>
+                    <ul class="contato-previa">
+                      <li data-previa-item="telefone"><img src="../img/icones/curriculo/icone-telefone-azul.svg" alt=""> <span data-previa="telefone"></span></li>
+                      <li data-previa-item="email"><img src="../img/icones/curriculo/icone-email-azul.svg" alt=""> <span data-previa="email"></span></li>
+                      <li data-previa-item="cidade"><img src="../img/icones/curriculo/icone-local-azul.svg" alt=""> <span data-previa="cidade"></span></li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="faixa-previa"><img src="../img/icones/curriculo/icone-alvo.svg" alt=""> Objetivo Profissional</p>
+                <p class="texto-previa" data-previa="objetivo"></p>
+                <p class="faixa-previa"><img src="../img/icones/curriculo/icone-formatura.svg" alt=""> Formação Acadêmica</p>
+                <p class="texto-previa" data-previa="formacao"></p>
+                <p class="faixa-previa"><img src="../img/icones/curriculo/icone-engrenagem.svg" alt=""> Habilidades</p>
+                <p class="texto-previa" data-previa="habilidades"></p>
+                <p class="faixa-previa"><img src="../img/icones/curriculo/icone-globo.svg" alt=""> Idiomas</p>
+                <p class="texto-previa" data-previa="idiomas"></p>
+              </div>
+            </aside>
           </section>
 
           <!-- ===== Etapa 2 ===== -->
@@ -172,11 +220,22 @@
                 <label for="cv-cargo">Cargo<span class="obrigatorio" aria-hidden="true">*</span></label>
                 <input type="text" id="cv-cargo" name="cargo" placeholder="Ex: Atendente, Auxiliar..." required>
               </div>
-              <div class="campo-cv">
-                <label for="cv-periodo">Período<span class="obrigatorio" aria-hidden="true">*</span></label>
-                <input type="text" id="cv-periodo" name="periodo" placeholder="Ex: 03/2024 a 12/2024" required>
-              </div>
-              <div class="campo-cv"></div>
+              <fieldset class="campo-cv campo-largo campo-periodo">
+                <legend>Período<span class="obrigatorio" aria-hidden="true">*</span></legend>
+                <div class="linha-periodo">
+                  <span class="parte-periodo">Início</span>
+                  <label for="cv-inicio-mes" class="somente-leitor">Mês de início</label>
+                  <select id="cv-inicio-mes" name="inicio_mes" required><option value="">Mês</option><option value="01">Jan</option><option value="02">Fev</option><option value="03">Mar</option><option value="04">Abr</option><option value="05">Mai</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Ago</option><option value="09">Set</option><option value="10">Out</option><option value="11">Nov</option><option value="12">Dez</option></select>
+                  <label for="cv-inicio-ano" class="somente-leitor">Ano de início</label>
+                  <select id="cv-inicio-ano" name="inicio_ano" required><option value="">Ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option></select>
+                  <span class="parte-periodo">Fim</span>
+                  <label for="cv-fim-mes" class="somente-leitor">Mês de saída</label>
+                  <select id="cv-fim-mes" name="fim_mes" required><option value="">Mês</option><option value="01">Jan</option><option value="02">Fev</option><option value="03">Mar</option><option value="04">Abr</option><option value="05">Mai</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Ago</option><option value="09">Set</option><option value="10">Out</option><option value="11">Nov</option><option value="12">Dez</option></select>
+                  <label for="cv-fim-ano" class="somente-leitor">Ano de saída</label>
+                  <select id="cv-fim-ano" name="fim_ano" required><option value="">Ano</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option></select>
+                </div>
+                <label class="trabalho-atual"><input type="checkbox" id="cv-trabalho-atual" name="trabalho_atual"> Ainda trabalho aqui</label>
+              </fieldset>
               <div class="campo-cv campo-largo">
                 <label for="cv-atividades">Principais atividades<span class="obrigatorio" aria-hidden="true">*</span></label>
                 <textarea id="cv-atividades" name="atividades" class="textarea-baixa" placeholder="Descreva suas atividades..." required></textarea>
@@ -326,17 +385,18 @@
       </section>
     </main>
  
-    <!-- ========== RODAPÉ: logo + menu + redes sociais ========== -->
+
+
+    <!-- ========== RODAPÉ INTERNO: links da área logada + redes sociais ========== -->
     <footer>
-      <a href="../index.html" class="logo"><img src="../img/logo.png" alt="logo primeiro passo"></a>
+      <a href="portal-de-vagas.html" class="logo"><img src="../img/logo.png" alt="Primeiro Passo: ir para o portal de vagas"></a>
       <nav>
-        <a href="../index.html">Sobre</a>
-        <a href="curso.html">Curso</a>
-        <a href="vagas.html">Vagas</a>
-        <a href="para-empresas.html">Para empresas</a>
-        <a href="fale-conosco.html">Fale conosco</a>
-        <a href="politica-termos.html#termos-de-uso" class="link-legal">Termos de Uso</a>
-        <a href="politica-termos.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
+        <a href="curso-interno.html">Curso</a>
+        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="fale-conosco-interno.html">Fale conosco</a>
+        <a href="curriculo.html">Currículo</a>
+        <a href="politica-termos-interno.html#termos-de-uso" class="link-legal">Termos de Uso</a>
+        <a href="politica-termos-interno.html#politica-de-privacidade" class="link-legal">Política de Privacidade</a>
       </nav>
       <div class="redes-sociais">
         <a href="https://www.instagram.com/primeiropasso.proa/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -362,5 +422,6 @@
     </div>
 
     <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
   </body>
 </html>

@@ -5,6 +5,8 @@
     <meta name="description" content="Fale com a equipe do Primeiro Passo e tire dúvidas sobre vagas, cadastro e parcerias.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fale Conosco | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
@@ -37,7 +39,7 @@
     </header> <!--FIM CABEÇALHO-->
 
     <!-- Ícone de Libras: fixo na lateral -->
-    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
 
     <main>
       <!-- ========== CONTATO: texto à esquerda + formulário à direita ========== -->
@@ -176,5 +178,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script src="../js/config-email.js"></script>
     <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
   </body>
 </html>

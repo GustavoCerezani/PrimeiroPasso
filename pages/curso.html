@@ -5,6 +5,8 @@
     <meta name="description" content="Conheça os cursos gratuitos do Primeiro Passo em tecnologia, administração, design e marketing e comece a construir sua carreira.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cursos | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
@@ -37,34 +39,34 @@
     </header> <!--FIM CABEÇALHO-->
 
     <!-- Ícone de Libras: fixo na lateral -->
-    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
 
     <main>
       <!-- ========== HERO: título da página + capelo ========== -->
       <section class="hero-cursos">
         <h1>Nossos <span>Cursos!</span></h1>
         <p>Aprenda, desenvolva suas habilidades e dê um passo <br>à frente na sua carreira</p>
-        <img src="../img/icones/cursos/icone-capelo.png" alt="icone de capelo">
+        <img src="../img/icones/cursos/icone-capelo.svg" alt="icone de capelo">
       </section> <!-- fim .hero-cursos -->
 
       <!--FILTROS menu cursos-->
       <section class="menu-cursos">
         <div class="filtros">
           <button type="button" class="btn-filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="btn-filtro" data-filtro="tecnologia" aria-pressed="false"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</button>
-          <button type="button" class="btn-filtro" data-filtro="administracao" aria-pressed="false"><img src="../img/icones/cursos/icone-grafico.png" alt="icone de grafico">Administração</button>
-          <button type="button" class="btn-filtro" data-filtro="design" aria-pressed="false"><img src="../img/icones/cursos/icone-paleta.png" alt="icone de paleta">Design</button>
-          <button type="button" class="btn-filtro" data-filtro="marketing" aria-pressed="false"><img src="../img/icones/cursos/icone-megafone.png" alt="icone de megafone">Marketing</button>
-          <button type="button" class="btn-filtro" data-filtro="outros" aria-pressed="false"><img src="../img/icones/cursos/icone-engrenagem.png" alt="icone de engrenagem">Outros</button>
+          <button type="button" class="btn-filtro" data-filtro="tecnologia" aria-pressed="false"><img src="../img/icones/cursos/icone-notebook.svg" alt="icone de notebook">Tecnologia</button>
+          <button type="button" class="btn-filtro" data-filtro="administracao" aria-pressed="false"><img src="../img/icones/cursos/icone-grafico.svg" alt="icone de grafico">Administração</button>
+          <button type="button" class="btn-filtro" data-filtro="design" aria-pressed="false"><img src="../img/icones/cursos/icone-paleta.svg" alt="icone de paleta">Design</button>
+          <button type="button" class="btn-filtro" data-filtro="marketing" aria-pressed="false"><img src="../img/icones/cursos/icone-megafone.svg" alt="icone de megafone">Marketing</button>
+          <button type="button" class="btn-filtro" data-filtro="outros" aria-pressed="false"><img src="../img/icones/cursos/icone-engrenagem.svg" alt="icone de engrenagem">Outros</button>
         </div>
       </section> <!-- fim .menu-cursos-->
 
-      <!-- ========== LISTA DE CURSOS: 6 cards ========== -->
+      <!-- ========== LISTA DE CURSOS: 9 cards ========== -->
       <section class="cards-cursos">
         <!-- Card 1: Front-End (Tecnologia) -->
         <div class="card-curso" data-categoria="tecnologia">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-notebook.svg" alt="icone de notebook">Tecnologia</span>
             <img src="../img/fotos/cursos/img-tecnologia.png" alt="Código de programação em uma tela de computador">
           </div>
 
@@ -72,17 +74,17 @@
           <p>Aprenda os fundamentos de HTML, CSS e JavaScript.</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 40h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 40h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-front-end">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!--fim card 1-->
 
         <!-- Card 2: Gestão de Carreira (Administração) -->
         <div class="card-curso" data-categoria="administracao">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Administração</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-grafico.svg" alt="icone de gráfico">Administração</span>
             <img src="../img/fotos/cursos/img-administracao.png" alt="Mesa de trabalho com notebook, papéis e gráficos">
           </div>
 
@@ -90,17 +92,17 @@
           <p>Planeje seu futuro e desenvolva suas habilidades profissionais.</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 30h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante 
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 30h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante 
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-gestao-de-carreira">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!--fim card 2-->
 
         <!-- Card 3: Design de Interiores (Design) -->
         <div class="card-curso" data-categoria="design">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Design</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-paleta.svg" alt="icone de paleta">Design</span>
             <img src="../img/fotos/cursos/img-design.png" alt="Paleta de cores e esboços de projetos sobre a mesa">
           </div>
 
@@ -108,17 +110,17 @@
           <p>Aprenda a criar artes incríveis e se destacar no mercado</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 50h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante 
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 50h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante 
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-design">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!--fim card 3-->
 
         <!-- Card 4: Marketing Digital (Marketing) -->
         <div class="card-curso" data-categoria="marketing">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Marketing</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-megafone.svg" alt="icone de megafone">Marketing</span>
             <img src="../img/fotos/cursos/img-marketing.png" alt="Pessoa usando um notebook com ícones de anúncios na tela">
           </div>
 
@@ -126,17 +128,17 @@
           <p>Conheça as estratégias para divulgar marcas na internet.</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 35h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante 
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 35h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante 
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-marketing">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!--fim card 4-->
 
         <!-- Card 5: Comunicação e Atendimento (Administração) -->
         <div class="card-curso" data-categoria="administracao">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Administração</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-grafico.svg" alt="icone de gráfico">Administração</span>
             <img src="../img/fotos/cursos/img-comunicacao.png" alt="Atendente de fone de ouvido sorrindo em frente ao computador">
           </div>
 
@@ -144,17 +146,17 @@
           <p>Desenvolva habilidades de comunicação, aprenda a lidar com clientes e resolver problemas no ambiente de trabalho.</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 20h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante 
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 20h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante 
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-comunicacao">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!--fim card 5-->
 
         <!-- Card 6: Excel e Informática (Tecnologia) -->
         <div class="card-curso" data-categoria="tecnologia">
           <div class="imagem-curso">
-            <span class="tag"><img src="../img/icones/cursos/icone-notebook.png" alt="icone de notebook">Tecnologia</span>
+            <span class="tag"><img src="../img/icones/cursos/icone-notebook.svg" alt="icone de notebook">Tecnologia</span>
             <img src="../img/fotos/cursos/img-informatica.png" alt="Notebook com planilha e gráficos ao lado de uma xícara de café">
           </div>
 
@@ -162,12 +164,66 @@
           <p>Aprenda a utilizar o Excel, Word e outras ferramentas essenciais para o mercado de trabalho.</p>
 
           <p class="detalhes">
-            <img src="../img/icones/comuns/icone-relogio.png" alt="icone de relogio"> 25h |
-            <img src="../img/icones/cursos/icone-grafico.png" alt="icone com grafico">Iniciante 
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 25h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante 
           </p>
 
-          <button type="button" class="btn acessar-curso" data-card="previa-excel">Acessar curso <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
         </div> <!-- fim card 6 -->
+
+        <!-- Card 7: Logística e Estoque (Outros) -->
+        <div class="card-curso" data-categoria="outros">
+          <div class="imagem-curso">
+            <span class="tag"><img src="../img/icones/cursos/icone-engrenagem.svg" alt="icone de engrenagem">Outros</span>
+            <img src="../img/fotos/cursos/img-logistica.jpg" alt="Funcionário de armazém conferindo o estoque com um tablet">
+          </div>
+
+          <h2>Logística e Estoque</h2>
+          <p>Entenda como funcionam o recebimento, a armazenagem e a separação de pedidos.</p>
+
+          <p class="detalhes">
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 30h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante
+          </p>
+
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
+        </div> <!-- fim card 7 -->
+
+        <!-- Card 8: Educação Financeira para Jovens (Outros) -->
+        <div class="card-curso" data-categoria="outros">
+          <div class="imagem-curso">
+            <span class="tag"><img src="../img/icones/cursos/icone-engrenagem.svg" alt="icone de engrenagem">Outros</span>
+            <img src="../img/fotos/cursos/img-financeira.jpg" alt="Mão usando calculadora ao lado de dinheiro e de um caderno">
+          </div>
+
+          <h2>Educação Financeira para Jovens</h2>
+          <p>Aprenda a organizar seu primeiro salário, montar um orçamento e evitar dívidas.</p>
+
+          <p class="detalhes">
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 20h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante
+          </p>
+
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
+        </div> <!-- fim card 8 -->
+
+        <!-- Card 9: Currículo e Entrevista de Emprego (Administração) -->
+        <div class="card-curso" data-categoria="administracao">
+          <div class="imagem-curso">
+            <span class="tag"><img src="../img/icones/cursos/icone-grafico.svg" alt="icone de gráfico">Administração</span>
+            <img src="../img/fotos/cursos/img-entrevista.jpg" alt="Jovem em uma entrevista de emprego enquanto o recrutador lê o currículo dela">
+          </div>
+
+          <h2>Currículo e Entrevista de Emprego</h2>
+          <p>Monte um currículo que chama atenção e prepare-se para a primeira entrevista.</p>
+
+          <p class="detalhes">
+            <img src="../img/icones/comuns/icone-relogio.svg" alt="icone de relogio"> 15h |
+            <img src="../img/icones/cursos/icone-grafico.svg" alt="icone com grafico">Iniciante
+          </p>
+
+          <button type="button" class="btn acessar-curso">Acessar curso <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
+        </div> <!-- fim card 9 -->
 
         <!-- Aparece quando o filtro escolhido não tem cursos -->
         <p class="sem-cursos" hidden>Ainda não temos cursos nesta área. Em breve teremos novidades!</p>
@@ -175,10 +231,10 @@
 
       <!-- ========== BANNER FINAL: "Invista em VOCÊ!" ========== -->
       <section class="banners banner-curso">
-        <img src="../img/icones/cursos/icone-trofeu.png" alt="icone de trofeu">
+        <img src="../img/icones/cursos/icone-trofeu.svg" alt="icone de trofeu">
         <h2>Invista em <span>VOCÊ!</span></h2>
         <p>Cursos gratuitos para você construir um futuro ainda melhor.</p>
-        <button type="button" class="btn banner-explorar">Explorar todos os cursos <img src="../img/icones/comuns/icone-seta.png" alt="icone de seta"></button>
+        <button type="button" class="btn banner-explorar">Explorar todos os cursos <img src="../img/icones/comuns/icone-seta.svg" alt="icone de seta"></button>
       </section> <!--fim banner-->
     </main>
 
@@ -269,6 +325,17 @@
         <button type="button" class="btn amarelo-popup">Voltar aos cursos</button>
       </div> <!-- fim card 6-->
     </div> <!-- fim pop up de demonstração -->
+    <!-- ========== POP-UP "PRÉVIA DO CURSO" (Figma 655:1707) ========== -->
+    <div class="modal-aviso" hidden>
+      <div class="modal-aviso-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+        <span class="modal-aviso-etiqueta"></span>
+        <h2 id="modal-aviso-titulo"></h2>
+        <p class="modal-aviso-texto"></p>
+        <button type="button" class="btn-fechar-modal">Voltar aos cursos</button>
+      </div>
+    </div>
+
     <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
   </body>
 </html>

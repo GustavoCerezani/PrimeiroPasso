@@ -7,163 +7,22 @@
 
 /* ========== CONFIGURAÇÕES GERAIS ========== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #FFFFFF;
-    color: #062746;
-    width: 100%;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input {
-    font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
 
 /* =====================================================
    CABEÇALHO
    ===================================================== */
 
-header {
-    width: 100%;
-    min-height: 85px;
-    padding: 12px 5%;
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
 /* Logo */
-
-header .logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-header .logo img {
-    width: 135px;
-    max-height: 60px;
-    object-fit: contain;
-}
 
 /* Menu */
 
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-}
-
-header nav a {
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s ease;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #FFD21F;
-}
-
 /* Ações */
-
-.acoes {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-shrink: 0;
-}
 
 /* Botão de pesquisa */
 
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 17px;
-    padding: 7px;
-    cursor: pointer;
-}
-
-.btn-lupa:hover {
-    color: #FFD21F;
-}
-
 /* Barra de busca */
 
-.barra-busca {
-    width: 155px;
-    padding: 9px 12px;
-    border: 1px solid #D5E0EB;
-    border-radius: 20px;
-    outline: none;
-    font-size: 11px;
-}
-
-.barra-busca:focus {
-    border-color: #FFD21F;
-}
-
 /* Botões de entrar e cadastrar */
-
-.btn-entrar,
-.btn.cadastro {
-    padding: 10px 15px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-    transition: 0.3s ease;
-}
-
-.btn-entrar {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
-}
-
-.btn-entrar:hover {
-    background-color: #FFFFFF;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #FFD21F;
-    border: 1px solid #FFD21F;
-    color: #062746;
-}
-
-.btn.cadastro:hover {
-    background-color: #E5B900;
-}
 
 
 /* =====================================================
@@ -379,7 +238,7 @@ header nav a[aria-current="page"] {
     /* Fundo do Figma (imagem "Fundo P1"). Se a imagem não existir,
        o gradiente de baixo aparece no lugar. */
     background:
-        url("../img/fotos/home/fundo-destaques.png") center / cover no-repeat,
+        url("../img/fotos/home/fundo-destaques.webp") center / cover no-repeat,
         radial-gradient(ellipse at center, #FCC82A 0%, #F4B42C 55%, #E99B2E 100%);
 }
 
@@ -513,7 +372,6 @@ header nav a[aria-current="page"] {
     font-weight: 700;
     line-height: 24px;
 }
-
 
 
 /* =====================================================
@@ -662,67 +520,15 @@ header nav a[aria-current="page"] {
 }
 
 
-
 /* =====================================================
    RODAPÉ
    ===================================================== */
 
-footer {
-    width: 100%;
-    min-height: 90px;
-    padding: 18px 5%;
-
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
 /* Logo do rodapé */
-
-footer .logo {
-    flex-shrink: 0;
-}
-
-footer .logo img {
-    width: 120px;
-    max-height: 55px;
-    object-fit: contain;
-}
 
 /* Menu do rodapé */
 
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 12px 20px;
-    max-width: 650px;
-}
-
-footer nav a {
-    color: #FFFFFF;
-    font-size: 10px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-footer nav a:hover {
-    color: #FFD21F;
-}
-
 /* Redes sociais */
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    flex-shrink: 0;
-}
 
 .redes-sociais a {
     width: 30px;
@@ -738,11 +544,6 @@ footer nav a:hover {
     font-size: 17px;
 
     transition: 0.3s ease;
-}
-
-.redes-sociais a:hover {
-    color: #FFD21F;
-    transform: translateY(-3px);
 }
 
 
@@ -763,149 +564,10 @@ footer nav a:hover {
    Identidade visual baseada no Figma
    ===================================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #F3F5F7;
-    color: #062746;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input {
-    font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
 
 /* =====================================================
    CABEÇALHO
    ===================================================== */
-
-header {
-    width: 100%;
-    min-height: 62px;
-    padding: 9px 5%;
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-header .logo img {
-    width: 115px;
-    max-height: 48px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-header nav a {
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #FFD21F;
-}
-
-.acoes {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 5px;
-}
-
-.btn-lupa:hover {
-    color: #FFD21F;
-}
-
-.barra-busca {
-    width: 135px;
-    padding: 7px 10px;
-    border: 1px solid #D5E0EB;
-    border-radius: 20px;
-    outline: none;
-    font-size: 10px;
-}
-
-.barra-busca:focus {
-    border-color: #FFD21F;
-}
-
-.btn-entrar,
-.btn.cadastro {
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: bold;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-.btn-entrar {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
-}
-
-.btn-entrar:hover {
-    background-color: #FFFFFF;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #FFD21F;
-    border: 1px solid #FFD21F;
-    color: #062746;
-}
-
-.btn.cadastro:hover {
-    background-color: #E5B900;
-}
 
 
 /* =====================================================
@@ -1256,82 +918,10 @@ header nav a[aria-current="page"] {
    RODAPÉ
    ===================================================== */
 
-footer {
-    width: 100%;
-    min-height: 55px;
-    padding: 10px 5%;
-
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-}
-
-footer .logo {
-    flex-shrink: 0;
-}
-
-footer .logo img {
-    width: 95px;
-    max-height: 40px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 17px;
-}
-
-footer nav a {
-    color: #FFFFFF;
-    font-size: 8px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-footer nav a:hover {
-    color: #FFD21F;
-}
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.redes-sociais a {
-    width: 23px;
-    height: 23px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #FFFFFF;
-    font-size: 13px;
-
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #FFD21F;
-    transform: translateY(-2px);
-}
-
 
 /* =====================================================
    PRÉVIAS DOS CURSOS — POP-UPS
    ===================================================== */
-
-.cards-demonstracao {
-    display: none;
-}
 
 .card-demo {
     width: 90%;
@@ -1358,19 +948,6 @@ footer nav a:hover {
     font-weight: 800;
 }
 
-.card-demo h2 {
-    color: #062746;
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.card-demo p {
-    color: #3D5267;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-}
-
 .card-demo .previa-detalhes {
     color: #062746;
     font-weight: 700;
@@ -1392,10 +969,6 @@ footer nav a:hover {
     cursor: pointer;
 }
 
-.btn.amarelo-popup:hover {
-    background-color: #E5B900;
-}
-
 
 /* =====================================================
    RESPONSIVIDADE — TABLETS
@@ -1415,38 +988,10 @@ footer nav a:hover {
 
 /* CONFIGURAÇÕES GERAIS */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    width: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #062746;
-    background-color: #DCEAF7;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
 button,
 input,
 select {
     font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
 }
 
 
@@ -1454,122 +999,7 @@ img {
    CABEÇALHO
    ===================================================== */
 
-header {
-    width: 100%;
-    min-height: 65px;
-    padding: 10px 5%;
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-header .logo img {
-    width: 115px;
-    max-height: 48px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-header nav a {
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #FFD21F;
-}
-
-header nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-color: #FFD21F;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-}
-
 /* Ações do cabeçalho */
-
-.acoes {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 9px;
-    flex-shrink: 0;
-}
-
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 16px;
-    padding: 6px;
-    cursor: pointer;
-}
-
-.btn-lupa:hover {
-    color: #FFD21F;
-}
-
-.barra-busca {
-    width: 145px;
-    padding: 8px 11px;
-    border: 1px solid #D5E0EB;
-    border-radius: 20px;
-    outline: none;
-    font-size: 10px;
-}
-
-.barra-busca:focus {
-    border-color: #FFD21F;
-}
-
-.btn-entrar,
-.btn.cadastro {
-    padding: 9px 13px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-.btn-entrar {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
-}
-
-.btn-entrar:hover {
-    background-color: #FFFFFF;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #FFD21F;
-    color: #062746;
-    border: 1px solid #FFD21F;
-}
-
-.btn.cadastro:hover {
-    background-color: #E8B900;
-}
 
 
 /* =====================================================
@@ -2129,75 +1559,7 @@ header nav a[aria-current="page"] {
    RODAPÉ
    ===================================================== */
 
-footer {
-    width: 100%;
-    min-height: 60px;
-    padding: 12px 5%;
-
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-footer .logo {
-    flex-shrink: 0;
-}
-
-footer .logo img {
-    width: 105px;
-    max-height: 42px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 17px;
-}
-
-footer nav a {
-    color: #FFFFFF;
-    font-size: 9px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-footer nav a:hover {
-    color: #FFD21F;
-}
-
 /* Redes sociais */
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.redes-sociais a {
-    width: 25px;
-    height: 25px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #FFFFFF;
-    font-size: 15px;
-
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #FFD21F;
-    transform: translateY(-2px);
-}
 
 
 /* =====================================================
@@ -2218,285 +1580,17 @@ footer nav a:hover {
 
 /* CONFIGURAÇÕES GERAIS */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    width: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #062746;
-    background-color: #FFFFFF;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button,
-input {
-    font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
 
 /* =====================================================
    CABEÇALHO
    ===================================================== */
 
-header {
-    width: 100%;
-    min-height: 65px;
-    padding: 10px 5%;
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-header .logo img {
-    width: 115px;
-    max-height: 48px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-header nav a {
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #FFD21F;
-}
-
-header nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-color: #FFD21F;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-}
-
 /* Ações do cabeçalho */
-
-.acoes {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 9px;
-    flex-shrink: 0;
-}
-
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 16px;
-    padding: 6px;
-    cursor: pointer;
-}
-
-.btn-lupa:hover {
-    color: #FFD21F;
-}
-
-.barra-busca {
-    width: 145px;
-    padding: 8px 11px;
-    border: 1px solid #D5E0EB;
-    border-radius: 20px;
-    outline: none;
-    font-size: 10px;
-}
-
-.barra-busca:focus {
-    border-color: #FFD21F;
-}
-
-.btn-entrar,
-.btn.cadastro {
-    padding: 9px 13px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-.btn-entrar {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
-}
-
-.btn-entrar:hover {
-    background-color: #FFFFFF;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #FFD21F;
-    color: #062746;
-    border: 1px solid #FFD21F;
-}
-
-.btn.cadastro:hover {
-    background-color: #E8B900;
-}
 
 
 /* =====================================================
    HERO — PARA EMPRESAS
    ===================================================== */
-
-.hero-para-empresas {
-    width: 100%;
-    min-height: 250px;
-    padding: 35px 8%;
-
-    position: relative;
-    overflow: hidden;
-
-    background-color: #062746;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-/* Imagem de fundo */
-
-.hero-para-empresas > img {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center 48%;
-
-    z-index: 0;
-}
-
-/* Camada escura sobre a imagem */
-
-.hero-para-empresas::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        90deg,
-        rgba(6, 39, 70, 0.94) 0%,
-        rgba(6, 39, 70, 0.78) 38%,
-        rgba(6, 39, 70, 0.12) 100%
-    );
-
-    z-index: 1;
-}
-
-/* Título */
-
-.hero-para-empresas h1 {
-    position: relative;
-    z-index: 2;
-
-    max-width: 400px;
-
-    color: #FFFFFF;
-    font-size: clamp(38px, 4.5vw, 52px);
-    font-weight: 800;
-    line-height: 1;
-
-    margin-bottom: 12px;
-}
-
-.hero-para-empresas h1 span {
-    display: block;
-    color: #FFD21F;
-}
-
-/* Texto */
-
-.hero-para-empresas p {
-    position: relative;
-    z-index: 2;
-
-    max-width: 300px;
-
-    color: #FFFFFF;
-    font-size: 12px;
-    line-height: 1.55;
-
-    margin-bottom: 20px;
-}
-
-/* Botão anunciar vagas */
-
-.btn.anunciar-vagas {
-    position: relative;
-    z-index: 2;
-
-    min-width: 145px;
-    padding: 10px 15px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 9px;
-
-    background-color: #FFD21F;
-    color: #062746;
-
-    border-radius: 25px;
-
-    font-size: 11px;
-    font-weight: 800;
-
-    transition: 0.3s;
-}
-
-.btn.anunciar-vagas:hover {
-    background-color: #E8B900;
-    transform: translateY(-3px);
-}
-
-.btn.anunciar-vagas img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-}
 
 
 /* =====================================================
@@ -2536,306 +1630,22 @@ header nav a[aria-current="page"] {
     font-weight: 800;
 }
 
-/* Cartões de vantagens */
-
-.cards-para-empresas {
-    grid-column: 1 / -1;
-
-    width: 100%;
-    max-width: 850px;
-    margin: 20px auto 0;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-/* Cartão individual */
-
-.card-empresa {
-    min-height: 75px;
-    padding: 12px 16px;
-
-    background-color: #BBD7FA;
-    border: 1px solid #8CAED1;
-    border-radius: 13px;
-
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    transition: 0.3s;
-}
-
-.card-empresa:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 13px rgba(6, 39, 70, 0.13);
-}
-
-/* Ícones dos cartões */
-
-.card-empresa img {
-    width: 42px;
-    height: 42px;
-
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-/* Textos dos cartões */
-
-.card-empresa h3 {
-    color: #062746;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.4;
-}
-
 
 /* =====================================================
    BANNER — CADASTRE SUA EMPRESA
    ===================================================== */
-
-.banners.banner-para-empresas {
-    width: 80%;
-    max-width: 850px;
-    min-height: 85px;
-
-    margin: 0 auto;
-    padding: 13px 20px;
-
-    background-color: #062746;
-    border-radius: 13px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-/* Ícone da mala */
-
-.banner-para-empresas > img {
-    width: 55px;
-    height: 55px;
-
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-/* Título */
-
-.banner-para-empresas h2 {
-    max-width: 210px;
-
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-/* Descrição */
-
-.banner-para-empresas p {
-    flex: 1;
-
-    color: #DCE8F3;
-    font-size: 9px;
-    line-height: 1.5;
-}
-
-/* Botão cadastrar empresa */
-
-.btn.cadastrar-empresa {
-    padding: 9px 13px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-
-    background-color: #FFD21F;
-    color: #062746;
-
-    border-radius: 20px;
-
-    font-size: 10px;
-    font-weight: 800;
-    white-space: nowrap;
-
-    transition: 0.3s;
-}
-
-.btn.cadastrar-empresa:hover {
-    background-color: #E8B900;
-    transform: translateY(-2px);
-}
-
-.btn.cadastrar-empresa img {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-}
 
 
 /* =====================================================
    SEÇÃO — DÚVIDAS?
    ===================================================== */
 
-.duvidas {
-    width: 100%;
-    min-height: 75px;
-    padding: 12px 7%;
-
-    position: relative;
-
-    background-color: #FFFFFF;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-/* Título */
-
-.duvidas h2 {
-    color: #062746;
-    font-size: 21px;
-    font-weight: 800;
-    margin-bottom: 3px;
-}
-
-/* Linha decorativa */
-
-.duvidas > img:first-of-type {
-    width: 70px;
-    height: 4px;
-    object-fit: fill;
-    margin-bottom: 5px;
-}
-
-/* Texto */
-
-.duvidas p {
-    color: #173B70;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-/* Botão fale conosco */
-
-.btn-duvidas {
-    position: absolute;
-    right: 8%;
-    top: 50%;
-    transform: translateY(-50%);
-
-    min-width: 135px;
-    padding: 8px 12px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    background-color: #FFFFFF;
-    color: #062746;
-
-    border: 1px solid #062746;
-    border-radius: 22px;
-
-    font-size: 10px;
-    font-weight: 800;
-
-    transition: 0.3s;
-}
-
-.btn-duvidas:hover {
-    background-color: #062746;
-    color: #FFFFFF;
-}
-
-.btn-duvidas img {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-}
-
 
 /* =====================================================
    RODAPÉ
    ===================================================== */
 
-footer {
-    width: 100%;
-    min-height: 60px;
-    padding: 12px 5%;
-
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-footer .logo {
-    flex-shrink: 0;
-}
-
-footer .logo img {
-    width: 105px;
-    max-height: 42px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 17px;
-}
-
-footer nav a {
-    color: #FFFFFF;
-    font-size: 9px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-footer nav a:hover {
-    color: #FFD21F;
-}
-
 /* Redes sociais */
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.redes-sociais a {
-    width: 25px;
-    height: 25px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #FFFFFF;
-    font-size: 15px;
-
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #FFD21F;
-    transform: translateY(-2px);
-}
 
 
 /* =====================================================
@@ -2844,17 +1654,9 @@ footer nav a:hover {
 
 @media (max-width: 1000px) {
 
-    .hero-para-empresas {
-        min-height: 240px;
-    }
-
     .anunciar {
         padding-left: 6%;
         padding-right: 6%;
-    }
-
-    .banners.banner-para-empresas {
-        width: 88%;
     }
 }
 
@@ -2864,37 +1666,6 @@ footer nav a:hover {
    ===================================================== */
 
 @media (max-width: 650px) {
-
-
-    /* Hero */
-
-    .hero-para-empresas {
-        min-height: 270px;
-        padding: 30px 6%;
-    }
-
-    .hero-para-empresas h1 {
-        max-width: 65%;
-        font-size: 36px;
-    }
-
-    .hero-para-empresas p {
-        max-width: 55%;
-        font-size: 10px;
-    }
-
-    .hero-para-empresas > img {
-        object-position: 60% center;
-    }
-
-    .hero-para-empresas::before {
-        background: linear-gradient(
-            90deg,
-            rgba(6, 39, 70, 0.96) 0%,
-            rgba(6, 39, 70, 0.75) 55%,
-            rgba(6, 39, 70, 0.15) 100%
-        );
-    }
 
 
     /* Vantagens */
@@ -2907,82 +1678,6 @@ footer nav a:hover {
         font-size: 15px;
     }
 
-    .cards-para-empresas {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin-top: 17px;
-    }
-
-    .card-empresa {
-        min-height: 72px;
-        padding: 11px 13px;
-    }
-
-    .card-empresa img {
-        width: 39px;
-        height: 39px;
-    }
-
-    .card-empresa h3 {
-        font-size: 11px;
-    }
-
-
-    /* Banner cadastro */
-
-    .banners.banner-para-empresas {
-        width: 90%;
-        padding: 15px;
-
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-        gap: 12px;
-    }
-
-    .banner-para-empresas > img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .banner-para-empresas h2 {
-        max-width: 190px;
-        font-size: 13px;
-    }
-
-    .banner-para-empresas p {
-        flex-basis: 100%;
-        font-size: 9px;
-    }
-
-    .btn.cadastrar-empresa {
-        font-size: 9px;
-    }
-
-
-    /* Dúvidas */
-
-    .duvidas {
-        min-height: 105px;
-        padding: 15px 6%;
-    }
-
-    .duvidas h2 {
-        font-size: 19px;
-    }
-
-    .duvidas p {
-        max-width: 55%;
-        font-size: 9px;
-    }
-
-    .btn-duvidas {
-        right: 6%;
-        min-width: 115px;
-        font-size: 9px;
-        padding: 7px 9px;
-    }
-
 }
 
 
@@ -2992,34 +1687,8 @@ footer nav a:hover {
 
 @media (max-width: 380px) {
 
-    .hero-para-empresas h1 {
-        font-size: 30px;
-    }
-
-    .hero-para-empresas p {
-        font-size: 9px;
-    }
-
     .anunciar > h2 {
         font-size: 13px;
-    }
-
-    .card-empresa h3 {
-        font-size: 10px;
-    }
-
-    .banner-para-empresas h2 {
-        font-size: 12px;
-    }
-
-    .duvidas p {
-        max-width: 50%;
-        font-size: 8px;
-    }
-
-    .btn-duvidas {
-        min-width: 105px;
-        font-size: 8px;
     }
 }
 
@@ -3028,16 +1697,6 @@ footer nav a:hover {
    ===================================================== */
 
 /* CONFIGURAÇÕES GERAIS */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
 
 body {
     width: 100%;
@@ -3068,48 +1727,10 @@ img {
    CABEÇALHO
    ===================================================== */
 
-header {
-    width: 100%;
-    min-height: 65px;
-    padding: 10px 5%;
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
 header .logo {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-}
-
-header .logo img {
-    width: 115px;
-    max-height: 48px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-header nav a {
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #FFD21F;
 }
 
 header nav a[aria-current="page"] {
@@ -3129,28 +1750,6 @@ header nav a[aria-current="page"] {
     flex-shrink: 0;
 }
 
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 16px;
-    padding: 6px;
-    cursor: pointer;
-}
-
-.btn-lupa:hover {
-    color: #FFD21F;
-}
-
-.barra-busca {
-    width: 145px;
-    padding: 8px 11px;
-    border: 1px solid #D5E0EB;
-    border-radius: 20px;
-    outline: none;
-    font-size: 10px;
-}
-
 .barra-busca:focus {
     border-color: #FFD21F;
 }
@@ -3165,75 +1764,10 @@ header nav a[aria-current="page"] {
     transition: 0.3s;
 }
 
-.btn-entrar {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
-}
-
-.btn-entrar:hover {
-    background-color: #FFFFFF;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #FFD21F;
-    color: #062746;
-    border: 1px solid #FFD21F;
-}
-
-.btn.cadastro:hover {
-    background-color: #E8B900;
-}
-
 
 /* =====================================================
    HERO — FALE CONOSCO
    ===================================================== */
-
-.hero-fale-conosco {
-    width: 100%;
-    min-height: 430px;
-    padding: 40px 7%;
-
-    position: relative;
-
-    background-color: #062746;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
-    align-items: center;
-    gap: 55px;
-}
-
-/* Texto da coluna esquerda */
-
-.hero-fale-conosco .hero-texto {
-    width: 100%;
-    max-width: 430px;
-    color: #FFFFFF;
-    z-index: 2;
-}
-
-.hero-fale-conosco .hero-texto h1 {
-    color: #FFFFFF;
-    font-size: clamp(32px, 3.5vw, 43px);
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 12px;
-}
-
-.hero-fale-conosco .hero-texto h1 span {
-    display: block;
-    color: #FFD21F;
-}
-
-.hero-fale-conosco .hero-texto > p {
-    max-width: 310px;
-    color: #E2EAF2;
-    font-size: 12px;
-    line-height: 1.5;
-    margin-bottom: 22px;
-}
 
 /* Tópicos de contato */
 
@@ -3270,167 +1804,15 @@ header nav a[aria-current="page"] {
     line-height: 1.4;
 }
 
-/* Frase final da coluna esquerda */
-
-.hero-fale-conosco .hero-texto > p:last-child {
-    margin-top: 25px;
-    margin-bottom: 0;
-    color: #C9D8E7;
-    font-size: 10px;
-}
-
 
 /* =====================================================
    ROBÔ DECORATIVO
    ===================================================== */
 
-.hero-fale-conosco .icone {
-    position: absolute;
-    left: 52%;
-    bottom: 55px;
-
-    width: 145px;
-
-    z-index: 3;
-    pointer-events: none;
-}
-
-.hero-fale-conosco .icone img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
 
 /* =====================================================
    FORMULÁRIO DE CONTATO
    ===================================================== */
-
-.hero-formulario {
-    width: 100%;
-    max-width: 390px;
-    justify-self: end;
-
-    padding: 25px 24px;
-
-    background-color: #FFFFFF;
-    border-radius: 16px;
-
-    position: relative;
-    z-index: 2;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-.hero-formulario > h2 {
-    color: #062746;
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 6px;
-}
-
-.hero-formulario > p {
-    color: #536B80;
-    font-size: 10px;
-    margin-bottom: 18px;
-}
-
-/* Organização dos campos */
-
-.form-contato {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.form-contato > label {
-    color: #062746;
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.form-contato input:not([type="checkbox"]),
-.form-contato textarea {
-    width: 100%;
-    padding: 10px 11px;
-    margin-bottom: 12px;
-
-    color: #062746;
-    background-color: #FFFFFF;
-
-    border: 1px solid #CCD6E0;
-    border-radius: 6px;
-
-    outline: none;
-    font-size: 10px;
-
-    transition: 0.3s;
-}
-
-.form-contato input:not([type="checkbox"]) {
-    min-height: 36px;
-}
-
-.form-contato textarea {
-    min-height: 85px;
-    resize: vertical;
-}
-
-.form-contato input:focus,
-.form-contato textarea:focus {
-    border-color: #2777B9;
-    box-shadow: 0 0 0 2px rgba(39, 119, 185, 0.12);
-}
-
-.form-contato input::placeholder,
-.form-contato textarea::placeholder {
-    color: #9AA9B8;
-    font-size: 9px;
-}
-
-/* Checkbox e texto de autorização */
-
-.form-contato input[type="checkbox"] {
-    width: 13px;
-    height: 13px;
-    margin: 5px 5px 12px 0;
-    accent-color: #062746;
-    cursor: pointer;
-}
-
-.form-contato label[for="concordo"] {
-    display: inline;
-    color: #52677B;
-    font-size: 9px;
-    line-height: 1.5;
-    font-weight: normal;
-}
-
-/* Botão enviar mensagem */
-
-.btn.enviar-mensagem {
-    width: 100%;
-    min-height: 38px;
-    padding: 10px 15px;
-
-    border: none;
-    border-radius: 6px;
-
-    background-color: #FFD21F;
-    color: #062746;
-
-    font-size: 11px;
-    font-weight: 800;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn.enviar-mensagem:hover {
-    background-color: #E8B900;
-    transform: translateY(-2px);
-}
 
 
 /* =====================================================
@@ -3460,98 +1842,13 @@ header nav a[aria-current="page"] {
     margin-bottom: 5px;
 }
 
-/* Cartões individuais */
-
-.card-dica {
-    min-height: 115px;
-    padding: 17px 16px;
-
-    background-color: #FFFFFF;
-    border-radius: 10px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    transition: 0.3s;
-}
-
-.card-dica:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(6, 39, 70, 0.09);
-}
-
-/* Numeração */
-
-.card-dica span {
-    color: #7795B2;
-    font-size: 9px;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-
-/* Título do cartão */
-
-.card-dica h3 {
-    color: #062746;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 7px;
-}
-
-/* Texto do cartão */
-
-.card-dica p {
-    color: #63798D;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
 
 /* =====================================================
    RODAPÉ
    ===================================================== */
 
-footer {
-    width: 100%;
-    min-height: 60px;
-    padding: 12px 5%;
-
-    background-color: #062746;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
 footer .logo {
     flex-shrink: 0;
-}
-
-footer .logo img {
-    width: 105px;
-    max-height: 42px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 17px;
-}
-
-footer nav a {
-    color: #FFFFFF;
-    font-size: 9px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-footer nav a:hover {
-    color: #FFD21F;
 }
 
 /* Redes sociais */
@@ -3563,64 +1860,15 @@ footer nav a:hover {
     flex-shrink: 0;
 }
 
-.redes-sociais a {
-    width: 25px;
-    height: 25px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #FFFFFF;
-    font-size: 15px;
-
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #FFD21F;
-    transform: translateY(-2px);
-}
-
 
 /* =====================================================
    POP-UP DE DEMONSTRAÇÃO
    ===================================================== */
 
-.cards-demonstracao {
-    display: none;
-
-    position: fixed;
-    inset: 0;
-
-    width: 100%;
-    min-height: 100vh;
-    padding: 20px;
-
-    background-color: rgba(3, 23, 42, 0.75);
-
-    align-items: center;
-    justify-content: center;
-
-    z-index: 999;
-}
-
 /* O JavaScript pode adicionar a classe ativo para exibir o pop-up */
 
 .cards-demonstracao.ativo {
     display: flex;
-}
-
-.card-demo {
-    width: 100%;
-    max-width: 390px;
-    padding: 30px 25px;
-
-    background-color: #FFFFFF;
-    border-radius: 16px;
-
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
 }
 
 .card-demo > img {
@@ -3636,19 +1884,6 @@ footer nav a:hover {
     font-size: 10px;
     font-weight: 700;
     margin-bottom: 10px;
-}
-
-.card-demo h2 {
-    color: #062746;
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.card-demo p {
-    color: #52677B;
-    font-size: 11px;
-    line-height: 1.6;
-    margin-bottom: 22px;
 }
 
 .btn.amarelo-popup {
@@ -3679,21 +1914,6 @@ footer nav a:hover {
 
 @media (max-width: 1000px) {
 
-    .hero-fale-conosco {
-        padding: 35px 5%;
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
-        gap: 30px;
-    }
-
-    .hero-fale-conosco .icone {
-        left: 47%;
-        width: 115px;
-    }
-
-    .hero-formulario {
-        padding: 22px 18px;
-    }
-
     .dicas {
         padding-left: 5%;
         padding-right: 5%;
@@ -3710,24 +1930,6 @@ footer nav a:hover {
 
     /* Hero */
 
-    .hero-fale-conosco {
-        padding: 35px 6%;
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .hero-fale-conosco .hero-texto {
-        max-width: 100%;
-    }
-
-    .hero-fale-conosco .hero-texto h1 {
-        font-size: 34px;
-    }
-
-    .hero-fale-conosco .hero-texto > p {
-        font-size: 11px;
-    }
-
     .contato {
         max-width: 100%;
     }
@@ -3738,36 +1940,6 @@ footer nav a:hover {
 
     .contato p {
         font-size: 9px;
-    }
-
-    /* Robô */
-
-    .hero-fale-conosco .icone {
-        width: 90px;
-        left: auto;
-        right: 5%;
-        top: 235px;
-        bottom: auto;
-    }
-
-    /* Formulário */
-
-    .hero-formulario {
-        width: 100%;
-        max-width: 100%;
-        padding: 22px 18px;
-    }
-
-    .hero-formulario > h2 {
-        font-size: 17px;
-    }
-
-    .form-contato input:not([type="checkbox"]) {
-        min-height: 39px;
-    }
-
-    .form-contato textarea {
-        min-height: 95px;
     }
 
 
@@ -3784,19 +1956,6 @@ footer nav a:hover {
         margin-bottom: 5px;
     }
 
-    .card-dica {
-        min-height: 100px;
-        padding: 15px;
-    }
-
-    .card-dica h3 {
-        font-size: 12px;
-    }
-
-    .card-dica p {
-        font-size: 10px;
-    }
-
 }
 
 
@@ -3806,24 +1965,8 @@ footer nav a:hover {
 
 @media (max-width: 380px) {
 
-    .hero-fale-conosco .hero-texto h1 {
-        font-size: 30px;
-    }
-
-    .hero-formulario {
-        padding: 18px 14px;
-    }
-
-    .hero-formulario > h2 {
-        font-size: 16px;
-    }
-
     .dicas > h2 {
         font-size: 15px;
-    }
-
-    .card-dica h3 {
-        font-size: 11px;
     }
 
     .card-demo {
@@ -3839,22 +1982,6 @@ footer nav a:hover {
 
 /* CONFIGURAÇÕES GERAIS */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #eef5fc;
-    color: #062746;
-}
-
-a {
-    text-decoration: none;
-}
-
 button,
 input {
     font-family: inherit;
@@ -3864,112 +1991,9 @@ input {
    CABEÇALHO
 ===================================================== */
 
-header {
-    width: 100%;
-    min-height: 75px;
-    padding: 12px 5%;
-    background-color: #062746;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    position: relative;
-    z-index: 10;
-}
-
-header .logo img {
-    width: 125px;
-    max-height: 48px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 23px;
-}
-
-header nav a {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-    color: #ffca1c;
-}
-
-.acoes {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.btn-lupa {
-    border: none;
-    background: transparent;
-    color: #ffffff;
-    font-size: 17px;
-    cursor: pointer;
-}
-
-.barra-busca {
-    width: 145px;
-    padding: 8px 10px;
-    border: 1px solid #d7e4f1;
-    border-radius: 20px;
-    outline: none;
-    font-size: 11px;
-}
-
-.btn-entrar {
-    color: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 18px;
-    padding: 8px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn-entrar:hover {
-    background-color: #ffffff;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #ffca1c;
-    color: #062746;
-    padding: 9px 16px;
-    border-radius: 18px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn.cadastro:hover {
-    background-color: #f0b900;
-}
-
 /* =====================================================
    ÁREA PRINCIPAL DO CADASTRO
 ===================================================== */
-
-.hero-usuario {
-    min-height: 610px;
-    width: 100%;
-    padding: 65px 8%;
-    background-color: #062746;
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    align-items: center;
-    gap: 55px;
-    position: relative;
-    overflow: hidden;
-}
 
 /* =====================================================
    TEXTO DA LATERAL ESQUERDA
@@ -4005,46 +2029,9 @@ header nav a[aria-current="page"] {
    VANTAGENS DO CADASTRO
 ===================================================== */
 
-.vantagem {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin: 18px 0;
-    max-width: 350px;
-}
-
-.vantagem img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.vantagem h2 {
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
 /* =====================================================
    ROBÔ DECORATIVO
 ===================================================== */
-
-.icone-cadastro {
-    position: absolute;
-    left: 46%;
-    bottom: 65px;
-    width: 150px;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.icone-cadastro img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
 
 /* =====================================================
    CARTÃO DO FORMULÁRIO
@@ -4088,215 +2075,21 @@ header nav a[aria-current="page"] {
    CAMPOS DO FORMULÁRIO
 ===================================================== */
 
-.form-cadastro {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 11px;
-    width: 100%;
-    text-align: left;
-}
-
-/* Ícones que acompanham os campos */
-
-.form-cadastro > img {
-    display: none;
-}
-
-/* Campos de preenchimento */
-
-.form-cadastro input[type="text"],
-.form-cadastro input[type="email"],
-.form-cadastro input[type="password"] {
-    width: 100%;
-    min-height: 42px;
-    padding: 11px 14px;
-    border: 1px solid #aebdca;
-    border-radius: 7px;
-    background-color: #ffffff;
-    color: #062746;
-    font-size: 12px;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.form-cadastro input::placeholder {
-    color: #8997a5;
-}
-
-.form-cadastro input[type="text"]:focus,
-.form-cadastro input[type="email"]:focus,
-.form-cadastro input[type="password"]:focus {
-    border-color: #ffca1c;
-    box-shadow: 0 0 0 3px rgba(255, 202, 28, 0.18);
-}
-
 /* =====================================================
    ACEITE DOS TERMOS
 ===================================================== */
-
-.form-cadastro input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: #ffca1c;
-    cursor: pointer;
-    margin-top: 4px;
-}
-
-.form-cadastro label {
-    color: #536477;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.form-cadastro label a {
-    color: #07518a;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-.form-cadastro label a:hover {
-    color: #d99f00;
-}
 
 /* =====================================================
    BOTÃO CADASTRAR
 ===================================================== */
 
-.cadastrar-usuario {
-    width: 100%;
-    min-height: 42px;
-    border: none;
-    border-radius: 20px;
-    background-color: #ffca1c;
-    color: #062746;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    transition: 0.3s;
-}
-
-.cadastrar-usuario img {
-    width: 17px;
-    height: 17px;
-    object-fit: contain;
-}
-
-.cadastrar-usuario:hover {
-    background-color: #edb600;
-    transform: translateY(-2px);
-}
-
 /* =====================================================
    CADASTRO COM GOOGLE
 ===================================================== */
 
-.btn-google {
-    width: 100%;
-    min-height: 40px;
-    border: 1px solid #b8c5d1;
-    border-radius: 20px;
-    background-color: #ffffff;
-    color: #263b50;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    transition: 0.3s;
-}
-
-.btn-google img {
-    width: 17px;
-    height: 17px;
-    object-fit: contain;
-}
-
-.btn-google:hover {
-    background-color: #f0f5fa;
-    border-color: #062746;
-}
-
-/* Texto de login */
-
-.form-cadastro > p {
-    color: #64758a;
-    text-align: center;
-    font-size: 11px;
-    margin-top: 8px;
-}
-
-.form-cadastro > p a {
-    color: #07518a;
-    font-weight: bold;
-}
-
-.form-cadastro > p a:hover {
-    color: #d99f00;
-}
-
 /* =====================================================
    RODAPÉ
 ===================================================== */
-
-footer {
-    width: 100%;
-    min-height: 75px;
-    padding: 18px 5%;
-    background-color: #062746;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-footer .logo img {
-    width: 115px;
-    max-height: 45px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 17px;
-}
-
-footer nav a {
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 600;
-    transition: color 0.3s;
-}
-
-footer nav a:hover {
-    color: #ffca1c;
-}
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.redes-sociais a {
-    color: #ffffff;
-    font-size: 16px;
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #ffca1c;
-    transform: translateY(-2px);
-}
 
 /* =====================================================
    POP-UPS DE DEMONSTRAÇÃO
@@ -4315,16 +2108,6 @@ footer nav a:hover {
     z-index: 1000;
 }
 
-.card-demo {
-    width: 100%;
-    max-width: 400px;
-    padding: 35px;
-    background-color: #ffffff;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
-}
-
 .card-demo > img {
     width: 55px;
     height: 55px;
@@ -4332,24 +2115,10 @@ footer nav a:hover {
     margin-bottom: 15px;
 }
 
-.card-demo span {
-    display: block;
-    color: #718196;
-    font-size: 11px;
-    margin-bottom: 10px;
-}
-
 .card-demo h2 {
     color: #062746;
     font-size: 22px;
     margin-bottom: 12px;
-}
-
-.card-demo p {
-    color: #586b7d;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 22px;
 }
 
 .amarelo-popup {
@@ -4374,17 +2143,6 @@ footer nav a:hover {
 
 @media (max-width: 1000px) {
 
-    .hero-usuario {
-        padding: 50px 5%;
-        gap: 30px;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .icone-cadastro {
-        left: 43%;
-        width: 110px;
-    }
-
     .formulario {
         padding: 28px 24px;
     }
@@ -4395,15 +2153,6 @@ footer nav a:hover {
 ===================================================== */
 
 @media (max-width: 700px) {
-
-    .hero-usuario {
-        min-height: auto;
-        padding: 45px 6%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 35px;
-    }
 
     .texto {
         width: 100%;
@@ -4418,15 +2167,6 @@ footer nav a:hover {
     .texto > p {
         margin-left: auto;
         margin-right: auto;
-    }
-
-    .vantagem {
-        text-align: left;
-        margin: 17px auto;
-    }
-
-    .icone-cadastro {
-        display: none;
     }
 
     .formulario {
@@ -4458,237 +2198,6 @@ footer nav a:hover {
 /* ==========================================
    CADASTRO DE EMPRESAS
    ========================================== */
-
-.hero-cadastro-empresas {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-    min-height: 650px;
-    padding: 65px 8%;
-    background: #062746;
-    color: #ffffff;
-    overflow: hidden;
-}
-
-/* LADO ESQUERDO - TEXTO E VANTAGENS */
-
-.hero-cadastro-empresas .hero-cards {
-    position: relative;
-    z-index: 2;
-    max-width: 430px;
-}
-
-.hero-cadastro-empresas .hero-cards h1 {
-    max-width: 400px;
-    margin-bottom: 18px;
-    color: #ffffff;
-    font-size: 42px;
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.hero-cadastro-empresas .hero-cards h1 span {
-    display: block;
-    color: #ffd21f;
-}
-
-.hero-cadastro-empresas .hero-cards > p {
-    max-width: 340px;
-    margin-bottom: 28px;
-    color: #e5edf5;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-/* VANTAGENS */
-
-.hero-cadastro-empresas .vantagem {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 17px;
-}
-
-.hero-cadastro-empresas .vantagem img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.hero-cadastro-empresas .vantagem h2 {
-    max-width: 230px;
-    margin: 0;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-/* FOTO DO JOVEM */
-
-.hero-cadastro-empresas > img {
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    left: 30%;
-    width: 36%;
-    max-width: 440px;
-    height: 82%;
-    object-fit: contain;
-    object-position: bottom center;
-    pointer-events: none;
-}
-
-/* FORMULÁRIO */
-
-.hero-cadastro-empresas .hero-formulario {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    max-width: 430px;
-    justify-self: end;
-    padding: 30px;
-    border-radius: 22px;
-    background: #ffffff;
-    color: #062746;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.hero-cadastro-empresas .hero-formulario > img {
-    display: inline-block;
-    width: 42px;
-    height: 42px;
-    margin-right: 8px;
-    object-fit: contain;
-    vertical-align: middle;
-}
-
-.hero-cadastro-empresas .hero-formulario > h2 {
-    display: inline-block;
-    margin: 0;
-    color: #062746;
-    font-size: 23px;
-    font-weight: 800;
-    vertical-align: middle;
-}
-
-.hero-cadastro-empresas .hero-formulario > p {
-    margin: 8px 0 20px;
-    color: #617386;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-/* CAMPOS DO FORMULÁRIO */
-
-.hero-cadastro-empresas .form-cadastro {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.hero-cadastro-empresas .form-cadastro > label {
-    margin: 10px 0 5px;
-    color: #062746;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.hero-cadastro-empresas .form-cadastro input:not([type="checkbox"]) {
-    width: 100%;
-    height: 38px;
-    padding: 0 12px;
-    border: 1px solid #cbd5df;
-    border-radius: 7px;
-    outline: none;
-    background: #ffffff;
-    color: #062746;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.hero-cadastro-empresas .form-cadastro input:not([type="checkbox"]):focus {
-    border-color: #1674bd;
-    box-shadow: 0 0 0 3px rgba(22, 116, 189, 0.12);
-}
-
-.hero-cadastro-empresas .form-cadastro input::placeholder {
-    color: #9aa8b5;
-    font-size: 11px;
-}
-
-/* TERMOS E PRIVACIDADE */
-
-.hero-cadastro-empresas .form-cadastro input[type="checkbox"] {
-    width: 13px;
-    height: 13px;
-    margin: 15px 5px 0 0;
-    accent-color: #062746;
-    cursor: pointer;
-}
-
-.hero-cadastro-empresas .form-cadastro input[type="checkbox"] + label {
-    display: inline;
-    margin: -14px 0 14px 20px;
-    color: #526477;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.hero-cadastro-empresas .form-cadastro label a {
-    color: #0873b9;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.hero-cadastro-empresas .form-cadastro label a:hover {
-    text-decoration: underline;
-}
-
-/* BOTÃO CADASTRAR EMPRESA */
-
-.hero-cadastro-empresas .empresa-cadastro {
-    width: 100%;
-    min-height: 40px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 20px;
-    background: #ffd21f;
-    color: #062746;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
-
-.hero-cadastro-empresas .empresa-cadastro:hover {
-    background: #f5bd00;
-    transform: translateY(-2px);
-}
-
-/* LINK PARA LOGIN */
-
-.hero-cadastro-empresas .form-cadastro > p {
-    margin: 16px 0 0;
-    color: #526477;
-    font-size: 11px;
-    text-align: center;
-}
-
-.hero-cadastro-empresas .form-cadastro > p a {
-    margin-left: 4px;
-    color: #0873b9;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.hero-cadastro-empresas .form-cadastro > p a:hover {
-    text-decoration: underline;
-}
 
 /* ==========================================
    POP-UP DE DEMONSTRAÇÃO
@@ -4757,372 +2266,28 @@ footer nav a:hover {
    RESPONSIVIDADE
    ========================================== */
 
-@media (max-width: 1000px) {
-    .hero-cadastro-empresas {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        padding: 55px 5%;
-    }
-
-    .hero-cadastro-empresas .hero-cards h1 {
-        font-size: 34px;
-    }
-
-    .hero-cadastro-empresas > img {
-        left: 25%;
-        width: 35%;
-    }
-
-    .hero-cadastro-empresas .hero-formulario {
-        padding: 24px;
-    }
-}
-
-@media (max-width: 750px) {
-    .hero-cadastro-empresas {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 45px 7%;
-    }
-
-    .hero-cadastro-empresas .hero-cards {
-        max-width: 100%;
-    }
-
-    .hero-cadastro-empresas .hero-cards h1 {
-        font-size: 36px;
-    }
-
-    .hero-cadastro-empresas > img {
-        position: relative;
-        left: auto;
-        bottom: auto;
-        width: 75%;
-        height: auto;
-        max-height: 300px;
-        margin: -15px auto;
-        grid-row: 2;
-    }
-
-    .hero-cadastro-empresas .hero-formulario {
-        justify-self: center;
-        max-width: 480px;
-        grid-row: 3;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero-cadastro-empresas {
-        padding: 35px 5%;
-    }
-
-    .hero-cadastro-empresas .hero-cards h1 {
-        font-size: 30px;
-    }
-
-    .hero-cadastro-empresas .hero-formulario {
-        padding: 22px 18px;
-    }
-
-    .hero-cadastro-empresas .hero-formulario > h2 {
-        font-size: 19px;
-    }
-
-    .hero-cadastro-empresas .form-cadastro input:not([type="checkbox"]) {
-        height: 40px;
-    }
-}
-
 /* ========================================
    LOGIN DO USUÁRIO - PRIMEIRO PASSO
 ======================================== */
 
 /* CONFIGURAÇÕES GERAIS */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #062746;
-    color: #ffffff;
-}
-
-a {
-    text-decoration: none;
-}
-
 /* ========================================
    CABEÇALHO
 ======================================== */
-
-header {
-    width: 100%;
-    min-height: 75px;
-    padding: 12px 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background-color: #062746;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-header .logo img {
-    width: 115px;
-    max-height: 55px;
-    object-fit: contain;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-}
-
-header nav a {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: bold;
-    transition: 0.3s;
-}
 
 header nav a:hover,
 header nav a[aria-current="page"] {
     color: #ffc928;
 }
 
-.acoes {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.btn-lupa {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.barra-busca {
-    width: 150px;
-    padding: 8px 10px;
-    border: 1px solid #ffffff;
-    border-radius: 20px;
-    outline: none;
-    font-size: 11px;
-}
-
-.btn-entrar {
-    color: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 20px;
-    padding: 8px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn-entrar:hover {
-    background-color: #ffffff;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #ffc928;
-    color: #062746;
-    border-radius: 20px;
-    padding: 9px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn.cadastro:hover {
-    background-color: #ffda62;
-}
-
 /* ========================================
    ÁREA PRINCIPAL DO LOGIN
 ======================================== */
 
-.hero-login {
-    width: 100%;
-    min-height: 570px;
-    padding: 55px 9%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
-    background-color: #062746;
-}
-
-/* LADO ESQUERDO */
-
-.hero-texto-login {
-    width: 48%;
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.hero-texto-login h1 {
-    color: #ffffff;
-    font-size: 42px;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 18px;
-}
-
-.hero-texto-login h1 span {
-    display: block;
-    color: #ffc928;
-}
-
-.hero-texto-login p {
-    max-width: 350px;
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.hero-texto-login > img {
-    width: 280px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    align-self: center;
-    margin-top: 5px;
-}
-
 /* ========================================
    FORMULÁRIO DE LOGIN
 ======================================== */
-
-.hero-formulario-login {
-    width: 440px;
-    max-width: 50%;
-    padding: 30px 35px;
-    background-color: #ffffff;
-    color: #062746;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.hero-formulario-login > img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    margin-bottom: 5px;
-}
-
-.hero-formulario-login h2 {
-    font-size: 30px;
-    font-weight: 800;
-    color: #062746;
-    margin-bottom: 5px;
-}
-
-.hero-formulario-login > p {
-    font-size: 12px;
-    color: #536477;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* FORMULÁRIO */
-
-.form-login {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.form-login .campo {
-    width: 100%;
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid #9aa8b5;
-    border-radius: 8px;
-    padding: 5px 10px;
-    margin-bottom: 12px;
-}
-
-.form-login .campo > img {
-    width: 17px;
-    height: 17px;
-    object-fit: contain;
-}
-
-.form-login .campo input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #062746;
-    font-size: 12px;
-}
-
-.form-login .campo input::placeholder {
-    color: #8794a1;
-}
-
-.form-login .campo button {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-}
-
-.form-login .campo button img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-/* CHECKBOX E TERMOS */
-
-.form-login > input[type="checkbox"] {
-    align-self: flex-start;
-    margin: 5px 0 8px 2px;
-    accent-color: #ffc928;
-    cursor: pointer;
-}
-
-.form-login > label {
-    align-self: flex-start;
-    color: #536477;
-    font-size: 10px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.form-login label a,
-.form-login p a {
-    color: #0066a6;
-    font-weight: bold;
-}
-
-.form-login label a:hover,
-.form-login p a:hover {
-    text-decoration: underline;
-}
 
 /* BOTÃO ENTRAR */
 
@@ -5155,249 +2320,17 @@ header nav a[aria-current="page"] {
     object-fit: contain;
 }
 
-/* DIVISOR */
-
-.form-login > img {
-    width: 75px;
-    height: 10px;
-    object-fit: contain;
-    margin: 0 5px;
-}
-
-.form-login {
-    color: #536477;
-    font-size: 11px;
-}
-
-/* BOTÕES GOOGLE E MICROSOFT */
-
-.btn-google,
-.btn-microsoft {
-    width: 100%;
-    min-height: 39px;
-    margin-top: 10px;
-    border: 1px solid #9aa8b5;
-    border-radius: 20px;
-    background-color: #ffffff;
-    color: #062746;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: 0.3s;
-}
-
-.btn-google:hover,
-.btn-microsoft:hover {
-    background-color: #edf4fa;
-}
-
-.btn-google img,
-.btn-microsoft img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-.form-login > p:last-child {
-    margin-top: 18px;
-    color: #536477;
-    text-align: center;
-    font-size: 11px;
-}
-
 /* ========================================
    RODAPÉ
 ======================================== */
-
-footer {
-    width: 100%;
-    min-height: 65px;
-    padding: 15px 4%;
-    background-color: #031d35;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-footer .logo img {
-    width: 100px;
-    max-height: 45px;
-    object-fit: contain;
-}
-
-footer nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-footer nav a {
-    color: #ffffff;
-    font-size: 10px;
-    transition: 0.3s;
-}
-
-footer nav a:hover {
-    color: #ffc928;
-}
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.redes-sociais a {
-    color: #ffffff;
-    font-size: 16px;
-    transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #ffc928;
-}
 
 /* ========================================
    POP-UPS DE DEMONSTRAÇÃO
 ======================================== */
 
-.cards-demonstracao {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.65);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.card-demo {
-    width: 400px;
-    max-width: 100%;
-    padding: 30px;
-    background-color: #ffffff;
-    color: #062746;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
-}
-
-.card-demo img {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
-
-.card-demo span {
-    display: block;
-    color: #718096;
-    font-size: 11px;
-    margin-bottom: 10px;
-}
-
-.card-demo h2 {
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.card-demo p {
-    color: #536477;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.btn.amarelo-popup {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 20px;
-    background-color: #ffc928;
-    color: #062746;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
 /* ========================================
    RESPONSIVIDADE
 ======================================== */
-
-@media (max-width: 1050px) {
-
-    .hero-login {
-        padding: 45px 5%;
-        gap: 30px;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 35px;
-    }
-
-    .hero-formulario-login {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 750px) {
-
-    .hero-login {
-        flex-direction: column;
-        padding: 40px 6%;
-    }
-
-    .hero-texto-login {
-        width: 100%;
-        max-width: 500px;
-        align-items: center;
-        text-align: center;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 34px;
-    }
-
-    .hero-texto-login p {
-        font-size: 14px;
-    }
-
-    .hero-texto-login > img {
-        width: 220px;
-    }
-
-    .hero-formulario-login {
-        width: 100%;
-        max-width: 440px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .hero-login {
-        padding: 30px 18px;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 29px;
-    }
-
-    .hero-formulario-login {
-        padding: 22px 18px;
-    }
-
-    .hero-formulario-login h2 {
-        font-size: 25px;
-    }
-}
 
 /* ========================================
    LOGIN EMPRESA - PRIMEIRO PASSO
@@ -5457,22 +2390,10 @@ header nav a {
     transition: 0.3s;
 }
 
-header nav a:hover {
-    color: #ffc928;
-}
-
 .acoes {
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.btn-lupa {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 16px;
-    cursor: pointer;
 }
 
 .barra-busca {
@@ -5484,299 +2405,13 @@ header nav a:hover {
     font-size: 11px;
 }
 
-.btn-entrar {
-    color: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 20px;
-    padding: 8px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn-entrar:hover {
-    background-color: #ffffff;
-    color: #062746;
-}
-
-.btn.cadastro {
-    background-color: #ffc928;
-    color: #062746;
-    border-radius: 20px;
-    padding: 9px 15px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn.cadastro:hover {
-    background-color: #ffda62;
-}
-
 /* ========================================
    ÁREA PRINCIPAL
 ======================================== */
 
-.hero-login {
-    width: 100%;
-    min-height: 570px;
-    padding: 55px 9%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
-    background-color: #062746;
-}
-
-/* LADO ESQUERDO */
-
-.hero-texto-login {
-    width: 48%;
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.hero-texto-login h1 {
-    color: #ffffff;
-    font-size: 42px;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 18px;
-}
-
-.hero-texto-login h1 span {
-    display: block;
-    color: #ffc928;
-}
-
-.hero-texto-login p {
-    max-width: 350px;
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.hero-texto-login > img {
-    width: 280px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    align-self: center;
-    margin-top: 5px;
-}
-
 /* ========================================
    FORMULÁRIO DA EMPRESA
 ======================================== */
-
-.hero-formulario-login {
-    width: 440px;
-    max-width: 50%;
-    padding: 30px 35px;
-    background-color: #ffffff;
-    color: #062746;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.hero-formulario-login > img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    margin-bottom: 5px;
-}
-
-.hero-formulario-login h2 {
-    font-size: 30px;
-    font-weight: 800;
-    color: #062746;
-    margin-bottom: 5px;
-}
-
-.hero-formulario-login > p {
-    font-size: 12px;
-    color: #536477;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* FORMULÁRIO */
-
-.form-login-empresa {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #536477;
-    font-size: 11px;
-}
-
-/* CAMPOS */
-
-.form-login-empresa .campo {
-    width: 100%;
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid #9aa8b5;
-    border-radius: 8px;
-    padding: 5px 10px;
-    margin-bottom: 12px;
-}
-
-.form-login-empresa .campo > img {
-    width: 17px;
-    height: 17px;
-    object-fit: contain;
-}
-
-.form-login-empresa .campo input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #062746;
-    font-size: 12px;
-}
-
-.form-login-empresa .campo input::placeholder {
-    color: #8794a1;
-}
-
-/* BOTÃO DO OLHO */
-
-.form-login-empresa .btn-olho {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.form-login-empresa .btn-olho img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-/* CHECKBOX E TERMOS */
-
-.form-login-empresa > input[type="checkbox"] {
-    align-self: flex-start;
-    margin: 5px 0 8px 2px;
-    accent-color: #ffc928;
-    cursor: pointer;
-}
-
-.form-login-empresa > label {
-    align-self: flex-start;
-    color: #536477;
-    font-size: 10px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.form-login-empresa label a,
-.form-login-empresa p a {
-    color: #0066a6;
-    font-weight: bold;
-}
-
-.form-login-empresa label a:hover,
-.form-login-empresa p a:hover {
-    text-decoration: underline;
-}
-
-/* BOTÃO ENTRAR */
-
-.form-login-empresa .btn.btn-login {
-    width: 100%;
-    min-height: 42px;
-    background-color: #ffc928;
-    color: #062746;
-    border: none;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: 0.3s;
-    margin-bottom: 18px;
-}
-
-.form-login-empresa .btn.btn-login:hover {
-    background-color: #ffda62;
-    transform: translateY(-2px);
-}
-
-.form-login-empresa .btn.btn-login img {
-    width: 17px;
-    height: 17px;
-    object-fit: contain;
-}
-
-/* DIVISOR */
-
-.form-login-empresa > img {
-    width: 75px;
-    height: 10px;
-    object-fit: contain;
-    margin: 0 5px;
-}
-
-/* BOTÕES GOOGLE E MICROSOFT */
-
-.form-login-empresa .btn-google,
-.form-login-empresa .btn-microsoft {
-    width: 100%;
-    min-height: 39px;
-    margin-top: 10px;
-    border: 1px solid #9aa8b5;
-    border-radius: 20px;
-    background-color: #ffffff;
-    color: #062746;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: 0.3s;
-}
-
-.form-login-empresa .btn-google:hover,
-.form-login-empresa .btn-microsoft:hover {
-    background-color: #edf4fa;
-}
-
-.form-login-empresa .btn-google img,
-.form-login-empresa .btn-microsoft img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-/* TEXTO PARA CADASTRO */
-
-.form-login-empresa > p:last-child {
-    margin-top: 18px;
-    color: #536477;
-    text-align: center;
-    font-size: 11px;
-}
 
 /* ========================================
    RODAPÉ
@@ -5793,12 +2428,6 @@ footer {
     gap: 20px;
 }
 
-footer .logo img {
-    width: 100px;
-    max-height: 45px;
-    object-fit: contain;
-}
-
 footer nav {
     display: flex;
     align-items: center;
@@ -5813,24 +2442,10 @@ footer nav a {
     transition: 0.3s;
 }
 
-footer nav a:hover {
-    color: #ffc928;
-}
-
-.redes-sociais {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
 .redes-sociais a {
     color: #ffffff;
     font-size: 16px;
     transition: 0.3s;
-}
-
-.redes-sociais a:hover {
-    color: #ffc928;
 }
 
 /* ========================================
@@ -5900,74 +2515,6 @@ footer nav a:hover {
 /* ========================================
    RESPONSIVIDADE
 ======================================== */
-
-@media (max-width: 1050px) {
-
-    .hero-login {
-        padding: 45px 5%;
-        gap: 30px;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 35px;
-    }
-
-    .hero-formulario-login {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 750px) {
-
-    .hero-login {
-        flex-direction: column;
-        padding: 40px 6%;
-    }
-
-    .hero-texto-login {
-        width: 100%;
-        max-width: 500px;
-        align-items: center;
-        text-align: center;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 34px;
-    }
-
-    .hero-texto-login p {
-        font-size: 14px;
-    }
-
-    .hero-texto-login > img {
-        width: 220px;
-    }
-
-    .hero-formulario-login {
-        width: 100%;
-        max-width: 440px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .hero-login {
-        padding: 30px 18px;
-    }
-
-    .hero-texto-login h1 {
-        font-size: 29px;
-    }
-
-    .hero-formulario-login {
-        padding: 22px 18px;
-    }
-
-    .hero-formulario-login h2 {
-        font-size: 25px;
-    }
-}
-
 
 
 /* =====================================================
@@ -6092,7 +2639,6 @@ header:has(.acoes) nav {
     position: static;
     flex-shrink: 0;
 }
-
 
 
 header:has(.acoes) nav {
@@ -7300,6 +3846,12 @@ body {
 /* Cards 5 e 6 têm a descrição mais larga no Figma */
 .pagina-cursos .card-curso:nth-child(5) > p:not(.detalhes) { max-width: 334px; }
 .pagina-cursos .card-curso:nth-child(6) > p:not(.detalhes) { max-width: 247px; }
+
+/* Cards 7, 8 e 9 (cursos novos): descrição mais larga para caber em 2 linhas
+   e não encostar na linha de horas/nível (mesmo espaço dos cards 1 a 4) */
+.pagina-cursos .card-curso:nth-child(7) > p:not(.detalhes),
+.pagina-cursos .card-curso:nth-child(8) > p:not(.detalhes),
+.pagina-cursos .card-curso:nth-child(9) > p:not(.detalhes) { max-width: 320px; line-height: 16px; }
 
 /* Carga horária e nível (sempre na parte de baixo do card) */
 .pagina-cursos .card-curso .detalhes {
@@ -11785,30 +8337,7 @@ html {
     background-color: rgba(243, 246, 153, 0.56);
 }
 
-/* Robôs "segurando" os cards (por cima da borda deles) */
-.pagina-perfil .robo-candidatura {
-    position: absolute;
-    z-index: 2;
-
-    width: 242px;
-    height: 357px;
-    max-width: none;
-
-    pointer-events: none;
-}
-
-/* 1º robô: à direita do card, espelhado */
-.pagina-perfil .robo-candidatura-1 {
-    top: 123px;
-    left: calc(var(--inicio) + 963px);
-    transform: scaleX(-1);
-}
-
 /* 2º robô: à esquerda do segundo card */
-.pagina-perfil .robo-candidatura-2 {
-    top: 538px;
-    left: calc(var(--inicio) + 74px);
-}
 
 .pagina-perfil .btn-ver-candidaturas {
     position: absolute;
@@ -11979,10 +8508,6 @@ html {
         height: 60px;
         font-size: 14px;
         line-height: 20px;
-    }
-
-    .pagina-perfil .robo-candidatura {
-        display: none;
     }
 
     .pagina-perfil .btn-ver-candidaturas {
@@ -12371,73 +8896,196 @@ html {
     background-color: rgba(3, 35, 66, 0.60);
 }
 
-.modal-vaga[hidden] {
-    display: none;
+.modal-vaga[hidden],
+.modal-vaga [hidden] {
+    display: none !important;
+}
+
+/* com o pop-up aberto, a página de trás não rola */
+body.sem-rolagem {
+    overflow: hidden;
 }
 
 .modal-vaga-caixa {
-    width: 560px;
-    max-width: 100%;
-    padding: 30px 40px;
+    position: relative;
 
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    width: 680px;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    padding: 32px 40px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
 
     background-color: #FFFFFF;
     border-radius: 24px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
 
-    font-family: "Poppins", Arial, sans-serif;
-
     animation: modal-aparecendo 0.25s ease;
-}
-
-.modal-vaga-etiqueta {
-    color: #536678;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 18px;
-    text-transform: uppercase;
 }
 
 .modal-vaga-caixa h2 {
     margin: 0;
 
-    color: #032342;
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 800;
-    line-height: 40px;
+    line-height: 34px;
+    outline: none;
 }
 
-.modal-vaga-cidade,
-.modal-vaga-horas,
-.modal-vaga-aviso {
+.btn-fechar-vaga {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #EFF5FB;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.btn-fechar-vaga:hover {
+    background-color: #DCE8F5;
+}
+
+.btn-fechar-vaga img {
+    width: 14px;
+    height: 14px;
+}
+
+.etiqueta-modal-vaga {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 3px 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    background-color: #FFF5D3;
+    border-radius: 20px;
+}
+
+/* --- Tela 1: detalhes --- */
+
+.topo-vaga {
+    padding-right: 40px;      /* espaço do X */
+
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.icone-modal-vaga {
+    width: 64px;
+    height: 64px;
+    padding: 12px;
+    flex-shrink: 0;
+
+    object-fit: contain;
+    background-color: #EFF5FB;
+    border-radius: 16px;
+}
+
+.empresa-modal-vaga {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #536678;
+}
+
+.resumo-vaga {
+    margin: 22px 0 0;
+    padding: 14px 16px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+
+    list-style: none;
+    background-color: #F4F7FA;
+    border-radius: 14px;
+}
+
+.resumo-vaga li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.resumo-vaga img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.link-mapa {
+    color: #0B57D0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.corpo-vaga h3 {
+    margin: 22px 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.corpo-vaga p,
+.corpo-vaga li {
+    font-size: 14px;
+    line-height: 22px;
+    color: #17334D;
+}
+
+.corpo-vaga p {
     margin: 0;
 }
 
-.modal-vaga-cidade {
-    color: #536678;
-    font-size: 15px;
-    line-height: 22px;
+.corpo-vaga ul {
+    margin: 0;
+    padding-left: 20px;
 }
 
-.modal-vaga-horas {
-    color: #032342;
+.corpo-vaga li::marker {
+    color: #E5B200;
+}
+
+.aviso-ja-candidatou {
+    margin: 20px 0 0;
+    padding: 12px 14px;
+
     font-size: 14px;
-    font-weight: 600;
-    line-height: 21px;
+    font-weight: 500;
+
+    background-color: #E6F4EA;
+    border-left: 4px solid #1E8E3E;
+    border-radius: 8px;
 }
 
-.modal-vaga-aviso {
-    color: #536678;
-    font-size: 12px;
-    line-height: 18px;
+/* botões lado a lado no fim de cada tela */
+.acoes-vaga {
+    margin-top: 24px;
+
+    display: flex;
+    gap: 12px;
 }
 
 .btn-modal-vaga {
-    width: 100%;
-    height: 46px;
+    flex: 1;
+    height: 48px;
 
     display: flex;
     align-items: center;
@@ -12445,10 +9093,10 @@ html {
 
     color: #032342;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
 
     font-family: "Poppins", Arial, sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
 
@@ -12456,20 +9104,294 @@ html {
     transition: background-color 0.3s ease;
 }
 
-.btn-modal-vaga-cadastro {
-    background-color: #FFCA28;
+.btn-principal-vaga {
+    background-color: #FFC629;
 }
 
-.btn-modal-vaga-cadastro:hover {
+.btn-principal-vaga:hover {
     background-color: #E5B200;
 }
 
-.btn-modal-vaga-voltar {
+.btn-principal-vaga:disabled {
+    color: #536678;
+    background-color: #E4E9EE;
+    cursor: default;
+}
+
+.btn-secundario-vaga {
+    background-color: #FFFFFF;
+    border: 2px solid #032342;
+}
+
+.btn-secundario-vaga:hover {
     background-color: #EFF5FB;
 }
 
-.btn-modal-vaga-voltar:hover {
-    background-color: #DCE8F5;
+/* --- Tela 2: candidatura --- */
+
+.para-qual-vaga {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #536678;
+}
+
+.para-qual-vaga strong {
+    color: #032342;
+}
+
+.opcoes-envio {
+    margin: 22px 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    border: none;
+}
+
+.opcoes-envio legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.opcao-envio {
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 2px solid #DFE6ED;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcao-envio:has(input:checked) {
+    background-color: #FFFBEB;
+    border-color: #FFC629;
+}
+
+.opcao-envio:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.opcao-envio input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #032342;
+}
+
+.opcao-envio small {
+    font-weight: 500;
+    color: #536678;
+}
+
+.area-pdf,
+.previa-cv-site {
+    margin-top: 16px;
+}
+
+.soltar-pdf {
+    min-height: 150px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+
+    background-color: rgba(156, 194, 232, 0.10);
+    border: 2px dashed rgba(3, 35, 66, 0.30);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.soltar-pdf img {
+    width: 34px;
+}
+
+.soltar-pdf small {
+    color: #536678;
+}
+
+.soltar-pdf:hover,
+.soltar-pdf.arrastando,
+#pdf-candidatura:focus-visible + .soltar-pdf {
+    background-color: rgba(255, 198, 41, 0.12);
+    border-color: #032342;
+}
+
+.arquivo-escolhido {
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    border: 2px solid #DFE6ED;
+    border-radius: 14px;
+}
+
+.arquivo-escolhido img {
+    width: 30px;
+    flex-shrink: 0;
+}
+
+.arquivo-escolhido div {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nome-arquivo {
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tamanho-arquivo {
+    font-size: 12px;
+    color: #536678;
+}
+
+.btn-remover-pdf {
+    padding: 6px 10px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B3261E;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-remover-pdf:hover {
+    background-color: #FCE8E6;
+}
+
+.previa-cv-site p {
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    background-color: #F4F7FA;
+    border-radius: 12px;
+}
+
+.erro-candidatura {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B3261E;
+}
+
+.nota-candidatura {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #536678;
+}
+
+/* --- Tela 3: confirmação --- */
+
+.tela-sucesso {
+    padding-top: 10px;
+    text-align: center;
+}
+
+.icone-sucesso-vaga {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+}
+
+.texto-sucesso {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 23px;
+    color: #536678;
+}
+
+/* --- Selo no card já candidatado --- */
+
+.pagina-portal .card-vaga-portal {
+    position: relative;
+}
+
+.selo-candidatado {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    padding: 3px 10px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1E6B34;
+
+    background-color: #E6F4EA;
+    border-radius: 20px;
+}
+
+@media (max-width: 767px) {
+
+    .modal-vaga {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    /* celular: pop-up sobe da parte de baixo e ocupa quase toda a tela */
+    .modal-vaga-caixa {
+        max-height: 92vh;
+        padding: 26px 20px 20px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .modal-vaga-caixa h2 {
+        font-size: 22px;
+        line-height: 29px;
+    }
+
+    .icone-modal-vaga {
+        width: 52px;
+        height: 52px;
+        padding: 10px;
+    }
+
+    .resumo-vaga {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-vaga {
+        flex-direction: column-reverse;
+    }
+
+    .btn-modal-vaga {
+        flex: none;
+        width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12853,6 +9775,7 @@ html {
 .pagina-curriculo .obrigatorio {
     margin-left: 2px;
     vertical-align: super;
+    line-height: 0;            /* o asterisco não aumenta a altura da linha */
     font-size: 12px;
     color: #E0242B;
 }
@@ -14121,4 +11044,1607 @@ html {
         font-size: 15px;
         line-height: 26px;
     }
+}
+
+
+/* =====================================================
+   CABEÇALHO INTERNO (área logada) + MENU DA CONTA
+   Usa as regras de "header:not(:has(.acoes))" acima para
+   o menu; aqui entram só o avatar com o menu da conta e
+   os ajustes da área logada.
+   ===================================================== */
+
+/* Página atual sem traço amarelo (como no Figma da área logada).
+   O aria-current continua no HTML para leitores de tela. */
+header.cabecalho-interno nav a[aria-current="page"]::after {
+    display: none;
+}
+
+.cabecalho-interno .menu-conta {
+    position: absolute;
+    top: 16px;
+    left: calc(var(--inicio) + 1044px);
+}
+
+.cabecalho-interno .btn-avatar {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+
+    display: block;
+
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+.cabecalho-interno .avatar-cabecalho {
+    width: 46px;
+    height: 46px;
+    padding: 3.5px;
+
+    display: block;
+
+    background-color: #FFC629;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cabecalho-interno .btn-avatar:hover,
+.cabecalho-interno .btn-avatar[aria-expanded="true"] {
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.45);
+}
+
+.cabecalho-interno .btn-avatar:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+/* Lista que abre embaixo do avatar, alinhada pela direita */
+.cabecalho-interno .menu-conta-lista {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 20;
+
+    width: 240px;
+    padding: 14px 8px 8px;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(3, 35, 66, 0.28);
+
+    animation: menu-conta-abrindo 0.18s ease;
+}
+
+.cabecalho-interno .menu-conta-lista[hidden] {
+    display: none;
+}
+
+@keyframes menu-conta-abrindo {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cabecalho-interno .menu-conta-nome,
+.cabecalho-interno .menu-conta-email {
+    margin: 0;
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cabecalho-interno .menu-conta-nome {
+    font-size: 15px;
+    font-weight: 700;
+    color: #032342;
+}
+
+.cabecalho-interno .menu-conta-email {
+    margin-bottom: 10px;
+    padding-bottom: 12px;
+
+    font-size: 12px;
+    color: #536678;
+
+    border-bottom: 1px solid #DFE6ED;
+}
+
+.cabecalho-interno .menu-conta-lista a,
+.cabecalho-interno .btn-sair {
+    padding: 10px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    color: #032342;
+
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cabecalho-interno .menu-conta-lista a:hover,
+.cabecalho-interno .menu-conta-lista a:focus-visible,
+.cabecalho-interno .btn-sair:hover,
+.cabecalho-interno .btn-sair:focus-visible {
+    background-color: #F1F5F9;
+    outline: none;
+}
+
+.cabecalho-interno .btn-sair {
+    margin-top: 6px;
+    color: #B3261E;
+    border-top: 1px solid #DFE6ED;
+    border-radius: 0 0 8px 8px;
+}
+
+@media (max-width: 767px) {
+
+    /* celular: avatar ao lado do hambúrguer */
+    .cabecalho-interno .menu-conta {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-left: auto;
+        margin-right: 8px;
+    }
+
+    .cabecalho-interno .btn-avatar,
+    .cabecalho-interno .avatar-cabecalho {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cabecalho-interno .menu-conta-lista {
+        right: -52px;    /* alinha com a borda direita, embaixo do hambúrguer */
+        width: min(260px, calc(100vw - 32px));
+    }
+}
+
+
+/* =====================================================
+   ANIMAÇÃO ENTRE PÁGINAS (View Transitions)
+   O navegador faz a transição sozinho ao trocar de página
+   (Chrome, Edge e Safari recentes). Onde não há suporte,
+   a navegação é normal, sem erro.
+   - cabeçalho e ícone de Libras ficam parados (nome próprio);
+   - o resto some rápido e a página nova sobe 8px aparecendo.
+   Só funciona com o site num servidor (Live Server), não em file://.
+   ===================================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+header {
+    view-transition-name: cabecalho;
+}
+
+#acessibilidade {
+    view-transition-name: icone-libras;
+}
+
+/* saída: a página atual some e "recua" de leve */
+::view-transition-old(root) {
+    animation: pagina-saindo 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* entrada: a nova aparece subindo, com desaceleração suave no fim */
+::view-transition-new(root) {
+    animation: pagina-entrando 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+/* o padrão do navegador soma as duas imagens (plus-lighter) e "clareia"
+   o meio da transição; com mistura normal não há esse clarão */
+::view-transition-old(root),
+::view-transition-new(root) {
+    mix-blend-mode: normal;
+}
+
+@keyframes pagina-saindo {
+    to { opacity: 0; transform: scale(0.99); }
+}
+
+@keyframes pagina-entrando {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* quem pediu menos movimento no sistema não vê animação */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
+
+
+/* =====================================================
+   PERFIL — ajustes da etapa 4 (dados reais)
+   A lista de candidaturas agora cresce conforme a pessoa
+   se candidata, então as seções passam a ficar em fluxo
+   (uma embaixo da outra) em vez de alturas fixas.
+   As medidas internas continuam as do Figma.
+   ===================================================== */
+
+.pagina-perfil main {
+    height: auto;
+}
+
+.pagina-perfil .topo-perfil,
+.pagina-perfil .resumo-candidaturas,
+.pagina-perfil .candidaturas-perfil {
+    position: relative;
+    top: auto;
+}
+
+/* Foto com o lápis */
+.pagina-perfil .foto-perfil {
+    position: absolute;
+    top: 108px;
+    left: calc(var(--inicio) + 506px);
+
+    width: 267px;
+    height: 267px;
+}
+
+.pagina-perfil .foto-perfil .avatar-perfil {
+    position: static;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.pagina-perfil .avatar-perfil.com-foto {
+    object-fit: cover;
+    border: 6px solid #FFC629;
+}
+
+.pagina-perfil .btn-editar-foto {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFC629;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(3, 35, 66, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.pagina-perfil .btn-editar-foto img {
+    width: 24px;
+    height: 24px;
+}
+
+.pagina-perfil .btn-editar-foto:hover {
+    transform: scale(1.06);
+}
+
+.pagina-perfil #foto-perfil:focus-visible + .btn-editar-foto {
+    outline: 3px solid #032342;
+    outline-offset: 2px;
+}
+
+.pagina-perfil .btn-remover-foto {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 2px 8px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B3261E;
+    white-space: nowrap;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pagina-perfil .btn-remover-foto:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.pagina-perfil .btn-remover-foto[hidden] {
+    display: none;
+}
+
+/* Candidaturas enviadas: altura cresce com a lista */
+.pagina-perfil .candidaturas-perfil {
+    height: auto;
+    min-height: 520px;
+    padding: 123px 0 60px;
+    background-size: 100% 100%;
+}
+
+.pagina-perfil .lista-candidaturas-perfil {
+    position: static;
+    margin-left: calc(var(--inicio) + 274px);
+    width: 731px;
+}
+
+.pagina-perfil .card-candidatura-perfil[hidden] {
+    display: none;
+}
+
+/* Robôs do Figma presos aos 2 primeiros cards */
+.pagina-perfil .card-candidatura-perfil:nth-child(1)::after,
+.pagina-perfil .card-candidatura-perfil:nth-child(2)::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+
+    width: 242px;
+    height: 357px;
+
+    background: url("../img/mascote/robo-espiando.webp") no-repeat center / contain;
+    pointer-events: none;
+}
+
+.pagina-perfil .card-candidatura-perfil:nth-child(1)::after {
+    top: 0;
+    left: 689px;
+    transform: scaleX(-1);
+}
+
+.pagina-perfil .card-candidatura-perfil:nth-child(2)::after {
+    top: -7px;
+    left: -200px;
+}
+
+.pagina-perfil .local-vaga {
+    color: inherit;
+}
+
+.pagina-perfil .local-vaga:hover {
+    color: #2E5EFB;
+}
+
+/* "Currículo: arquivo.pdf" embaixo da empresa */
+.pagina-perfil .envio-candidatura {
+    position: absolute;
+    top: 112px;
+    left: 40px;
+    right: 40px;
+
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(3, 35, 66, 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pagina-perfil .botoes-candidatura {
+    top: 146px;
+}
+
+/* agora são <button>: herdam a fonte */
+.pagina-perfil .btn-detalhe-candidatura {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #FFFFFF;
+    cursor: pointer;
+}
+
+.pagina-perfil .etapas-candidatura {
+    top: 256px;
+}
+
+/* Sem candidaturas ainda */
+.pagina-perfil .sem-candidaturas {
+    width: 731px;
+    margin-left: calc(var(--inicio) + 274px);
+    padding: 48px 32px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 25px;
+}
+
+.pagina-perfil .sem-candidaturas[hidden] {
+    display: none;
+}
+
+.pagina-perfil .sem-candidaturas p {
+    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #032342;
+}
+
+.pagina-perfil .btn-buscar-vagas-perfil {
+    display: inline-flex;
+    padding: 12px 28px;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: #032342;
+    text-decoration: none;
+
+    background-color: #FFC629;
+    border-radius: 24px;
+    transition: background-color 0.2s ease;
+}
+
+.pagina-perfil .btn-buscar-vagas-perfil:hover {
+    background-color: #E5B200;
+}
+
+/* "Ver todas" agora é botão (mostra o resto da lista) */
+.pagina-perfil .btn-ver-candidaturas {
+    position: static;
+    margin: 55px 0 0 calc(var(--inicio) + 874px);
+    padding: 0;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.pagina-perfil .btn-ver-candidaturas[hidden] {
+    display: none;
+}
+
+/* Lista do pop-up de aviso (requisitos e adequação) */
+.modal-aviso-lista {
+    margin: -6px 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    list-style: none;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    color: #032342;
+}
+
+.modal-aviso-lista[hidden] {
+    display: none;
+}
+
+.modal-aviso-lista li {
+    position: relative;
+    padding-left: 28px;
+}
+
+.modal-aviso-lista li::before {
+    content: "";
+
+    position: absolute;
+    top: 8px;
+    left: 6px;
+
+    width: 7px;
+    height: 7px;
+
+    background-color: #FFC629;
+    border-radius: 50%;
+}
+
+.modal-aviso-lista li.item-ok::before,
+.modal-aviso-lista li.item-falta::before {
+    top: 2px;
+    left: 0;
+
+    width: 20px;
+    height: 20px;
+
+    background: no-repeat center / 12px;
+}
+
+.modal-aviso-lista li.item-ok::before {
+    background-color: #E6F4EA;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.5 6.2L5 8.6L9.6 3.6' fill='none' stroke='%231E8E3E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+.modal-aviso-lista li.item-falta {
+    color: #536678;
+}
+
+.modal-aviso-lista li.item-falta::before {
+    background-color: #FCE8E6;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 3L9 9M9 3L3 9' fill='none' stroke='%23B3261E' stroke-width='2' stroke-linecap='round'/></svg>");
+}
+
+/* Foto da conta no avatar do cabeçalho */
+.cabecalho-interno .avatar-cabecalho.com-foto {
+    padding: 2px;
+}
+
+@media (max-width: 767px) {
+
+    .pagina-perfil .foto-perfil {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 150px;
+        height: 150px;
+    }
+
+    .pagina-perfil .btn-editar-foto {
+        right: 4px;
+        bottom: 4px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .pagina-perfil .btn-editar-foto img {
+        width: 19px;
+        height: 19px;
+    }
+
+    .pagina-perfil .topo-perfil h1 {
+        margin-top: 30px;
+    }
+
+    .pagina-perfil .candidaturas-perfil {
+        min-height: 0;
+        padding: 32px 20px 40px;
+    }
+
+    .pagina-perfil .lista-candidaturas-perfil,
+    .pagina-perfil .sem-candidaturas {
+        width: auto;
+        margin-left: 0;
+    }
+
+    .pagina-perfil .lista-candidaturas-perfil {
+        margin-top: 20px;
+    }
+
+    .pagina-perfil .sem-candidaturas {
+        margin-top: 20px;
+        padding: 32px 20px;
+    }
+
+    .pagina-perfil .card-candidatura-perfil::after {
+        display: none;
+    }
+
+    .pagina-perfil .envio-candidatura {
+        position: static;
+        margin-top: 6px;
+        white-space: normal;
+    }
+
+    .pagina-perfil .btn-ver-candidaturas {
+        margin: 28px 0 0 auto;
+    }
+}
+
+
+/* =====================================================
+   LISTAS DE SELEÇÃO PERSONALIZADAS (todas as páginas)
+   O JS troca cada <select> por botão + lista que abre
+   sempre para baixo. O <select> fica escondido dentro de
+   .lista-personalizada (é ele que o formulário envia).
+   ===================================================== */
+
+.lista-personalizada {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* select original: invisível, mas continua no formulário */
+.lista-personalizada > select {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+
+    opacity: 0;
+    pointer-events: none;
+    border: 0 !important;
+}
+
+.lp-botao {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    display: block;
+    overflow: hidden;
+
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.lp-botao:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lp-opcoes {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+
+    min-width: 160px;
+    max-height: 320px;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    list-style: none;
+    font-family: "Poppins", Arial, sans-serif;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DFE6ED;
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(3, 35, 66, 0.18);
+
+    animation: lista-abrindo 0.14s ease;
+}
+
+.lp-opcoes[hidden] {
+    display: none;
+}
+
+@keyframes lista-abrindo {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.lp-opcao {
+    position: relative;
+
+    padding: 9px 12px 9px 34px;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #032342;
+
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* realçada pelo teclado ou mouse */
+.lp-opcao.ativa {
+    background-color: #FFF5D3;
+}
+
+/* a escolhida: negrito + ✓ */
+.lp-opcao[aria-selected="true"] {
+    font-weight: 700;
+}
+
+.lp-opcao[aria-selected="true"]::before {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 11px;
+
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%);
+
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.5 6.2L5 8.6L9.6 3.6' fill='none' stroke='%23032342' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / contain;
+}
+
+/* --- Currículo: botão com o mesmo visual dos campos --- */
+
+.pagina-curriculo .campo-cv .lista-personalizada {
+    height: 40px;
+}
+
+.pagina-curriculo .campo-cv .lp-botao {
+    padding: 0 40px 0 14px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #032342;
+
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'><path d='M1.5 1.5L7 7L12.5 1.5' fill='none' stroke='%23032342' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 16px center / 14px auto, #F8F8F8;
+    border: 2px solid rgba(3, 35, 66, 0.25);
+    border-radius: 20px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.pagina-curriculo .campo-cv .lp-botao.vazio {
+    color: rgba(3, 35, 66, 0.45);
+}
+
+.pagina-curriculo .campo-cv .lp-botao:focus-visible,
+.pagina-curriculo .campo-cv .lp-botao[aria-expanded="true"] {
+    border-color: #032342;
+}
+
+/* erro depois de tentar avançar: borda vermelha + mensagem embaixo */
+.pagina-curriculo .tentou-avancar .lista-personalizada:has(select:invalid) .lp-botao {
+    border-color: #E0242B;
+}
+
+.pagina-curriculo .tentou-avancar .lista-personalizada:has(select:invalid)::after {
+    content: attr(data-erro);
+
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 14px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #E0242B;
+    white-space: nowrap;
+}
+
+/* --- Portal de vagas e Vagas (públicas): pílula grande do Figma --- */
+
+.pagina-portal .campo-area .lp-botao,
+.pagina-vagas #pesquisar-vagas .select .lp-botao {
+    padding: 0 70px 0 35px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(3, 35, 66, 0.57);
+
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='13' viewBox='0 0 24 13'><path d='M1.5 1.5L7.8 7.8c2 2 2.9 2.9 4.2 2.9s2.2-1 4.2-2.9L22.5 1.5' fill='none' stroke='%23032342' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        no-repeat right 41px center,
+        #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.33);
+    border-radius: 65px;
+    outline: none;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-portal .campo-area .lp-botao:focus-visible,
+.pagina-portal .campo-area .lp-botao[aria-expanded="true"],
+.pagina-vagas #pesquisar-vagas .select .lp-botao:focus-visible,
+.pagina-vagas #pesquisar-vagas .select .lp-botao[aria-expanded="true"] {
+    border-color: #FFC629;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, 0.35);
+}
+
+.pagina-portal .campo-area .lp-opcao,
+.pagina-vagas #pesquisar-vagas .select .lp-opcao {
+    font-size: 17px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+
+@media (max-width: 767px) {
+    .pagina-portal .campo-area .lp-botao,
+    .pagina-vagas #pesquisar-vagas .select .lp-botao {
+        padding-left: 24px;
+        font-size: 18px;
+        background-position: right 24px center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-opcoes {
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   CURRÍCULO — etapa 1 estreita com prévia (Figma 688:5427)
+   ===================================================== */
+
+.pagina-curriculo .etapa-com-previa {
+    display: grid;
+    grid-template-columns: 364px 364px;
+    column-gap: 45px;
+    align-items: start;
+}
+
+.pagina-curriculo .etapa-com-previa[hidden] {
+    display: none;
+}
+
+.pagina-curriculo .etapa-com-previa .cartao-etapa {
+    padding: 18px 18px 22px 20px;
+}
+
+.pagina-curriculo .etapa-com-previa .cabecalho-etapa {
+    margin: 0 0 12px;
+    grid-template-columns: 26px auto;
+    column-gap: 8px;
+}
+
+.pagina-curriculo .etapa-com-previa .numero-etapa {
+    width: 26px;
+    height: 26px;
+    font-size: 17px;
+}
+
+.pagina-curriculo .etapa-com-previa .cabecalho-etapa h2 {
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.pagina-curriculo .etapa-com-previa .cabecalho-etapa p {
+    grid-column: 2;
+    font-size: 9px;
+    line-height: 12px;
+}
+
+.pagina-curriculo .etapa-com-previa .campos-etapa {
+    grid-template-columns: 131px 181px;
+    column-gap: 13px;
+    row-gap: 14px;
+}
+
+.pagina-curriculo .etapa-com-previa .campo-cv {
+    gap: 4px;
+}
+
+.pagina-curriculo .etapa-com-previa .campo-cv label,
+.pagina-curriculo .etapa-com-previa .rotulo-cv {
+    font-size: 14px;
+}
+
+.pagina-curriculo .etapa-com-previa .campo-cv input {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-width: 1.5px;
+    border-radius: 15px;
+}
+
+.pagina-curriculo .etapa-com-previa .campo-cv input[type="number"] {
+    width: 100%;
+}
+
+.pagina-curriculo .etapa-com-previa .campo-foto {
+    grid-row: auto;
+    margin-top: 10px;
+}
+
+.pagina-curriculo .etapa-com-previa .area-foto {
+    height: 143px;
+}
+
+/* Prévia */
+.pagina-curriculo .previa-cv {
+    padding: 14px 21px 21px;
+
+    color: #032342;
+    background-color: #032342;
+    border-radius: 11px;
+}
+
+.pagina-curriculo .titulo-previa {
+    margin: 0 0 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+}
+
+.pagina-curriculo .titulo-previa img {
+    width: 24px;
+}
+
+.pagina-curriculo .folha-previa {
+    padding: 16px 19px 18px;
+
+    background-color: #F8F8F8;
+    border-radius: 8px;
+}
+
+.pagina-curriculo .topo-previa {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+
+    display: grid;
+    grid-template-columns: 79px 1fr;
+    column-gap: 20px;
+    align-items: center;
+
+    border-bottom: 2px solid #032342;
+}
+
+.pagina-curriculo .foto-previa {
+    width: 79px;
+    height: 79px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background-color: #FFC629;
+    border-radius: 50%;
+}
+
+.pagina-curriculo .foto-previa-img {
+    width: 46px;
+}
+
+.pagina-curriculo .foto-previa-img.foto-usuario {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pagina-curriculo .nome-previa {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .contato-previa {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-curriculo .contato-previa li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 10px;
+    line-height: 15px;
+    color: #536678;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .contato-previa li[hidden] {
+    display: none;
+}
+
+.pagina-curriculo .contato-previa img {
+    width: 10px;
+    flex-shrink: 0;
+}
+
+/* faixas amarelas das seções */
+.pagina-curriculo .faixa-previa {
+    margin: 10px 0 4px;
+    padding: 2px 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    background-color: #FFC629;
+    border: 1px solid #032342;
+    border-radius: 5px;
+}
+
+.pagina-curriculo .faixa-previa img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.pagina-curriculo .texto-previa {
+    margin: 0 0 0 4px;
+    font-size: 10px;
+    line-height: 14px;
+    overflow-wrap: anywhere;
+}
+
+.pagina-curriculo .vazio-previa {
+    font-style: italic;
+    color: #8A97A5;
+}
+
+.pagina-curriculo .nome-previa.vazio-previa {
+    color: #8A97A5;
+}
+
+
+/* =====================================================
+   CURRÍCULO — Período com mês e ano (etapa 4)
+   ===================================================== */
+
+.pagina-curriculo .campo-periodo {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.pagina-curriculo .campo-periodo legend {
+    margin-bottom: 6px;
+    padding: 0;
+
+    font-size: 20px;
+    font-weight: 500;
+    color: #032342;
+}
+
+.pagina-curriculo .linha-periodo {
+    display: grid;
+    grid-template-columns: auto 128px 112px auto 128px 112px;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.pagina-curriculo .parte-periodo {
+    font-size: 15px;
+    font-weight: 600;
+    color: #536678;
+}
+
+.pagina-curriculo .parte-periodo:nth-of-type(2) {
+    margin-left: 10px;
+}
+
+.pagina-curriculo .linha-periodo .lista-personalizada {
+    height: 40px;
+}
+
+/* reaproveita o visual dos campos do currículo */
+.pagina-curriculo .linha-periodo .lp-botao {
+    padding: 0 34px 0 14px;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #032342;
+
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'><path d='M1.5 1.5L7 7L12.5 1.5' fill='none' stroke='%23032342' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 13px center / 12px auto, #F8F8F8;
+    border: 2px solid rgba(3, 35, 66, 0.25);
+    border-radius: 20px;
+    outline: none;
+}
+
+.pagina-curriculo .linha-periodo .lp-botao.vazio {
+    color: rgba(3, 35, 66, 0.45);
+}
+
+.pagina-curriculo .linha-periodo .lp-botao:focus-visible,
+.pagina-curriculo .linha-periodo .lp-botao[aria-expanded="true"] {
+    border-color: #032342;
+}
+
+.pagina-curriculo .tentou-avancar .linha-periodo .lista-personalizada:has(select:invalid) .lp-botao {
+    border-color: #E0242B;
+}
+
+.pagina-curriculo .tentou-avancar .linha-periodo .lista-personalizada:has(select:invalid)::after {
+    content: attr(data-erro);
+
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 10px;
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #E0242B;
+    white-space: nowrap;
+}
+
+.pagina-curriculo .trabalho-atual {
+    margin-top: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #032342;
+    cursor: pointer;
+}
+
+.pagina-curriculo .trabalho-atual input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #032342;
+}
+
+@media (max-width: 767px) {
+
+    .pagina-curriculo .etapa-com-previa {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .pagina-curriculo .etapa-com-previa > * {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pagina-curriculo .etapa-com-previa .campos-etapa {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-curriculo .etapa-com-previa .campo-cv input {
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .pagina-curriculo .etapa-com-previa .campo-cv label,
+    .pagina-curriculo .etapa-com-previa .rotulo-cv {
+        font-size: 16px;
+    }
+
+    .pagina-curriculo .campo-periodo legend {
+        font-size: 17px;
+    }
+
+    .pagina-curriculo .linha-periodo {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .pagina-curriculo .parte-periodo {
+        grid-column: 1 / -1;
+    }
+
+    .pagina-curriculo .parte-periodo:nth-of-type(2) {
+        margin: 6px 0 0;
+    }
+
+    .pagina-curriculo .campo-cv .lp-botao {
+        font-size: 16px;
+    }
+}
+
+
+/* =====================================================
+   CURSOS — 9 cards (etapa 6)
+   Com 9 cursos a grade ganha uma 3ª linha; por isso a
+   lista e o banner passam a ficar em fluxo e a página
+   cresce sozinha. O topo (título e filtros) continua
+   nas posições do Figma.
+   ===================================================== */
+
+.pagina-cursos main {
+    height: auto;
+    padding-bottom: 38px;
+}
+
+.pagina-cursos .cards-cursos {
+    position: static;
+    width: max-content;
+    margin: 297px 0 0 calc(var(--inicio) + 30px);
+}
+
+.pagina-cursos .banners.banner-curso {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 71px 0 0 calc(var(--inicio) + 200px);
+}
+
+/* Prévia do curso (Figma 655:1707): linha de duração e observação */
+.modal-aviso-detalhe {
+    margin: 0;
+
+    color: #032342;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: pre-wrap;     /* mantém os espaços em volta do "•" */
+}
+
+.modal-aviso-nota {
+    margin: 0;
+
+    color: #536678;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.modal-aviso-detalhe[hidden],
+.modal-aviso-nota[hidden] {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .pagina-cursos .cards-cursos {
+        width: auto;
+        margin: 24px 0 0;
+    }
+
+    .pagina-cursos .banners.banner-curso {
+        margin: 40px 0 0;
+    }
+}
+
+
+/* =====================================================
+   RODAPÉ SEMPRE NO FIM DA JANELA
+   Em páginas mais baixas que a janela (ex.: login num
+   monitor grande) aparecia uma faixa do fundo do <body>
+   embaixo do rodapé. Com o body em coluna (flex) e o
+   rodapé crescendo, o espaço que sobra vira rodapé.
+   ===================================================== */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex-shrink: 0;
+}
+
+body > footer {
+    flex-grow: 1;
+}
+
+
+/* =====================================================
+   AJUSTES DE 04/12 (noite)
+   ===================================================== */
+
+/* --- Menu da área logada mais compacto ---
+   Mesmo começo e mesmo espaçamento do menu público (232px e 39px);
+   "Perfil" + avatar vão para a direita, onde o público tem o
+   "Cadastre-se" (terminando em 1228px). */
+header.cabecalho-interno nav {
+    left: calc(var(--inicio) + 232px);
+    width: 936px;              /* de 232px até 14px antes do avatar */
+    gap: 39px;
+}
+
+header.cabecalho-interno nav a:nth-child(5) {
+    margin-left: auto;
+}
+
+.cabecalho-interno .menu-conta {
+    left: calc(var(--inicio) + 1182px);
+}
+
+/* --- Vagas (pública): texto do topo mais para baixo e na linha da logo ---
+   Desce 55px (bloco centralizado na altura do banner) e começa em 62px,
+   a mesma borda esquerda da logo. Só no computador/tablet. */
+@media (min-width: 768px) {
+    .pagina-vagas .hero-vagas h1 {
+        top: 79px;
+        left: calc(var(--inicio) + 52px);   /* 10px antes da logo, a pedido */
+    }
+
+    .pagina-vagas .hero-vagas p {
+        top: 293px;
+        left: calc(var(--inicio) + 52px);   /* 10px antes da logo, a pedido */
+    }
+
+    .pagina-vagas .btn.buscar-vagas {
+        top: 479px;
+        left: calc(var(--inicio) + 52px);   /* 10px antes da logo, a pedido */
+    }
+}
+
+@media (max-width: 767px) {
+    header.cabecalho-interno nav,
+    header.menu-aberto.cabecalho-interno nav {
+        width: 100%;
+    }
+
+    header.cabecalho-interno nav a:nth-child(5) {
+        margin-left: 0;
+    }
+
+    .cabecalho-interno .menu-conta {
+        left: auto;
+    }
+}
+
+
+/* =====================================================
+   ALINHAMENTO COM A LOGO (todas as páginas, computador e tablet)
+   Regra: o conteúdo começa na borda esquerda da logo (62px) e
+   termina no "espelho" dela (62px antes do fim): uma caixa de
+   1156px dentro dos 1280px do layout. Grades de cards ocupam a
+   caixa inteira (o espaço entre os cards foi ajustado).
+   "max(0px, 50% - 640px)" é a sobra lateral em telas maiores
+   que 1280px (o mesmo cálculo da variável --inicio).
+   No celular (até 767px) nada muda: lá tudo já segue 16-20px.
+   ===================================================== */
+
+@media (min-width: 768px) {
+
+    /* ----- Início ----- */
+    .cards-destaques {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        column-gap: 258px;          /* 2 cards de 449px */
+    }
+
+    .cards-beneficios {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        grid-template-columns: repeat(3, 366px);
+        column-gap: 29px;
+    }
+
+    /* ----- Vagas (pública) ----- */
+    .pagina-vagas #pesquisar-vagas {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+    }
+
+    .pagina-vagas #pesquisar-vagas h2,
+    .pagina-vagas #pesquisar-vagas .campo:nth-of-type(2) {
+        left: 0;
+        right: auto;
+    }
+
+    .pagina-vagas #pesquisar-vagas .campo:nth-of-type(1) {
+        left: 0;
+        width: 1156px;
+    }
+
+    .pagina-vagas #pesquisar-vagas .select {
+        left: 470px;                /* cidade (398) + 72 de espaço */
+        right: auto;
+    }
+
+    .pagina-vagas .btn.pesquisa-buscar {   /* .btn para vencer a regra base (mesma especificidade) */
+        left: 900px;                /* termina em 1156 (fim da caixa) */
+    }
+
+    .pagina-vagas .destaques-vagas {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+    }
+
+    .pagina-vagas .destaques-vagas h2 {
+        left: 0;
+    }
+
+    .pagina-vagas .destaques-vagas .btn-vagas {
+        left: auto;
+        right: 0;
+    }
+
+    .pagina-vagas .cards-vagas {
+        width: 1156px;
+        column-gap: 95px;           /* 3 cards de 322px */
+    }
+
+    /* ----- Cursos ----- */
+    .pagina-cursos .hero-cursos h1,
+    .pagina-cursos .hero-cursos p {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-cursos .menu-cursos {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+    }
+
+    .pagina-cursos .filtros {
+        width: 100%;
+        grid-template-columns: repeat(6, 176px);
+        column-gap: 20px;
+    }
+
+    .pagina-cursos .cards-cursos {
+        margin-left: calc(max(0px, 50% - 640px) + 62px);
+        column-gap: 20px;           /* 3 cards de 372px */
+    }
+
+    /* ----- Fale conosco (pública e interna) ----- */
+    .pagina-contato .hero-contato h1,
+    .pagina-contato .hero-contato-texto,
+    .pagina-contato .canais,
+    .pagina-contato .hero-contato-rodape,
+    .pagina-contato .dicas-contato h2 {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-contato .formulario-contato {
+        left: calc(max(0px, 50% - 640px) + 698px);                 /* 520px de largura: termina em 1218 */
+        right: auto;
+    }
+
+    /* o robô "espia" por trás do cartão: anda junto com ele (+18px, como no Figma) */
+    .pagina-contato .robo-contato {
+        left: calc(max(0px, 50% - 640px) + 497px);
+    }
+
+    .pagina-contato .cards-dicas {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        column-gap: 44px;           /* 3 cards de 356px */
+    }
+
+    /* ----- Para empresas ----- */
+    .pagina-empresas .hero-empresas h1,
+    .pagina-empresas .hero-empresas p,
+    .pagina-empresas .btn-anunciar,
+    .pagina-empresas .vantagens h2,
+    .pagina-empresas .duvidas-empresas h2,
+    .pagina-empresas .duvidas-empresas p {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-empresas .cards-vantagens {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        column-gap: 76px;           /* 2 cards de 540px */
+    }
+
+    .pagina-empresas .duvidas-empresas a {
+        left: calc(max(0px, 50% - 640px) + 900px);                 /* 318px de largura: termina em 1218 */
+        right: auto;
+    }
+
+    /* ----- Cadastro e login ----- */
+    .pagina-cadastro .hero-cadastro h1,
+    .pagina-cadastro .hero-cadastro-texto,
+    .pagina-cadastro .vantagens-cadastro li,
+    .pagina-cadastro-empresa .hero-cadastro-empresa h1,
+    .pagina-cadastro-empresa .hero-cadastro-empresa-texto,
+    .pagina-cadastro-empresa .vantagens-empresa li:nth-child(n),
+    .pagina-login .hero-entrar h1,
+    .pagina-login .hero-login-texto {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-cadastro .formulario-cadastro,
+    .pagina-login .formulario-login,
+    .pagina-login.login-empresa .formulario-login {
+        left: calc(max(0px, 50% - 640px) + 675px);                 /* 543px de largura: termina em 1218 */
+        right: auto;
+    }
+
+    .pagina-cadastro-empresa .formulario-cadastro-empresa {
+        left: calc(max(0px, 50% - 640px) + 702px);                 /* 516px de largura: termina em 1218 */
+        right: auto;
+    }
+
+    /* ----- Portal de vagas ----- */
+    .pagina-portal .pesquisa-portal h1,
+    .pagina-portal .campo-cidade,
+    .pagina-portal .lista-vagas-portal h2 {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-portal .campo-cargo {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        width: 1156px;
+    }
+
+    .pagina-portal .campo-area {
+        left: calc(max(0px, 50% - 640px) + 532px);
+    }
+
+    .pagina-portal .btn-buscar-portal {
+        left: calc(max(0px, 50% - 640px) + 962px);
+    }
+
+    .pagina-portal .link-todas-vagas-topo {
+        left: auto;
+        right: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-portal #lista-vagas {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        column-gap: 95px;
+    }
+
+    /* ----- Perfil ----- */
+    .pagina-perfil .resumo-candidaturas h2,
+    .pagina-perfil .candidaturas-perfil h2 {
+        left: calc(max(0px, 50% - 640px) + 62px);
+    }
+
+    .pagina-perfil .cards-resumo {
+        left: calc(max(0px, 50% - 640px) + 62px);
+        right: auto;
+        width: 1156px;
+        column-gap: calc((1156px - 4 * 212px) / 3);
+    }
+
+    /* ----- Currículo ----- */
+    .pagina-curriculo .criar-curriculo {
+        padding-left: 62px;
+        column-gap: 35px;           /* 62 + 345 + 35 + 776 = 1218 */
+    }
+
+    /* ----- Termos e Política (pública e interna) ----- */
+    .pagina-politica .topo-legal {
+        padding-left: max(62px, calc(50% - 578px));
+        padding-right: max(62px, calc(50% - 578px));
+    }
+
+    .pagina-politica .documentos-legais {
+        width: 1156px;
+        max-width: calc(100% - 124px);
+    }
+}
+
+/* =====================================================
+   LIBRAS (VLibras): o ícone agora é um botão
+   ===================================================== */
+
+/* zera o visual padrão de <button>; posição e tamanho
+   continuam vindo das regras #acessibilidade acima */
+#acessibilidade {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#acessibilidade img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#acessibilidade:focus-visible {
+    outline: 3px solid #FFC629;
+    outline-offset: 2px;
+}
+
+/* enquanto o script do governo baixa */
+#acessibilidade[aria-busy="true"] {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+/* o VLibras cria um botão próprio; usamos o nosso no lugar */
+#vlibras-access-wrapper {
+    display: none !important;
 }

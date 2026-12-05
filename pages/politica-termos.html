@@ -5,6 +5,8 @@
     <meta name="description" content="Acesso aos Termos de Uso e Políticas de Privacidade do Primeiro Passo">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termos de Uso e Políticas de Privacidade | Primeiro Passo</title>
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Protest+Riot&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
@@ -16,20 +18,28 @@
         <img src="../img/logo.png" alt="logo primeiro passo">
       </a>
       <nav>
+        <a href="../index.html">Sobre</a>
         <a href="curso.html">Curso</a>
-        <a href="portal-de-vagas.html">Vagas</a>
+        <a href="vagas.html">Vagas</a>
+        <a href="para-empresas.html">Para empresas</a>
         <a href="fale-conosco.html">Fale conosco</a>
-        <a href="curriculo.html">Currículo</a>
-        <a href="perfil-usuario.html">Perfil <img src="../img/icones/comuns/icone-usuario.png" alt="icone de usuario"></a>
       </nav>
+      <div class="acoes">
+        <button type="button" class="btn-lupa" aria-label="Buscar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <input type="search" class="barra-busca" placeholder="Buscar vagas e cursos">
+        <a href="login-usuario.html" class="btn-entrar">Entrar</a>
+        <a href="cadastro-usuario.html" class="btn cadastro">Cadastre-se</a>
+      </div>
       <!-- Botão do menu no celular (escondido no computador) -->
       <button type="button" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-    </header> <!--FIM CABEÇALHO-->  
+    </header> <!--FIM CABEÇALHO-->
 
     <!-- Ícone de Libras: fixo na lateral -->
-    <img src="../img/icones/comuns/acessibilidade.png" id="acessibilidade" alt="Ícone de Libras">
+    <button type="button" id="acessibilidade" aria-label="Traduzir o conteúdo para Libras com o VLibras" title="Traduzir para Libras (VLibras)"><img src="../img/icones/comuns/acessibilidade.png" alt="" aria-hidden="true"></button>
 
     <main>
       <!-- ========== APRESENTAÇÃO ========== -->
@@ -215,5 +225,6 @@
       </div>
     </footer> <!-- fim rodapé -->
     <script src="../js/script.js"></script>
+    <script src="../js/libras.js"></script>
   </body>
 </html>
