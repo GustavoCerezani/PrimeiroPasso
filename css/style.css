@@ -3318,9 +3318,11 @@ body {
         transform: translateX(-50%);
     }
 
+    /* mesma posição relativa do computador, na escala da foto (450/804 = 0,56):
+       a pincelada fica 87px à direita e 32px abaixo do canto da foto */
     .hero-fundo {
-        top: 30px;
-        left: calc(50% - 60px);
+        top: 32px;
+        left: calc(50% - 138px);
 
         width: 260px;
         height: 260px;
@@ -12647,4 +12649,10 @@ header.cabecalho-interno nav a:nth-child(5) {
 /* o VLibras cria um botão próprio; usamos o nosso no lugar */
 #vlibras-access-wrapper {
     display: none !important;
+}
+
+/* Currículo: botão Compartilhar enquanto o PDF é gerado */
+.pagina-curriculo .btn-compartilhar[aria-busy="true"] {
+    cursor: progress;
+    opacity: 0.7;
 }

@@ -2810,6 +2810,7 @@ if (formCurriculo) {
         telaCriar.hidden = true;
         telaPronto.hidden = false;
         salvarCurriculo();
+        prepararPdfEmSegundoPlano();
 
         if (focar) {
             const titulo = telaPronto.querySelector("h1");
@@ -2831,38 +2832,153 @@ if (formCurriculo) {
         window.print();
     });
 
-    telaPronto.querySelector(".btn-compartilhar").addEventListener("click", function () {
-        const d = coletarDados();
-        const resumo = "Currículo de " + d.nome + " - " + d.email + (d.telefone ? " - " + d.telefone : "");
+    /* ----- PDF de verdade para compartilhar -----
+       O botão "Baixar" usa a impressão do navegador. Para
+       compartilhar é preciso um ARQUIVO, então montamos o PDF:
+       a folha é copiada para um iframe invisível de 1280px
+       (layout de computador + regras de impressão do arquivo
+       curriculo-pdf.css) e a biblioteca html2pdf.js a fotografa
+       em A4. O PDF fica guardado até o currículo mudar. */
 
-        // celular: abre o menu nativo de compartilhar
-        if (navigator.share) {
-            navigator.share({ title: "Meu currículo - Primeiro Passo", text: resumo })
-                .catch(function () { /* pessoa cancelou: nada a fazer */ });
-            return;
+    let pdfPronto = null;       // { chave, blob }
+    let pdfGerando = null;      // Promise em andamento
+
+    // a "chave" muda sempre que o conteúdo da folha muda
+    function chaveDaFolha() {
+        return telaPronto.querySelector(".folha-cv").innerHTML;
+    }
+
+    function nomeDoArquivoPdf() {
+        const nome = (coletarDados().nome || "curriculo")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        return "curriculo-" + (nome || "primeiro-passo") + ".pdf";
+    }
+
+    // abre a página auxiliar curriculo-pdf.html num iframe invisível de 1280px
+    // (layout de computador, mesmo no celular) e pede o PDF para ela
+    function gerarPdfCurriculo() {
+        const chave = chaveDaFolha();
+        if (pdfPronto && pdfPronto.chave === chave) {
+            return Promise.resolve(pdfPronto.blob);
+        }
+        if (pdfGerando) {
+            return pdfGerando;
         }
 
-        // computador: copia o resumo e avisa
-        const avisar = function (titulo, texto) {
-            abrirModalAviso({
-                etiqueta: "Compartilhar currículo",
-                titulo: titulo,
-                texto: texto,
-                textoBotao: "Voltar ao currículo"
+        const htmlDaFolha = telaPronto.querySelector(".folha-cv").outerHTML;
+
+        pdfGerando = new Promise(function (resolver, rejeitar) {
+            const iframe = document.createElement("iframe");
+            iframe.setAttribute("aria-hidden", "true");
+            iframe.tabIndex = -1;
+            iframe.style.cssText = "position:fixed;left:-20000px;top:0;width:1280px;height:1200px;border:0;";
+
+            const terminar = function (erro, blob) {
+                clearTimeout(tempoLimite);
+                iframe.remove();
+                pdfGerando = null;
+                if (erro) {
+                    rejeitar(erro);
+                    return;
+                }
+                pdfPronto = { chave: chave, blob: blob };
+                resolver(blob);
+            };
+
+            const tempoLimite = setTimeout(function () {
+                terminar(new Error("tempo esgotado ao gerar o PDF"));
+            }, 30000);
+
+            iframe.addEventListener("load", function () {
+                const janela = iframe.contentWindow;
+                if (!janela || typeof janela.gerarPdf !== "function") {
+                    terminar(new Error("página do PDF não carregou"));
+                    return;
+                }
+                janela.gerarPdf(htmlDaFolha)
+                    .then(function (blob) { terminar(null, blob); })
+                    .catch(function (erro) { terminar(erro); });
             });
-        };
 
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(resumo)
-                .then(function () {
-                    avisar("Resumo copiado", "Copiamos seus dados de contato. Para enviar o currículo completo, use \"Baixar currículo (PDF)\" e anexe o arquivo.");
-                })
-                .catch(function () {
-                    avisar("Use o PDF para compartilhar", "Não foi possível copiar automaticamente. Use \"Baixar currículo (PDF)\" e envie o arquivo.");
-                });
-        } else {
-            avisar("Use o PDF para compartilhar", "Use \"Baixar currículo (PDF)\" e envie o arquivo.");
-        }
+            iframe.src = "curriculo-pdf.html";
+            document.body.appendChild(iframe);
+        });
+
+        return pdfGerando;
+    }
+
+    // prepara o PDF em segundo plano assim que a tela "pronto" aparece:
+    // no clique ele já existe, e o celular aceita abrir o menu de compartilhar
+    function prepararPdfEmSegundoPlano() {
+        setTimeout(function () {
+            if (!telaPronto.hidden) {
+                gerarPdfCurriculo().catch(function () { /* tenta de novo no clique */ });
+            }
+        }, 800);
+    }
+
+    function baixarArquivo(blob, nomeArquivo) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = nomeArquivo;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    }
+
+    const botaoCompartilhar = telaPronto.querySelector(".btn-compartilhar");
+
+    const avisarCompartilhar = function (titulo, texto) {
+        abrirModalAviso({
+            etiqueta: "Compartilhar currículo",
+            titulo: titulo,
+            texto: texto,
+            textoBotao: "Voltar ao currículo"
+        });
+    };
+
+    botaoCompartilhar.addEventListener("click", function () {
+        const jaPronto = pdfPronto && pdfPronto.chave === chaveDaFolha();
+
+        botaoCompartilhar.setAttribute("aria-busy", "true");
+        botaoCompartilhar.disabled = true;
+
+        gerarPdfCurriculo()
+            .then(function (blob) {
+                const nomeArquivo = nomeDoArquivoPdf();
+                const arquivo = new File([blob], nomeArquivo, { type: "application/pdf" });
+                const podeCompartilhar = navigator.canShare && navigator.canShare({ files: [arquivo] });
+
+                if (podeCompartilhar) {
+                    return navigator.share({ files: [arquivo], title: "Meu currículo" })
+                        .catch(function (erro) {
+                            if (erro && erro.name === "AbortError") {
+                                return;   // a pessoa fechou o menu
+                            }
+                            if (!jaPronto) {
+                                // o PDF demorou e o celular "esqueceu" o toque: agora ele está pronto
+                                avisarCompartilhar("Seu PDF está pronto", "Toque em \"Compartilhar currículo\" de novo para enviar o arquivo.");
+                                return;
+                            }
+                            baixarArquivo(blob, nomeArquivo);
+                            avisarCompartilhar("PDF baixado", "Não foi possível abrir o menu de compartilhar. O arquivo " + nomeArquivo + " foi baixado: é só anexar na conversa ou no e-mail.");
+                        });
+                }
+
+                // navegador sem compartilhamento de arquivos (ex.: alguns computadores)
+                baixarArquivo(blob, nomeArquivo);
+                avisarCompartilhar("PDF baixado", "Seu navegador não compartilha arquivos direto. O currículo foi baixado como " + nomeArquivo + ": é só anexar no WhatsApp, no e-mail ou no site da vaga.");
+            })
+            .catch(function () {
+                avisarCompartilhar("Não foi possível gerar o PDF", "Verifique sua conexão e tente de novo. Se preferir, use \"Baixar currículo (PDF)\".");
+            })
+            .finally(function () {
+                botaoCompartilhar.removeAttribute("aria-busy");
+                botaoCompartilhar.disabled = false;
+            });
     });
 
     /* ----- Ao abrir a página: devolve o que estava salvo ----- */

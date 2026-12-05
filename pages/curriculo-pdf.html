@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Currículo em PDF | Primeiro Passo</title>
+    <!-- Página auxiliar, sem navegação: o curriculo.html a abre num iframe
+         invisível, coloca a folha do currículo aqui dentro e pede o PDF. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/curriculo-pdf.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.12.1/html2pdf.bundle.min.js"
+            integrity="sha512-D25Z8/1q2z65ZpJ3NzY6XiPZfwjhbv34OTQHDIZd+KPK+uWCovGt+fMkSzW8ArzCMFUgZt6Cdu7qoXNuy6a2GA=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  </head>
+  <body class="pagina-curriculo">
+    <main>
+      <section class="curriculo-pronto"></section>
+    </main>
+
+    <script>
+      // Chamado pelo curriculo.html: recebe o HTML da folha e devolve o PDF (Blob)
+      window.gerarPdf = function (htmlDaFolha) {
+        if (!window.html2pdf) {
+          return Promise.reject(new Error("html2pdf não carregou"));
+        }
+
+        document.querySelector(".curriculo-pronto").innerHTML = htmlDaFolha;
+
+        // carrega a Poppins (texto latino) antes de "fotografar" a folha
+        const fontes = [];
+        document.fonts.forEach(function (fonte) {
+          if (/Poppins/.test(fonte.family) && /U\+0000/i.test(fonte.unicodeRange)) {
+            fontes.push(fonte.load());
+          }
+        });
+
+        return Promise.all(fontes)
+          .catch(function () { /* sem a fonte, o PDF sai com a fonte padrão */ })
+          .then(function () { return document.fonts.ready; })
+          .then(function () {
+            return html2pdf().set({
+              margin: 0,
+              image: { type: "jpeg", quality: 0.95 },
+              html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+            }).from(document.querySelector(".folha-cv")).outputPdf("blob");
+          });
+      };
+    </script>
+  </body>
+</html>

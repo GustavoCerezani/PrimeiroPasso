@@ -1,0 +1,141 @@
+/* =====================================================
+   CURRÍCULO EM PDF (usado só pelo botão "Compartilhar")
+   Cópia das regras de impressão (@media print do style.css)
+   aplicadas na tela, dentro de um iframe invisível de 1280px.
+   Se mudar o layout de impressão no style.css, mude aqui também.
+   ===================================================== */
+
+body.pagina-curriculo,
+.pagina-curriculo main {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    zoom: 1 !important;
+}
+
+/* a html2pdf copia a folha para fora do <main>, onde a Poppins é definida:
+   por isso a fonte é repetida aqui, direto no body */
+body.pagina-curriculo {
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+.pagina-curriculo .curriculo-pronto {
+    width: 210mm;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* folha = página inteira: coluna azul à esquerda, cartão à direita */
+.pagina-curriculo .folha-cv {
+    width: 210mm;
+    height: 296.5mm;      /* meio milímetro a menos: evita uma 2ª página em branco */
+    padding: 12mm 10mm 12mm 0;
+
+    display: grid;
+    grid-template-columns: 72mm 1fr;
+    grid-template-rows: 1fr;
+
+    border-radius: 0;
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.pagina-curriculo .coluna-azul {
+    grid-row: auto;
+    padding: 0 6mm 0 8mm;
+}
+
+.pagina-curriculo .foto-pronto {
+    width: 42mm;
+    height: 42mm;
+    margin: 0 auto 9mm;
+}
+
+.pagina-curriculo .foto-pronto-img {
+    width: 26mm;
+}
+
+.pagina-curriculo .titulo-amarelo {
+    margin-bottom: 4mm;
+    gap: 2.5mm;
+    font-size: 13pt;
+}
+
+.pagina-curriculo .titulo-amarelo img {
+    width: 7mm;
+    height: 7mm;
+}
+
+.pagina-curriculo .lista-contato,
+.pagina-curriculo .lista-pontos {
+    margin-bottom: 6mm;
+    padding-bottom: 5mm;
+    gap: 3mm;
+    border-bottom-width: 0.5mm;
+}
+
+.pagina-curriculo .lista-contato li,
+.pagina-curriculo .lista-pontos li {
+    gap: 2.5mm;
+    font-size: 9pt;
+}
+
+.pagina-curriculo .lista-contato img {
+    width: 6mm;
+}
+
+.pagina-curriculo .lista-pontos li::before {
+    width: 1.4mm;
+    height: 1.4mm;
+    margin: 0 3mm 0 2mm;
+}
+
+.pagina-curriculo .cartao-pronto {
+    height: 100%;
+    padding: 9mm 9mm 8mm;
+    border-radius: 5mm;
+    overflow: hidden;
+}
+
+.pagina-curriculo .cartao-pronto h2 {
+    font-size: 22pt;
+}
+
+.pagina-curriculo .chamada-pronto {
+    margin-bottom: 3mm;
+    padding-bottom: 3mm;
+    font-size: 10pt;
+    border-bottom-width: 1mm;
+}
+
+.pagina-curriculo .secao-pronto {
+    width: 100%;
+    padding: 7mm 0;
+    border-bottom-width: 0.4mm;
+    break-inside: avoid;
+}
+
+.pagina-curriculo .secao-pronto h3 {
+    margin-bottom: 2mm;
+    gap: 2.5mm;
+    font-size: 14pt;
+}
+
+.pagina-curriculo .secao-pronto h3 img {
+    width: 7mm;
+    height: 6.5mm;
+}
+
+.pagina-curriculo .secao-pronto p {
+    margin-left: 9.5mm;
+    font-size: 10.5pt;
+    line-height: 1.55;
+}
+
+/* os botões ficam dentro da folha na tela; no PDF não aparecem */
+.pagina-curriculo .acoes-pronto {
+    display: none !important;
+}
