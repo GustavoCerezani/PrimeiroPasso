@@ -18,7 +18,7 @@ O **Primeiro Passo** nasceu de uma pergunta simples: como ajudar quem ainda não
 
 O portal reúne em um só lugar tudo que um jovem precisa para começar: encontrar vagas sem exigência de experiência, se capacitar com cursos gratuitos e montar um currículo profissional em poucos passos. Para as empresas, é um canal para encontrar novos talentos.
 
-Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo criado pela equipe no Figma.
+Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo criado pelo nosso time.
 
 > **Projeto acadêmico.** Não há servidor nem banco de dados: contas, candidaturas e currículos ficam salvos apenas no navegador de quem usa (localStorage). As vagas e os cursos são fictícios.
 
@@ -80,35 +80,21 @@ Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo cria
 └── img/                  # Fotos, ícones e mascote
 ```
 
-## Como rodar no seu computador
-
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/primeiropasso-proa/primeiropasso-proa.github.io.git
-   ```
-2. Abra a pasta no **VS Code**.
-3. Instale a extensão **Live Server** e clique em **Go Live**.
-
-Use o Live Server em vez de abrir o `index.html` direto no navegador. Pelo endereço `file://`, as animações entre páginas, o login com o Google e o VLibras não funcionam.
-
-### Configurações externas (opcional)
-- **EmailJS:** em `js/config-email.js` ficam a *Public Key*, o *Service ID* e o *Template ID*. Todos são públicos por natureza. Sem eles, o Fale conosco funciona em modo demonstração.
-- **Google:** em `js/config-google.js` fica o *Client ID*. O endereço em que o site roda precisa estar cadastrado nas *Authorized JavaScript origins* do Google Cloud.
-
-> Nunca coloque no código a **Private Key** do EmailJS nem o **Client Secret** do Google.
-
 ## Equipe
 
 | Nome | Função |
 |---|---|
-| Gustavo Gomes Cerezani | Tech lead |
-| _Nome_ | _Função_ |
-| _Nome_ | _Função_ |
+| Laís Costa Ribeiro | P.O |
+| Gustavo Gomes Cerezani | Tech lead e Desenvolvedor CSS e Java Script |
+| Francisco Victor Pereira Lopes | Scrum Master |
+| Stefany de Souza Silva | Scrum Master |
+| Leticia Felix de Oliveira | Desenvolvedora HTML |
+| Marcos Pereira de Jesus | Desenvolvedor UI/UX |
 
 ## Créditos
 
 - Tradução em Libras: [VLibras](https://vlibras.gov.br), do Governo Federal
-- Fotos dos cursos de Logística, Educação Financeira e Entrevista: [Pexels](https://www.pexels.com)
+- Fotos dos cursos: [Pexels](https://www.pexels.com)
 - Projeto desenvolvido no curso **PROA**
 
 ---
